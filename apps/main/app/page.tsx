@@ -17,6 +17,7 @@ export default function HomePage() {
             { label: "HOME", href: "#top" },
             { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
+            { label: "COMMUNITY", href: "/community" },
             { label: "CONTACT", href: "#contact" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">

@@ -539,3 +539,51 @@
   .footerMetaLinks{align-items:flex-start;flex-direction:column;gap:10px}
   .footerMetaLinks .legalLinks{padding-left:0;border-left:0}
 }
+
+
+/* Branch hero navigation readability */
+.branchOverlayHeader{position:absolute;z-index:30;inset:0 0 auto 0}
+.branchOverlayHeader .siteHeader{
+  position:absolute!important;
+  inset:0 0 auto 0!important;
+  height:92px!important;
+  color:#fff!important;
+  text-shadow:0 1px 14px rgba(5,18,28,.6)!important;
+  background:linear-gradient(180deg,rgba(7,23,35,.46) 0%,rgba(7,23,35,.17) 68%,rgba(7,23,35,0) 100%)!important;
+}
+.branchOverlayHeader .siteBrand img{filter:brightness(0) invert(1)!important}
+.branchOverlayHeader .siteNav{font-size:11px!important;font-weight:700!important;letter-spacing:.17em!important;gap:clamp(20px,2.1vw,34px)!important}
+.branchOverlayHeader .siteNav a{opacity:.96!important}
+.branchOverlayHeader .siteNav a:hover,.branchOverlayHeader .siteNav a.isActive{opacity:1!important}
+.branchOverlayHeader .siteNav a::after{background:#fff!important}
+
+/* Kakao rough map */
+.kakaoRoughMap{position:relative;min-height:420px;background:#e7e1d9}
+.kakaoMapLayer{position:relative!important;z-index:2!important;width:100%!important;min-height:420px!important;opacity:1!important}
+.kakaoRoughMap.is-loading .kakaoMapLayer{visibility:hidden}
+.kakaoRoughMap.is-error .kakaoMapLayer{display:none}
+.kakaoRoughMap .root_daum_roughmap{width:100%!important;max-width:none!important}
+.kakaoRoughMap .wrap_map,.kakaoRoughMap .wrap_controllers{width:100%!important}
+.kakaoMapPlaceholder{z-index:4!important}
+
+/* Public community hub */
+.communityHero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:7vw;align-items:end;padding:86px 0 54px}
+.communityHero h1{margin:0;font-size:clamp(44px,5vw,72px);font-weight:300;line-height:1.08;letter-spacing:-.065em}
+.communityHero>p:last-child{margin:0;color:#706b65;font-size:15px;line-height:1.9}
+.communityGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:104px}
+.communityCard{display:flex;min-height:330px;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:24px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s ease}
+.communityCard:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(19,40,58,.08)}
+.communityCard>span{color:#aaa39b;font-size:10px}
+.communityCard>div{margin-top:auto;padding-top:56px}
+.communityCard h2{margin:0 0 12px;font-size:31px;font-weight:400;letter-spacing:-.045em}
+.communityCard>div>p:last-child{margin:0;color:#77716a;font-size:13px;line-height:1.75}
+.communityCard>b{margin-top:30px;font-size:11px;font-weight:500}
+
+@media(max-width:900px){
+  .branchOverlayHeader .siteHeader{height:76px!important}
+  .branchOverlayHeader .siteBrand img{filter:brightness(0) invert(1)!important}
+  .kakaoRoughMap,.kakaoMapLayer{min-height:300px!important}
+  .communityHero{grid-template-columns:1fr;gap:22px;padding:62px 0 38px}
+  .communityGrid{grid-template-columns:1fr;padding-bottom:76px}
+  .communityCard{min-height:220px}
+}

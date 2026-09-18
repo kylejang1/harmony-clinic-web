@@ -1,7 +1,6 @@
 "use client";
 
-import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -13,7 +12,7 @@ declare global {
   }
 }
 
-const CONTAINER_ID = "daumRoughmapContainer1646186688066";
+const ROUGHMAP_LOADER = "https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js";
 
 export function KakaoRoughMap({
   address,
@@ -24,57 +23,12 @@ export function KakaoRoughMap({
 }) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">(roughMap ? "loading" : "error");
   const renderedRef = useRef(false);
-  const timeoutRef = useRef<number | null>(null);
+  const intervalRef = useRef<number | null>(null);
+  const containerId = useMemo(
+    () => roughMap ? `daumRoughmapContainer${roughMap.timestamp}` : "daumRoughmapContainerUnavailable",
+    [roughMap]
+  );
   const kakaoMapUrl = `https://map.kakao.com/link/search/${encodeURIComponent(address)}`;
-
-  const detectRenderedMap = useCallback(() => {
-    const container = document.getElementById(CONTAINER_ID);
-    if (!container) return false;
-
-    const hasMap = Boolean(
-      container.querySelector(".wrap_map, .map, iframe, canvas, img[src*='map']") ||
-      container.querySelector(".wrap_controllers") ||
-      container.children.length > 1
-    );
-
-    if (hasMap) {
-      setStatus("ready");
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-    }
-    return hasMap;
-  }, []);
-
-  const render = useCallback(() => {
-    if (!roughMap || renderedRef.current) return;
-
-    const container = document.getElementById(CONTAINER_ID);
-    const Lander = window.daum?.roughmap?.Lander;
-    if (!container || !Lander) return;
-
-    renderedRef.current = true;
-
-    try {
-      container.innerHTML = "";
-      new Lander({
-        timestamp: roughMap.timestamp,
-        key: roughMap.key,
-        mapHeight: "360"
-      }).render();
-
-      window.setTimeout(detectRenderedMap, 250);
-      window.setTimeout(detectRenderedMap, 900);
-      window.setTimeout(detectRenderedMap, 1800);
-
-      timeoutRef.current = window.setTimeout(() => {
-        if (!detectRenderedMap()) setStatus("error");
-      }, 4200);
-    } catch {
-      setStatus("error");
-    }
-  }, [detectRenderedMap, roughMap]);
 
   useEffect(() => {
     if (!roughMap) {
@@ -82,27 +36,87 @@ export function KakaoRoughMap({
       return;
     }
 
-    const container = document.getElementById(CONTAINER_ID);
-    if (!container) return;
+    let cancelled = false;
+    let attempts = 0;
 
-    const observer = new MutationObserver(detectRenderedMap);
-    observer.observe(container, { childList: true, subtree: true });
+    const stopPolling = () => {
+      if (intervalRef.current) {
+        window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
 
-    render();
+    const tryRender = () => {
+      if (cancelled || renderedRef.current) return;
+
+      const container = document.getElementById(containerId);
+      const Lander = window.daum?.roughmap?.Lander;
+      if (!container || !Lander) return;
+
+      try {
+        container.innerHTML = "";
+        new Lander({
+          timestamp: roughMap.timestamp,
+          key: roughMap.key,
+          mapHeight: "420"
+        }).render();
+
+        renderedRef.current = true;
+        stopPolling();
+
+        window.setTimeout(() => {
+          if (!cancelled) setStatus("ready");
+        }, 80);
+      } catch {
+        stopPolling();
+        if (!cancelled) setStatus("error");
+      }
+    };
+
+    const beginPolling = () => {
+      tryRender();
+      if (renderedRef.current) return;
+
+      intervalRef.current = window.setInterval(() => {
+        attempts += 1;
+        tryRender();
+
+        if (attempts >= 60 && !renderedRef.current) {
+          stopPolling();
+          if (!cancelled) setStatus("error");
+        }
+      }, 100);
+    };
+
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${ROUGHMAP_LOADER}"]`);
+    if (existing) {
+      beginPolling();
+    } else {
+      const script = document.createElement("script");
+      script.src = ROUGHMAP_LOADER;
+      script.async = true;
+      script.charset = "UTF-8";
+      script.className = "daum_roughmap_loader_script";
+      script.addEventListener("load", beginPolling, { once: true });
+      script.addEventListener("error", () => {
+        if (!cancelled) setStatus("error");
+      }, { once: true });
+      document.body.appendChild(script);
+    }
 
     return () => {
-      observer.disconnect();
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+      cancelled = true;
+      stopPolling();
     };
-  }, [detectRenderedMap, render, roughMap]);
+  }, [containerId, roughMap]);
 
   return (
     <div className={`kakaoRoughMap is-${status}`} data-native-scroll="true">
       {status !== "ready" ? (
         <div className="kakaoMapPlaceholder" aria-live="polite">
           <div>
-            <p className="kakaoMapBadge">KAKAO MAP</p>
-            <h3>{status === "loading" ? "카카오맵을 불러오는 중입니다." : "카카오맵을 불러오지 못했습니다."}</h3>
+            <p className="kakaoMapBadge">카카오맵</p>
+            <h3>{status === "loading" ? "지도를 불러오는 중입니다." : "지도를 불러오지 못했습니다."}</h3>
             <p>{address}</p>
             {status === "error" ? (
               <a href={kakaoMapUrl} target="_blank" rel="noreferrer">카카오맵에서 위치 보기 ↗</a>
@@ -112,16 +126,7 @@ export function KakaoRoughMap({
       ) : null}
 
       {roughMap ? (
-        <>
-          <div id={CONTAINER_ID} className="root_daum_roughmap root_daum_roughmap_landing kakaoMapLayer" />
-          <Script
-            src="https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js"
-            strategy="afterInteractive"
-            onLoad={render}
-            onReady={render}
-            onError={() => setStatus("error")}
-          />
-        </>
+        <div id={containerId} className="root_daum_roughmap root_daum_roughmap_landing kakaoMapLayer" />
       ) : null}
     </div>
   );

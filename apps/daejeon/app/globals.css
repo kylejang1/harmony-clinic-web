@@ -72,3 +72,14 @@
 .branchOverviewVisit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.6fr) auto;gap:28px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
 .branchPageIntro{padding:86px 0 54px}.branchPageIntro h1{margin:0;font-size:clamp(40px,4.8vw,68px);font-weight:300;line-height:1.12;letter-spacing:-.06em;white-space:pre-line}
 .kakaoMapPlaceholder{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:28px;background:#e7e1d9;text-align:center}.kakaoRoughMap.is-ready .kakaoMapPlaceholder{display:none}.kakaoRoughMap.is-ready .kakaoMapLayer{opacity:1}
+
+
+.branchOverlayHeader{position:absolute;z-index:30;inset:0 0 auto 0}
+.branchOverlayHeader .siteHeader{position:absolute!important;inset:0 0 auto 0!important;height:92px!important;color:#fff!important;text-shadow:0 1px 14px rgba(5,18,28,.6)!important;background:linear-gradient(180deg,rgba(7,23,35,.46),rgba(7,23,35,.17) 68%,rgba(7,23,35,0))!important}
+.branchOverlayHeader .siteBrand img{filter:brightness(0) invert(1)!important}
+.branchOverlayHeader .siteNav{font-size:11px!important;font-weight:700!important;letter-spacing:.17em!important}
+.branchOverlayHeader .siteNav a{opacity:.96!important}
+.kakaoRoughMap{position:relative;min-height:420px;background:#e7e1d9}
+.kakaoMapLayer{position:relative!important;z-index:2!important;width:100%!important;min-height:420px!important;opacity:1!important}
+.kakaoRoughMap.is-loading .kakaoMapLayer{visibility:hidden}.kakaoRoughMap.is-error .kakaoMapLayer{display:none}
+@media(max-width:900px){.branchOverlayHeader .siteHeader{height:76px!important}.kakaoRoughMap,.kakaoMapLayer{min-height:300px!important}}
