@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteFooter } from "@harmony/ui";
+import { BoardHeader } from "../../../components/board-header";
+import { fetchPublicBoard, getLocationLabel } from "../../../lib/boards";
+
+export default async function NoticeDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const notice = await fetchPublicBoard(id, "NOTICE");
+  if (!notice) notFound();
+
+  const date = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }).format(new Date(notice.published_at ?? notice.created_at));
+
+  return (
+    <main className="boardPage">
+      <BoardHeader />
+      <article className="boardDetail sectionShell">
+        <div className="boardDetailMeta">
+          {notice.is_pinned ? <span className="boardPinned">중요</span> : null}
+          <span>{getLocationLabel(notice.location_id)}</span>
+          <time>{date}</time>
+        </div>
+        <h1>{notice.title}</h1>
+        <div className="boardDetailBody">
+          {notice.content.split("\n").map((line, index) => line ? <p key={index}>{line}</p> : <br key={index} />)}
+        </div>
+        <Link className="boardBackLink" href="/notices">← 공지사항 목록</Link>
+      </article>
+      <SiteFooter />
+    </main>
+  );
+}

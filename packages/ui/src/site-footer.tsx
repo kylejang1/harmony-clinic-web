@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brandContact } from "@harmony/content";
 import { LegalButtons } from "./legal-modal";
 
@@ -81,7 +82,14 @@ export function SiteFooter({
       </div>
 
       <div className="footerMeta compactFooterMeta">
-        <LegalButtons />
+        <div className="footerMetaLinks">
+          <nav className="footerCommunityLinks" aria-label="커뮤니티">
+            <Link href="/notices">공지사항</Link>
+            <Link href="/inquiry">1:1 문의</Link>
+            <Link href="/recruitment">치료사 구인구직</Link>
+          </nav>
+          <LegalButtons />
+        </div>
         <span>© 2026 Harmony Development Clinic.</span>
       </div>
     </footer>
