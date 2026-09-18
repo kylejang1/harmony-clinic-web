@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@harmony/ui/branch.css";
 
 export const metadata: Metadata = {
   title: "하모니 발달클리닉 daejeon",
