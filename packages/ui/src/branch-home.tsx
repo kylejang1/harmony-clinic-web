@@ -2,6 +2,7 @@ import { brandContact } from "@harmony/content";
 import { SiteHeader } from "./site-header";
 import { SiteFooter, type FooterBusinessInfo } from "./site-footer";
 import { LegalModalProvider } from "./legal-modal";
+import { KakaoRoughMap } from "./kakao-rough-map";
 
 export type BranchTherapist = { name: string; role: string; specialties: string[]; image?: string };
 export type BranchEvent = { title: string; label: string; period: string; summary: string };
@@ -27,6 +28,7 @@ export type BranchSiteConfig = {
   spaceHighlights?: string[];
   visitDetails?: BranchVisitDetail[];
   mapLinks?: { naver?: string; kakao?: string };
+  mapEmbed?: { timestamp: string; key: string };
   businessInfo?: FooterBusinessInfo | null;
 };
 
@@ -39,7 +41,8 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
   const visitDetails = config.visitDetails ?? [];
   const hours = config.hours ?? [];
   const hasSpace = gallery.length > 0 || spaceHighlights.length > 0;
-  const hasVisit = Boolean(config.address || config.phone || hours.length || visitDetails.length || config.mapLinks?.naver || config.mapLinks?.kakao);
+  const hasLocalContact = Boolean(config.address || config.phone || hours.length || visitDetails.length);
+  const kakaoSearchUrl = config.address ? `https://map.kakao.com/link/search/${encodeURIComponent(config.address)}` : undefined;
 
   const nav = [
     { label: "ABOUT", href: "#about" },
@@ -47,7 +50,6 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
     ...(hasSpace ? [{ label: "SPACE", href: "#space" }] : []),
     ...(therapists.length ? [{ label: "TEAM", href: "#team" }] : []),
     ...(events.length ? [{ label: "EVENTS", href: "#events" }] : []),
-    ...(hasVisit ? [{ label: "VISIT", href: "#visit" }] : []),
     { label: "CONTACT", href: "#contact" }
   ];
 
@@ -119,36 +121,42 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           </section>
         ) : null}
 
-        {hasVisit ? (
-          <section className="branchVisit contentShell" id="visit" data-header-theme="light" data-nav-key="#visit">
-            <div className="branchVisitIdentity">
-              <p className="eyebrow">LOCATION</p>
-              <h2>{config.name}</h2>
-              {config.address ? <p>{config.address}</p> : null}
+        <section className={`branchContactPanel ${hasLocalContact ? "" : "isSimple"}`} id="contact" data-header-theme="light" data-nav-key="#contact">
+          {config.address ? (
+            <div className="branchContactMap">
+              <KakaoRoughMap address={config.address} roughMap={config.mapEmbed} />
             </div>
-            <div className="branchVisitContact">
-              {config.phone ? <p className="branchPhone">{config.phone}</p> : null}
-              {hours.map((line) => <p key={line}>{line}</p>)}
-            </div>
-            <div className="branchVisitDetails">
-              {visitDetails.slice(0, 2).map((detail) => (
-                <div className="visitDetail" key={detail.label}>
-                  <span>{detail.label}</span>
-                  {detail.lines.map((line) => <p key={line}>{line}</p>)}
-                </div>
-              ))}
-            </div>
-            <div className="mapButtons">
-              {config.mapLinks?.naver ? <a href={config.mapLinks.naver} target="_blank" rel="noreferrer">네이버 지도 ↗</a> : null}
-              {config.mapLinks?.kakao ? <a href={config.mapLinks.kakao} target="_blank" rel="noreferrer">카카오맵 ↗</a> : null}
-            </div>
-          </section>
-        ) : null}
+          ) : null}
 
-        <section className="branchCta compact" id="contact" data-header-theme="dark" data-nav-key="#contact">
-          <div><p className="eyebrow">CONTACT</p><h2>상담이 필요하시면 문의해주세요.</h2></div>
-          <a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
+          <div className="branchContactInfo">
+            <p className="eyebrow">CONTACT · {config.englishName}</p>
+            <h2>{config.name}</h2>
+            {config.address ? <p className="branchContactAddress">{config.address}</p> : null}
+
+            {hasLocalContact ? (
+              <dl className="branchContactList">
+                {config.phone ? <div><dt>전화</dt><dd>{config.phone}</dd></div> : null}
+                {hours.length ? <div><dt>운영</dt><dd>{hours.map((line) => <span key={line}>{line}</span>)}</dd></div> : null}
+                {visitDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.lines.map((line) => <span key={line}>{line}</span>)}</dd>
+                  </div>
+                ))}
+                <div><dt>이메일</dt><dd>{brandContact.email}</dd></div>
+              </dl>
+            ) : (
+              <p className="branchContactPending">지점별 연락처와 방문 정보는 확인되는 대로 이 영역에서 독립적으로 안내합니다.</p>
+            )}
+
+            <div className="branchContactActions">
+              <a className="primaryButton" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
+              {config.mapLinks?.naver ? <a className="branchMapLink" href={config.mapLinks.naver} target="_blank" rel="noreferrer">네이버 지도 ↗</a> : null}
+              {(config.mapLinks?.kakao || kakaoSearchUrl) ? <a className="branchMapLink" href={config.mapLinks?.kakao ?? kakaoSearchUrl} target="_blank" rel="noreferrer">카카오맵 ↗</a> : null}
+            </div>
+          </div>
         </section>
+
         <SiteFooter businessInfo={config.businessInfo ?? null} />
       </main>
     </LegalModalProvider>

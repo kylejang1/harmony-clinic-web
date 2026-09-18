@@ -32,6 +32,7 @@ export const gangnamSite: BranchSiteConfig = {
     { label: "버스", lines: ["간선 147, 242, 333, 340, 420, 461, 472", "지선 3422, 3426, 4312, 6411", "마을 강남07"] }
   ],
   mapLinks: {},
+  mapEmbed: { timestamp: "1646186688066", key: "29bje" },
   businessInfo: {
     businessName: "하모니아동발달클리닉",
     representative: "배지예",

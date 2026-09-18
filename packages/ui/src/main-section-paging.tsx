@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SECTION_IDS = ["top", "about", "program", "process", "locations", "contact"] as const;
+const SECTION_IDS = ["top", "about", "program", "contact"] as const;
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
@@ -39,9 +39,7 @@ export function MainSectionPaging() {
       locked = true;
       wheelIntent = 0;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      window.setTimeout(() => {
-        locked = false;
-      }, 680);
+      window.setTimeout(() => { locked = false; }, 680);
     };
 
     const programMetrics = () => {
@@ -78,7 +76,7 @@ export function MainSectionPaging() {
           if (direction > 0) {
             if (program.index < program.count - 1) scrollToProgramStep(program.index + 1);
             else {
-              const next = section("process");
+              const next = section("contact");
               if (next) scrollToTop(next.offsetTop);
             }
           } else if (y <= programStart + tolerance || program.index === 0) {
