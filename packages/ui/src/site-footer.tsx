@@ -42,46 +42,45 @@ export function SiteFooter({
   businessInfo?: FooterBusinessInfo | null;
 }) {
   const info = businessInfo === undefined ? brandContact : businessInfo;
-  const infoItems = info ? [
-    ["상호명", info.businessName],
-    ["대표자", info.representative],
-    ["주소", info.address],
-    ["전화", info.phone],
-    ["이메일", info.email],
-    ["사업자등록번호", info.businessRegistrationNumber]
-  ].filter((item): item is [string, string] => Boolean(item[1])) : [];
 
   return (
-    <footer className="siteFooter">
-      <div className="footerTop">
-        <div className="footerBrand">
+    <footer className="siteFooter compactFooter" data-header-theme="light">
+      <div className="compactFooterMain">
+        <div className="compactFooterInfo">
+          {info ? (
+            <>
+              <p>
+                {info.businessName ? <span>{info.businessName}</span> : null}
+                {info.representative ? <><i>·</i><span>대표자 : {info.representative}</span></> : null}
+                {info.address ? <><i>·</i><span>{info.address}</span></> : null}
+              </p>
+              <p>
+                {info.phone ? <span>TEL : {info.phone}</span> : null}
+                {info.email ? <><i>·</i><span>E-mail : {info.email}</span></> : null}
+                {info.businessRegistrationNumber ? <><i>·</i><span>사업자등록번호 : {info.businessRegistrationNumber}</span></> : null}
+              </p>
+            </>
+          ) : (
+            <p>하모니 아동·청소년 발달클리닉</p>
+          )}
+          {businessLine ? <p className="footerBusiness">{businessLine}</p> : null}
+        </div>
+
+        <div className="compactFooterBrand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} alt="하모니아동발달클리닉" />
-          <p className="footerLead">아이들과 부모님에게 행복과 기쁨을 드리는 하모니 아동·청소년 발달클리닉입니다.</p>
-        </div>
-        <div className="footerSocials" aria-label="하모니 SNS">
-          {brandContact.socials.map((social) => (
-            <a key={social.label} className="footerSocialLink" href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}>
-              <SocialIcon label={social.label} />
-              <span className="srOnly">{social.label}</span>
-            </a>
-          ))}
+          <div className="footerSocials" aria-label="하모니 SNS">
+            {brandContact.socials.map((social) => (
+              <a key={social.label} className="footerSocialLink" href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}>
+                <SocialIcon label={social.label} />
+                <span className="srOnly">{social.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
-      {infoItems.length ? (
-        <div className="footerInfoGrid">
-          {infoItems.map(([label, value]) => (
-            <div className="footerInfoItem" key={label}>
-              <span className="footerInfoLabel">{label}</span>
-              <p className="footerInfoValue">{value}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-
-      {businessLine ? <p className="footerBusiness">{businessLine}</p> : null}
-      <div className="footerMeta">
+      <div className="footerMeta compactFooterMeta">
         <LegalButtons />
         <span>© 2026 Harmony Development Clinic.</span>
       </div>

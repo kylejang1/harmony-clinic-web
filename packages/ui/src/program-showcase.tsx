@@ -40,7 +40,7 @@ export function ProgramShowcase({ programs }: { programs: ShowcaseProgram[] }) {
   const program = programs[active];
 
   return (
-    <section className="programScroll" id="program" ref={sectionRef} data-program-count={programs.length}>
+    <section className="programScroll" id="program" ref={sectionRef} data-program-count={programs.length} data-header-theme="light" data-nav-key="#program">
       <div className="programSticky sectionShell">
         <div className="programMeta">
           <p className="eyebrow">OUR PROGRAM</p>

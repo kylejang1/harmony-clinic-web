@@ -210,3 +210,116 @@
   .branchVisitContact,.branchVisitDetails{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
   .branchCta.compact{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Restore original adaptive fixed header behavior */
+.siteHeader{position:fixed!important;color:var(--ink);background:transparent!important;border-bottom-color:transparent!important;transition:color .35s ease,text-shadow .35s ease}
+.siteHeader .siteBrand img{transition:filter .32s ease,opacity .2s ease}
+.siteHeader.is-on-dark{color:#fff;text-shadow:0 1px 18px rgba(3,12,20,.2)}
+.siteHeader.is-on-dark .siteBrand img{filter:brightness(0) invert(1)}
+.siteHeader.is-menu-open{color:var(--ink)!important;text-shadow:none}
+.siteHeader.is-menu-open .siteBrand img{filter:none!important}
+.siteNav a{position:relative;opacity:.7;transition:opacity .25s ease}
+.siteNav a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.siteNav a:hover,.siteNav a.isActive{opacity:1}
+.siteNav a:hover::after,.siteNav a.isActive::after{transform:scaleX(1)}
+.mobileMenu nav a.isActive{padding-left:10px}
+.mobileMenu nav a.isActive span{color:var(--ink)}
+
+/* Main process: visual + six-step structure */
+.processShowcase{padding:96px 0 90px}
+.processShowcaseGrid{display:grid;grid-template-columns:minmax(330px,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch}
+.processShowcaseMedia{position:relative;min-height:520px;margin:0;border-radius:28px;overflow:hidden;background:#ddd7ce}
+.processShowcaseMedia>img{width:100%;height:100%;object-fit:cover}
+.processShowcaseMedia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,42,.02),rgba(15,30,42,.36))}
+.processShowcaseInset{position:absolute;z-index:2;right:18px;top:18px;width:34%;aspect-ratio:4/3;border:5px solid rgba(255,255,255,.88);border-radius:18px;overflow:hidden;box-shadow:0 16px 38px rgba(19,40,58,.16)}
+.processShowcaseInset img{width:100%;height:100%;object-fit:cover}
+.processShowcaseMedia figcaption{position:absolute;z-index:2;left:28px;right:28px;bottom:26px;color:#fff}
+.processShowcaseMedia figcaption>span{display:block;margin-bottom:12px;font-size:10px;letter-spacing:.2em;opacity:.75}
+.processShowcaseMedia figcaption strong{display:block;max-width:440px;font-size:25px;font-weight:500;letter-spacing:-.035em}
+.processShowcaseMedia figcaption p{max-width:480px;margin:9px 0 0;color:rgba(255,255,255,.82);font-size:13px;line-height:1.65}
+.processShowcaseSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.processShowcaseSteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;min-height:164px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.processShowcaseSteps li>span{padding-top:3px;color:#aaa49c;font-size:9px;font-variant-numeric:tabular-nums}
+.processShowcaseSteps b{display:block;margin-bottom:8px;font-size:17px;font-weight:500;line-height:1.4}
+.processShowcaseSteps p{margin:0;color:#78726c;font-size:12px;line-height:1.65}
+.processShowcase .processLink{margin-top:20px}
+
+/* Full-screen contact with the legacy Kakao rough map data */
+.contactFull{min-height:100svh;display:grid;grid-template-columns:minmax(360px,.42fr) minmax(0,.58fr);background:var(--ink);color:#fff}
+.contactFullInfo{display:flex;flex-direction:column;justify-content:center;padding:110px 5vw 54px}
+.contactFullHeading h2{margin:0;font-size:clamp(38px,4vw,58px);font-weight:300;line-height:1.15;letter-spacing:-.06em}
+.contactFull .eyebrow{color:rgba(255,255,255,.56)}
+.contactVisitList{margin:38px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.contactVisitList>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.contactVisitList dt{color:rgba(255,255,255,.55);font-size:11px}
+.contactVisitList dd{margin:0;color:rgba(255,255,255,.88);font-size:13px;line-height:1.65}
+.contactVisitList dd span{display:block}
+.contactFullMap{display:flex;flex-direction:column;justify-content:center;padding:110px 4vw 48px;background:#eee9e2;color:var(--ink)}
+.kakaoRoughMap{min-height:440px;border-radius:26px;overflow:hidden;background:#ddd7ce;box-shadow:0 24px 60px rgba(7,19,28,.14)}
+.kakaoRoughMap .root_daum_roughmap{width:100%!important;max-width:none!important}
+.kakaoRoughMap .wrap_map{width:100%!important}
+.contactMapActions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.contactMapActions a{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid rgba(19,40,58,.14);border-radius:999px;background:#fff;font-size:12px}
+
+/* Compact legacy-style footer */
+.compactFooter{padding:28px 4.2vw 20px!important;background:#f6f3ee!important}
+.compactFooterMain{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+.compactFooterInfo p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;color:#88827b;font-size:12px;line-height:1.65}
+.compactFooterInfo i{font-style:normal;color:#c8c0b8}
+.compactFooterInfo .footerBusiness{margin-top:9px}
+.compactFooterBrand{display:flex;align-items:center;gap:18px}
+.compactFooterBrand>img{width:210px;height:auto}
+.compactFooter .footerSocials{display:flex;gap:7px}
+.compactFooter .footerSocialLink{width:34px;height:34px}
+.compactFooter .footerSocialLink svg{width:15px;height:15px}
+.compactFooterMeta{margin-top:14px!important;padding-top:13px!important;border-top:1px solid rgba(19,40,58,.09)!important}
+
+/* Mobile chapter paging keeps the same program-step rhythm */
+@media(max-width:900px){
+  .programScroll{height:500svh!important;padding:0!important}
+  .programSticky{position:sticky!important;top:0!important;height:100svh!important;width:calc(100vw - 40px)!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:14px!important;padding:88px 0 18px!important}
+  .programMeta{order:1!important}
+  .programIndex{margin-top:12px!important}
+  .programIndex strong{font-size:34px!important}
+  .programMeta h2{margin:10px 0 5px!important;font-size:36px!important}
+  .programEnglish{margin-bottom:9px!important;font-size:11px!important}
+  .programDescription{max-width:none!important;min-height:0!important;font-size:13px!important;line-height:1.55!important}
+  .programMore{margin-top:10px!important;font-size:11px!important}
+  .programVisual{order:2!important;height:auto!important;min-height:0!important;border-radius:20px!important}
+  .programNav{order:3!important;display:grid!important;grid-template-columns:repeat(5,minmax(52px,1fr))!important;gap:5px!important}
+  .programNav button{display:grid!important;justify-items:center!important;gap:3px!important;font-size:10px!important;white-space:normal!important;text-align:center!important}
+  .processShowcase{min-height:100svh;padding:82px 20px 24px}
+  .processShowcase.sectionShell{width:100%}
+  .processShowcase .sectionTitle.split{margin-bottom:18px}
+  .processShowcaseGrid{grid-template-columns:1fr;gap:10px}
+  .processShowcaseMedia{min-height:230px;border-radius:20px}
+  .processShowcaseInset{width:28%;right:12px;top:12px;border-width:3px;border-radius:12px}
+  .processShowcaseMedia figcaption{left:18px;right:18px;bottom:16px}
+  .processShowcaseMedia figcaption strong{font-size:19px}
+  .processShowcaseMedia figcaption p{display:none}
+  .processShowcaseSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .processShowcaseSteps li{min-height:76px;padding:11px;grid-template-columns:24px minmax(0,1fr);gap:6px;border-radius:14px}
+  .processShowcaseSteps b{font-size:13px;margin:0}
+  .processShowcaseSteps p{display:none}
+  .processShowcase .processLink{margin-top:10px;font-size:11px}
+  .locations{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .contactFull{min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto 300px}
+  .contactFullInfo{padding:86px 20px 18px}
+  .contactFullHeading h2{font-size:32px}
+  .contactVisitList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:20px}
+  .contactVisitList>div{display:block;padding:10px 0}
+  .contactVisitList>div:first-child{grid-column:1/-1}
+  .contactVisitList dt{margin-bottom:4px}
+  .contactVisitList dd{font-size:11px;line-height:1.5}
+  .contactFullMap{padding:10px 20px 22px}
+  .kakaoRoughMap{min-height:230px;height:230px;border-radius:18px}
+  .contactMapActions{justify-content:flex-start;margin-top:8px}
+  .contactMapActions a{min-height:36px;padding:0 12px;font-size:10px}
+  .compactFooter{padding:22px 20px 18px!important}
+  .compactFooterMain{grid-template-columns:1fr;gap:16px}
+  .compactFooterInfo p{font-size:10px;gap:5px}
+  .compactFooterBrand{justify-content:space-between}
+  .compactFooterBrand>img{width:170px}
+  .compactFooterMeta{align-items:flex-start!important;gap:10px!important}
+}

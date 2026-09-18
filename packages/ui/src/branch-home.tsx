@@ -54,7 +54,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
   return (
     <LegalModalProvider>
       <main className="branchSite">
-        <section className="branchHero">
+        <section className="branchHero" data-header-theme="light" data-nav-key="#about">
           <SiteHeader items={nav} compact />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="branchHeroImage" src={config.heroImage} alt={`${config.name} 공간`} />
@@ -68,7 +68,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           <p className="branchHeroLabel">{config.englishName}</p>
         </section>
 
-        <section className="branchPhilosophy contentShell" id="about">
+        <section className="branchPhilosophy contentShell" id="about" data-header-theme="light" data-nav-key="#about">
           <div className="branchPhilosophyIntro">
             <p className="eyebrow">OUR PHILOSOPHY</p>
             <h2>{config.introTitle}</h2>
@@ -82,7 +82,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         </section>
 
         {programs.length ? (
-          <section className="branchSection branchPrograms contentShell" id="programs">
+          <section className="branchSection branchPrograms contentShell" id="programs" data-header-theme="light" data-nav-key="#programs">
             <div className="sectionHeading compact"><p className="eyebrow">OUR PROGRAM</p><h2>이 지점에서 만나는 프로그램</h2></div>
             <div className="branchProgramGrid">{programs.map((program, i) => (
               <article key={program.title}><span>{String(i + 1).padStart(2,"0")}</span><h3>{program.title}</h3><p>{program.summary}</p></article>
@@ -91,7 +91,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         ) : null}
 
         {hasSpace ? (
-          <section className="branchSection branchSpace contentShell" id="space">
+          <section className="branchSection branchSpace contentShell" id="space" data-header-theme="light" data-nav-key="#space">
             <div className="sectionHeading compact"><p className="eyebrow">OUR SPACE</p><h2>아이를 위한 따뜻하고 편안한 공간</h2></div>
             {gallery.length ? <div className="spaceRail">{gallery.map((src, i) => <img key={src} src={src} alt={`${config.name} 공간 ${i+1}`} />)}</div> : null}
             {spaceHighlights.length ? <ul className="spaceHighlights">{spaceHighlights.map((item) => <li key={item}>{item}</li>)}</ul> : null}
@@ -99,7 +99,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         ) : null}
 
         {therapists.length ? (
-          <section className="branchSection branchTeam contentShell" id="team">
+          <section className="branchSection branchTeam contentShell" id="team" data-header-theme="light" data-nav-key="#team">
             <div className="sectionHeading compact"><p className="eyebrow">OUR TEAM</p><h2>함께하는 치료사</h2></div>
             <div className="therapistGrid">{therapists.map((therapist) => (
               <article key={therapist.name}>
@@ -111,7 +111,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         ) : null}
 
         {events.length ? (
-          <section className="branchSection contentShell" id="events">
+          <section className="branchSection contentShell" id="events" data-header-theme="light" data-nav-key="#events">
             <div className="sectionHeading compact"><p className="eyebrow">EVENT & NEWS</p><h2>{config.name}의 새로운 소식</h2></div>
             <div className="eventList">{events.map((event) => (
               <article key={event.title}><span>{event.label}</span><div><h3>{event.title}</h3><p>{event.summary}</p></div><time>{event.period}</time></article>
@@ -120,7 +120,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         ) : null}
 
         {hasVisit ? (
-          <section className="branchVisit contentShell" id="visit">
+          <section className="branchVisit contentShell" id="visit" data-header-theme="light" data-nav-key="#visit">
             <div className="branchVisitIdentity">
               <p className="eyebrow">LOCATION</p>
               <h2>{config.name}</h2>
@@ -145,7 +145,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           </section>
         ) : null}
 
-        <section className="branchCta compact" id="contact">
+        <section className="branchCta compact" id="contact" data-header-theme="dark" data-nav-key="#contact">
           <div><p className="eyebrow">CONTACT</p><h2>상담이 필요하시면 문의해주세요.</h2></div>
           <a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
         </section>

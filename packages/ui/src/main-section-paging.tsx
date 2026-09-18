@@ -12,15 +12,25 @@ function isTypingTarget(target: EventTarget | null) {
   return target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
 }
 
+function isNativeTouchTarget(target: EventTarget | null) {
+  return target instanceof Element && Boolean(target.closest("a, button, input, textarea, select, iframe, [data-native-scroll='true']"));
+}
+
 export function MainSectionPaging() {
   useEffect(() => {
     const desktopWheel = window.matchMedia("(min-width: 901px) and (pointer: fine)");
-    const desktopKeyboard = window.matchMedia("(min-width: 901px)");
+    const keyboardPaging = window.matchMedia("(min-width: 901px)");
+    const mobileTouch = window.matchMedia("(max-width: 900px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let locked = false;
     let wheelIntent = 0;
     let wheelIntentTimer = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchLastX = 0;
+    let touchLastY = 0;
+    let touchCaptured = false;
 
     const section = (id: string) => document.getElementById(id);
 
@@ -71,13 +81,11 @@ export function MainSectionPaging() {
               const next = section("process");
               if (next) scrollToTop(next.offsetTop);
             }
+          } else if (y <= programStart + tolerance || program.index === 0) {
+            const previous = section("home");
+            if (previous) scrollToTop(previous.offsetTop);
           } else {
-            if (y <= programStart + tolerance || program.index === 0) {
-              const previous = section("home");
-              if (previous) scrollToTop(previous.offsetTop);
-            } else {
-              scrollToProgramStep(program.index - 1);
-            }
+            scrollToProgramStep(program.index - 1);
           }
           return;
         }
@@ -95,19 +103,14 @@ export function MainSectionPaging() {
         return;
       }
 
-      if (previous.id === "program" && program) {
-        scrollToProgramStep(program.count - 1);
-      } else {
-        scrollToTop(previous.offsetTop);
-      }
+      if (previous.id === "program" && program) scrollToProgramStep(program.count - 1);
+      else scrollToTop(previous.offsetTop);
     };
 
     const registerWheelIntent = (deltaY: number) => {
       window.clearTimeout(wheelIntentTimer);
       wheelIntent += deltaY;
-      wheelIntentTimer = window.setTimeout(() => {
-        wheelIntent = 0;
-      }, 180);
+      wheelIntentTimer = window.setTimeout(() => { wheelIntent = 0; }, 180);
       return Math.abs(wheelIntent) >= 42;
     };
 
@@ -124,22 +127,60 @@ export function MainSectionPaging() {
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!desktopKeyboard.matches || reducedMotion.matches || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || isTypingTarget(event.target)) return;
-
+      if (!keyboardPaging.matches || reducedMotion.matches || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || isTypingTarget(event.target)) return;
       let direction: -1 | 0 | 1 = 0;
       if (event.key === "ArrowDown" || event.key === "PageDown" || (event.key === " " && !event.shiftKey)) direction = 1;
       if (event.key === "ArrowUp" || event.key === "PageUp" || (event.key === " " && event.shiftKey)) direction = -1;
       if (!direction) return;
-
       event.preventDefault();
       if (!locked) move(direction);
     };
 
+    const onTouchStart = (event: TouchEvent) => {
+      if (!mobileTouch.matches || reducedMotion.matches || event.touches.length !== 1 || isNativeTouchTarget(event.target)) {
+        touchCaptured = false;
+        return;
+      }
+      touchStartX = touchLastX = event.touches[0].clientX;
+      touchStartY = touchLastY = event.touches[0].clientY;
+      touchCaptured = true;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!touchCaptured || event.touches.length !== 1) return;
+      touchLastX = event.touches[0].clientX;
+      touchLastY = event.touches[0].clientY;
+      const dx = touchLastX - touchStartX;
+      const dy = touchLastY - touchStartY;
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.15) event.preventDefault();
+    };
+
+    const onTouchEnd = () => {
+      if (!touchCaptured || locked) {
+        touchCaptured = false;
+        return;
+      }
+      const dx = touchLastX - touchStartX;
+      const dy = touchLastY - touchStartY;
+      touchCaptured = false;
+      if (Math.abs(dy) < 48 || Math.abs(dy) <= Math.abs(dx) * 1.15) return;
+      move(dy < 0 ? 1 : -1);
+    };
+
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKeyDown, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.clearTimeout(wheelIntentTimer);
     };
   }, []);
