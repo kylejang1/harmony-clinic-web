@@ -1,11 +1,12 @@
 import { brandContact } from "@harmony/content";
 import { SiteHeader } from "./site-header";
-import { SiteFooter } from "./site-footer";
+import { SiteFooter, type FooterBusinessInfo } from "./site-footer";
 import { LegalModalProvider } from "./legal-modal";
 
 export type BranchTherapist = { name: string; role: string; specialties: string[]; image?: string };
 export type BranchEvent = { title: string; label: string; period: string; summary: string };
 export type BranchProgram = { title: string; summary: string };
+export type BranchVisitDetail = { label: string; lines: string[] };
 export type BranchSiteConfig = {
   code: string;
   name: string;
@@ -16,23 +17,37 @@ export type BranchSiteConfig = {
   heroDescription: string;
   introTitle: string;
   introBody: string;
-  phone: string;
-  address: string;
-  hours: string[];
-  programs: BranchProgram[];
-  therapists: BranchTherapist[];
-  events: BranchEvent[];
-  gallery: string[];
+  phone?: string;
+  address?: string;
+  hours?: string[];
+  programs?: BranchProgram[];
+  therapists?: BranchTherapist[];
+  events?: BranchEvent[];
+  gallery?: string[];
+  spaceHighlights?: string[];
+  visitDetails?: BranchVisitDetail[];
   mapLinks?: { naver?: string; kakao?: string };
+  businessInfo?: FooterBusinessInfo | null;
 };
 
 export function BranchHome({ config }: { config: BranchSiteConfig }) {
+  const programs = config.programs ?? [];
+  const therapists = config.therapists ?? [];
+  const events = config.events ?? [];
+  const gallery = config.gallery ?? [];
+  const spaceHighlights = config.spaceHighlights ?? [];
+  const visitDetails = config.visitDetails ?? [];
+  const hours = config.hours ?? [];
+  const hasSpace = gallery.length > 0 || spaceHighlights.length > 0;
+  const hasVisit = Boolean(config.address || config.phone || hours.length || visitDetails.length || config.mapLinks?.naver || config.mapLinks?.kakao);
+
   const nav = [
     { label: "ABOUT", href: "#about" },
-    { label: "PROGRAMS", href: "#programs" },
-    { label: "TEAM", href: "#team" },
-    { label: "EVENTS", href: "#events" },
-    { label: "VISIT", href: "#visit" }
+    ...(programs.length ? [{ label: "PROGRAMS", href: "#programs" }] : []),
+    ...(therapists.length ? [{ label: "TEAM", href: "#team" }] : []),
+    ...(events.length ? [{ label: "EVENTS", href: "#events" }] : []),
+    ...(hasVisit ? [{ label: "VISIT", href: "#visit" }] : []),
+    { label: "CONTACT", href: "#contact" }
   ];
 
   return (
@@ -47,7 +62,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
             <p className="eyebrow">{config.heroKicker}</p>
             <h1>{config.heroTitle}</h1>
             <p>{config.heroDescription}</p>
-            <a className="primaryButton" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
+            <a className="primaryButton" href={`mailto:${brandContact.email}`}>이메일 상담 <span>→</span></a>
           </div>
           <p className="branchHeroLabel">{config.englishName}</p>
         </section>
@@ -58,46 +73,74 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           <p>{config.introBody}</p>
         </section>
 
-        <section className="branchSection contentShell" id="programs">
-          <div className="sectionHeading"><p className="eyebrow">PROGRAMS</p><h2>이 지점에서 만나는 프로그램</h2></div>
-          <div className="branchProgramGrid">{config.programs.map((program, i) => (
-            <article key={program.title}><span>{String(i + 1).padStart(2,"0")}</span><h3>{program.title}</h3><p>{program.summary}</p></article>
-          ))}</div>
-        </section>
+        {programs.length ? (
+          <section className="branchSection contentShell" id="programs">
+            <div className="sectionHeading"><p className="eyebrow">PROGRAMS</p><h2>이 지점에서 만나는 프로그램</h2></div>
+            <div className="branchProgramGrid">{programs.map((program, i) => (
+              <article key={program.title}><span>{String(i + 1).padStart(2,"0")}</span><h3>{program.title}</h3><p>{program.summary}</p></article>
+            ))}</div>
+          </section>
+        ) : null}
 
-        <section className="branchSection branchTeam contentShell" id="team">
-          <div className="sectionHeading"><p className="eyebrow">OUR TEAM</p><h2>함께하는 치료사</h2></div>
-          <div className="therapistGrid">{config.therapists.map((therapist) => (
-            <article key={therapist.name}>
-              <div className="therapistImage">{therapist.image ? <img src={therapist.image} alt={therapist.name} /> : <span>{therapist.name.slice(0,1)}</span>}</div>
-              <p className="eyebrow">{therapist.role}</p><h3>{therapist.name}</h3><p>{therapist.specialties.join(" · ")}</p>
-            </article>
-          ))}</div>
-        </section>
+        {therapists.length ? (
+          <section className="branchSection branchTeam contentShell" id="team">
+            <div className="sectionHeading"><p className="eyebrow">OUR TEAM</p><h2>함께하는 치료사</h2></div>
+            <div className="therapistGrid">{therapists.map((therapist) => (
+              <article key={therapist.name}>
+                <div className="therapistImage">{therapist.image ? <img src={therapist.image} alt={therapist.name} /> : <span>{therapist.name.slice(0,1)}</span>}</div>
+                <p className="eyebrow">{therapist.role}</p><h3>{therapist.name}</h3><p>{therapist.specialties.join(" · ")}</p>
+              </article>
+            ))}</div>
+          </section>
+        ) : null}
 
-        <section className="branchSection contentShell" id="events">
-          <div className="sectionHeading"><p className="eyebrow">EVENT & NEWS</p><h2>{config.name}의 새로운 소식</h2></div>
-          <div className="eventList">{config.events.map((event) => (
-            <article key={event.title}><span>{event.label}</span><div><h3>{event.title}</h3><p>{event.summary}</p></div><time>{event.period}</time></article>
-          ))}</div>
-        </section>
+        {events.length ? (
+          <section className="branchSection contentShell" id="events">
+            <div className="sectionHeading"><p className="eyebrow">EVENT & NEWS</p><h2>{config.name}의 새로운 소식</h2></div>
+            <div className="eventList">{events.map((event) => (
+              <article key={event.title}><span>{event.label}</span><div><h3>{event.title}</h3><p>{event.summary}</p></div><time>{event.period}</time></article>
+            ))}</div>
+          </section>
+        ) : null}
 
-        <section className="branchSection contentShell">
-          <div className="sectionHeading"><p className="eyebrow">SPACE</p><h2>치료와 상담이 이루어지는 공간</h2></div>
-          <div className="spaceRail">{config.gallery.map((src, i) => <img key={src} src={src} alt={`${config.name} 공간 ${i+1}`} />)}</div>
-        </section>
+        {hasSpace ? (
+          <section className="branchSection contentShell" id="space">
+            <div className="sectionHeading"><p className="eyebrow">SPACE</p><h2>치료와 상담이 이루어지는 공간</h2></div>
+            {gallery.length ? <div className="spaceRail">{gallery.map((src, i) => <img key={src} src={src} alt={`${config.name} 공간 ${i+1}`} />)}</div> : null}
+            {spaceHighlights.length ? <ul className="spaceHighlights">{spaceHighlights.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+          </section>
+        ) : null}
 
-        <section className="branchVisit contentShell" id="visit">
-          <div><p className="eyebrow">VISIT</p><h2>{config.name}</h2><p>{config.address}</p><p className="branchPhone">{config.phone}</p></div>
-          <div className="hoursList">{config.hours.map((line) => <p key={line}>{line}</p>)}</div>
-          <div className="mapButtons">
-            {config.mapLinks?.naver ? <a href={config.mapLinks.naver} target="_blank" rel="noreferrer">네이버 지도 ↗</a> : null}
-            {config.mapLinks?.kakao ? <a href={config.mapLinks.kakao} target="_blank" rel="noreferrer">카카오맵 ↗</a> : null}
-          </div>
-        </section>
+        {hasVisit ? (
+          <section className="branchVisit contentShell" id="visit">
+            <div>
+              <p className="eyebrow">VISIT</p>
+              <h2>{config.name}</h2>
+              {config.address ? <p>{config.address}</p> : null}
+              {config.phone ? <p className="branchPhone">{config.phone}</p> : null}
+            </div>
+            <div className="branchVisitInfo">
+              {hours.map((line) => <p key={line}>{line}</p>)}
+              {visitDetails.map((detail) => (
+                <div className="visitDetail" key={detail.label}>
+                  <span>{detail.label}</span>
+                  {detail.lines.map((line) => <p key={line}>{line}</p>)}
+                </div>
+              ))}
+            </div>
+            <div className="mapButtons">
+              {config.mapLinks?.naver ? <a href={config.mapLinks.naver} target="_blank" rel="noreferrer">네이버 지도 ↗</a> : null}
+              {config.mapLinks?.kakao ? <a href={config.mapLinks.kakao} target="_blank" rel="noreferrer">카카오맵 ↗</a> : null}
+            </div>
+          </section>
+        ) : null}
 
-        <section className="branchCta"><p className="eyebrow">CONTACT</p><h2>이 지점에 상담을 문의해보세요.</h2><a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a></section>
-        <SiteFooter />
+        <section className="branchCta" id="contact">
+          <p className="eyebrow">CONTACT</p>
+          <h2>상담이 필요하시면 이메일로 문의해주세요.</h2>
+          <a className="primaryButton light" href={`mailto:${brandContact.email}`}>이메일 상담 <span>→</span></a>
+        </section>
+        <SiteFooter businessInfo={config.businessInfo ?? null} />
       </main>
     </LegalModalProvider>
   );
