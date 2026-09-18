@@ -1,0 +1,21 @@
+{
+  "name": "harmony-clinic-web",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:main": "npm run dev --workspace=@harmony/main",
+    "dev:gangnam": "npm run dev --workspace=@harmony/gangnam",
+    "dev:daejeon": "npm run dev --workspace=@harmony/daejeon",
+    "build": "npm run build --workspace=@harmony/main && npm run build --workspace=@harmony/gangnam && npm run build --workspace=@harmony/daejeon",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "verify": "npm run typecheck && npm run build"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}
