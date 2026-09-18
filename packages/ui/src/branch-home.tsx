@@ -97,7 +97,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         </section>
 
         <section className="branchCta"><p className="eyebrow">CONTACT</p><h2>이 지점에 상담을 문의해보세요.</h2><a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a></section>
-        <SiteFooter businessLine={`${config.name} · ${config.address} · ${config.phone}`} />
+        <SiteFooter />
       </main>
     </LegalModalProvider>
   );

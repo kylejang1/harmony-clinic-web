@@ -51,7 +51,7 @@ function SocialIcon({ label }: { label: string }) {
   }
 }
 
-export function SiteFooter({ logo = "/logo.png", businessLine }: { logo?: string; businessLine?: string }) {
+export function SiteFooter({ logo = "/logo.png" }: { logo?: string }) {
   return (
     <footer className="siteFooter">
       <div className="footerTop">
@@ -88,7 +88,11 @@ export function SiteFooter({ logo = "/logo.png", businessLine }: { logo?: string
           <span className="footerInfoLabel">대표자</span>
           <p className="footerInfoValue">{brandContact.representative}</p>
         </div>
-        <div className="footerInfoItem footerInfoItemWide">
+        <div className="footerInfoItem">
+          <span className="footerInfoLabel">사업자등록번호</span>
+          <p className="footerInfoValue">{brandContact.businessRegistrationNumber}</p>
+        </div>
+        <div className="footerInfoItem footerInfoItemAddress">
           <span className="footerInfoLabel">주소</span>
           <p className="footerInfoValue">{brandContact.address}</p>
         </div>
@@ -100,13 +104,8 @@ export function SiteFooter({ logo = "/logo.png", businessLine }: { logo?: string
           <span className="footerInfoLabel">이메일</span>
           <p className="footerInfoValue">{brandContact.email}</p>
         </div>
-        <div className="footerInfoItem">
-          <span className="footerInfoLabel">사업자등록번호</span>
-          <p className="footerInfoValue">{brandContact.businessRegistrationNumber}</p>
-        </div>
       </div>
 
-      {businessLine ? <p className="footerBusiness">{businessLine}</p> : null}
 
       <div className="footerMeta">
         <LegalButtons />
