@@ -63,3 +63,12 @@
   .branchContactInfo h2{font-size:28px}
   .branchContactList>div{grid-template-columns:62px minmax(0,1fr)}
 }
+
+
+.branchOverlayHeader .siteHeader{position:absolute!important;inset:0 0 auto 0;background:transparent!important;color:var(--ink)!important}
+.branchSubHeader{height:82px;background:#faf8f4;border-bottom:1px solid var(--line)}
+.branchSubHeader .siteHeader{position:relative!important;inset:auto!important;height:82px;background:#faf8f4!important;color:var(--ink)!important}
+.branchSectionMore{display:block;width:fit-content;margin:22px auto 0;padding-bottom:5px;border-bottom:1px solid currentColor;font-size:12px}
+.branchOverviewVisit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.6fr) auto;gap:28px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.branchPageIntro{padding:86px 0 54px}.branchPageIntro h1{margin:0;font-size:clamp(40px,4.8vw,68px);font-weight:300;line-height:1.12;letter-spacing:-.06em;white-space:pre-line}
+.kakaoMapPlaceholder{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:28px;background:#e7e1d9;text-align:center}.kakaoRoughMap.is-ready .kakaoMapPlaceholder{display:none}.kakaoRoughMap.is-ready .kakaoMapLayer{opacity:1}

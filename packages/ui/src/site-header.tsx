@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export type HeaderItem = { label: string; href: string };
@@ -10,8 +11,9 @@ function getHash(href: string) {
   return index >= 0 ? href.slice(index) : "";
 }
 
-export function SiteHeader({ logo = "/logo.png", items, compact = false }: { logo?: string; items: HeaderItem[]; compact?: boolean }) {
+export function SiteHeader({ logo = "/logo.png", items, compact = false, homeHref = "/" }: { logo?: string; items: HeaderItem[]; compact?: boolean; homeHref?: string }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const [onDark, setOnDark] = useState(false);
   const [activeHref, setActiveHref] = useState("");
 
@@ -69,13 +71,14 @@ export function SiteHeader({ logo = "/logo.png", items, compact = false }: { log
   return (
     <>
       <header className={`siteHeader ${compact ? "siteHeaderCompact" : ""} ${onDark && !open ? "is-on-dark" : ""} ${open ? "is-menu-open" : ""}`}>
-        <Link href="/" className="siteBrand" aria-label="하모니 홈" onClick={() => setOpen(false)}>
+        <Link href={homeHref} className="siteBrand" aria-label="하모니 홈" onClick={() => setOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} alt="하모니 발달클리닉" />
         </Link>
         <nav className="siteNav" aria-label="주요 메뉴">
           {items.map((item) => {
-            const active = activeHref === item.href;
+            const hash = getHash(item.href);
+            const active = hash ? activeHref === item.href : pathname === item.href;
             return <Link key={item.href} className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href}>{item.label}</Link>;
           })}
         </nav>
@@ -92,7 +95,8 @@ export function SiteHeader({ logo = "/logo.png", items, compact = false }: { log
       <div className={`mobileMenu ${open ? "isOpen" : ""}`} aria-hidden={!open}>
         <nav aria-label="모바일 메뉴">
           {items.map((item, index) => {
-            const active = activeHref === item.href;
+            const hash = getHash(item.href);
+            const active = hash ? activeHref === item.href : pathname === item.href;
             return (
               <Link key={item.href} className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href} onClick={() => setOpen(false)}>
                 <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
