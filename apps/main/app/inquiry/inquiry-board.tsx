@@ -181,13 +181,13 @@ export function InquiryBoard() {
         </div>
       ) : (
         <div className="inquiryLookupLayout">
-          <form className="inquiryLookupForm" onSubmit={loadThread}>
-            <div>
-              <p className="eyebrow">LOOK UP</p>
-              <h2>문의 답변 확인</h2>
+          <form className="inquiryLookupForm inquiryLookupCompact" onSubmit={loadThread}>
+            <div className="inquiryLookupIntro">
+              <strong>문의 조회</strong>
+              <span>문의번호와 접근코드를 입력해주세요.</span>
             </div>
-            <label><span>문의번호</span><input value={inquiryId} onChange={(event) => setInquiryId(event.target.value)} required /></label>
-            <label><span>접근코드</span><input value={accessToken} onChange={(event) => setAccessToken(event.target.value)} required /></label>
+            <label><span>문의번호</span><input value={inquiryId} onChange={(event) => setInquiryId(event.target.value)} placeholder="문의번호" required /></label>
+            <label><span>접근코드</span><input value={accessToken} onChange={(event) => setAccessToken(event.target.value)} placeholder="접근코드" required /></label>
             <button type="submit" disabled={lookupLoading}>{lookupLoading ? "조회 중…" : "조회"}</button>
           </form>
 
