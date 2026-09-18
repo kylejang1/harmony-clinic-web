@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SECTION_IDS = ["top", "home", "program", "process", "locations", "contact"] as const;
+const SECTION_IDS = ["top", "about", "program", "process", "locations", "contact"] as const;
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
@@ -82,7 +82,7 @@ export function MainSectionPaging() {
               if (next) scrollToTop(next.offsetTop);
             }
           } else if (y <= programStart + tolerance || program.index === 0) {
-            const previous = section("home");
+            const previous = section("about");
             if (previous) scrollToTop(previous.offsetTop);
           } else {
             scrollToProgramStep(program.index - 1);

@@ -20,6 +20,7 @@ export default function HomePage() {
         <section className="hero" id="top" data-header-theme="light" data-nav-key="#top">
           <SiteHeader items={[
             { label: "HOME", href: "#top" },
+            { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
             { label: "PROCESS", href: "#process" },
             { label: "CONTACT", href: "#contact" }
@@ -36,7 +37,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="philosophy sectionShell" id="home" data-header-theme="light" data-nav-key="#top">
+        <section className="philosophy sectionShell" id="about" data-header-theme="light" data-nav-key="#about">
           <div className="sectionTitle center">
             <p className="eyebrow">HARMONY CHILD DEVELOPMENT CLINIC</p>
             <h2>아이들의 발달과 성장을 위한<br />전문치료 교육기관입니다.</h2>
