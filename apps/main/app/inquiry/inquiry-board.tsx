@@ -51,7 +51,8 @@ export function InquiryBoard() {
     setSubmitting(true);
     setError("");
 
-    const formElement = event.currentTarget;\n    const form = new FormData(formElement);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       location: String(form.get("location") || ""),
       name: String(form.get("name") || ""),
