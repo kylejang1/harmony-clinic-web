@@ -1,3 +1,4 @@
+import { brandContact } from "@harmony/content";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { LegalModalProvider } from "./legal-modal";
@@ -46,7 +47,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
             <p className="eyebrow">{config.heroKicker}</p>
             <h1>{config.heroTitle}</h1>
             <p>{config.heroDescription}</p>
-            <a className="primaryButton" href={`tel:${config.phone.replace(/-/g, "")}`}>상담 문의 <span>→</span></a>
+            <a className="primaryButton" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
           </div>
           <p className="branchHeroLabel">{config.englishName}</p>
         </section>
@@ -87,7 +88,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
         </section>
 
         <section className="branchVisit contentShell" id="visit">
-          <div><p className="eyebrow">VISIT</p><h2>{config.name}</h2><p>{config.address}</p><a href={`tel:${config.phone.replace(/-/g, "")}`}>{config.phone}</a></div>
+          <div><p className="eyebrow">VISIT</p><h2>{config.name}</h2><p>{config.address}</p><p className="branchPhone">{config.phone}</p></div>
           <div className="hoursList">{config.hours.map((line) => <p key={line}>{line}</p>)}</div>
           <div className="mapButtons">
             {config.mapLinks?.naver ? <a href={config.mapLinks.naver} target="_blank" rel="noreferrer">네이버 지도 ↗</a> : null}
@@ -95,7 +96,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           </div>
         </section>
 
-        <section className="branchCta"><p className="eyebrow">CONTACT</p><h2>이 지점에 상담을 문의해보세요.</h2><a className="primaryButton light" href={`tel:${config.phone.replace(/-/g, "")}`}>전화 상담 <span>→</span></a></section>
+        <section className="branchCta"><p className="eyebrow">CONTACT</p><h2>이 지점에 상담을 문의해보세요.</h2><a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a></section>
         <SiteFooter businessLine={`${config.name} · ${config.address} · ${config.phone}`} />
       </main>
     </LegalModalProvider>

@@ -4,3 +4,4 @@ export * from "./legal-modal";
 export * from "./program-showcase";
 export * from "./site-footer";
 export * from "./site-header";
+export * from "./main-section-paging";

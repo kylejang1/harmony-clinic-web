@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { brandContact, brandPrograms, brandStory, centers, therapyProcess } from "@harmony/content";
-import { CenterSlider, LegalModalProvider, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
+import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -12,6 +12,7 @@ export default function HomePage() {
   return (
     <LegalModalProvider>
       <main>
+        <MainSectionPaging />
         <section className="hero" id="top">
           <SiteHeader items={[
             { label: "HOME", href: "#top" },
@@ -68,8 +69,7 @@ export default function HomePage() {
         <section className="contactStrip" id="contact">
           <div><p className="eyebrow">CONTACT</p><h2>어떤 도움이 필요한지 먼저 들려주세요.</h2><p className="contactDetails">{brandContact.email} · {brandContact.phone}</p></div>
           <div className="contactActions">
-            <a className="primaryButton light" href={`tel:${brandContact.phone.replace(/-/g, "")}`}>전화 상담 <span>→</span></a>
-            <a className="contactMail" href={`mailto:${brandContact.email}`}>이메일 문의</a>
+            <a className="primaryButton light" href={`mailto:${brandContact.email}`}>상담 문의 <span>→</span></a>
           </div>
         </section>
 
