@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./restored.css";
 
 export const metadata: Metadata = {
   title: "하모니 발달클리닉 | Harmony Clinic",
