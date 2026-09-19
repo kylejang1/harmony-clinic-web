@@ -232,7 +232,7 @@
   grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);
   gap:8vw;
   align-items:end;
-  padding:78px 0 46px;
+  padding:64px 0 42px;
 }
 
 .programDirectoryHero h1 {
@@ -252,7 +252,7 @@
 
 .programDirectoryTabs {
   position:sticky;
-  top:92px;
+  top:0;
   z-index:12;
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -293,7 +293,7 @@
 
 .programDirectoryAside {
   position:sticky;
-  top:172px;
+  top:82px;
   align-self:start;
 }
 
@@ -330,7 +330,7 @@
 }
 
 .programDirectorySection {
-  scroll-margin-top:168px;
+  scroll-margin-top:76px;
   padding:0 0 62px;
   margin-bottom:62px;
   border-bottom:1px solid var(--line);
@@ -570,7 +570,7 @@
   }
 
   .programDirectoryTabs {
-    top:76px;
+    top:0;
     overflow-x:auto;
     display:flex;
     white-space:nowrap;
@@ -595,7 +595,7 @@
   }
 
   .programDirectorySection {
-    scroll-margin-top:142px;
+    scroll-margin-top:72px;
     margin-bottom:48px;
     padding-bottom:48px;
   }

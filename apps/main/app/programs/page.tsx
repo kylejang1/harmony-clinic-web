@@ -1,6 +1,7 @@
 import type { BrandProgram } from "@harmony/content";
 import { brandContact, brandPrograms, therapyProcess } from "@harmony/content";
-import { LegalModalProvider, SiteFooter, SiteHeader } from "@harmony/ui";
+import { LegalModalProvider, SiteFooter } from "@harmony/ui";
+import { SubpageHeader } from "../../components/subpage-header";
 
 const categories = [
   {
@@ -53,14 +54,7 @@ export default function ProgramsPage() {
   return (
     <LegalModalProvider>
       <main className="programDirectoryPage">
-        <div className="subHeader">
-          <SiteHeader items={[
-            { label: "HOME", href: "/" },
-            { label: "PROGRAM", href: "#directory" },
-            { label: "PROCESS", href: "#process" },
-            { label: "CONTACT", href: "/#contact" }
-          ]} />
-        </div>
+        <SubpageHeader label="PROGRAM" />
 
         <section className="programDirectoryHero sectionShell">
           <div>

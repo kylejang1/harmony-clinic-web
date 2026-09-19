@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { brandPrograms, brandStory, centers } from "@harmony/content";
 import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
-import { fetchPublicBoards, getEventMetadata, getLocationLabel } from "../lib/boards";
-import { formatEventPeriod } from "../lib/events";
+import { fetchPublicBoards, getLocationLabel } from "../lib/boards";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -19,12 +18,7 @@ function formatNoticeDate(value: string | null, fallback: string) {
 }
 
 export default async function HomePage() {
-  const [noticeRows, eventRows] = await Promise.all([
-    fetchPublicBoards("NOTICE"),
-    fetchPublicBoards("EVENT")
-  ]);
-  const notices = noticeRows.slice(0, 4);
-  const events = eventRows.slice(0, 3);
+  const notices = (await fetchPublicBoards("NOTICE")).slice(0, 5);
 
   return (
     <LegalModalProvider>
@@ -66,63 +60,58 @@ export default async function HomePage() {
         <ProgramShowcase programs={showcasePrograms} />
 
         <section className="homeCommunity sectionShell" id="community" data-header-theme="light" data-nav-key="#community">
-          <div className="sectionTitle split">
+          <div className="homeCommunityHeading">
             <div>
               <p className="eyebrow">COMMUNITY</p>
-              <h2>하모니의 새로운 소식을<br />확인하세요.</h2>
+              <h2>하모니의 새로운 소식과<br />상담 창구입니다.</h2>
             </div>
-            <div className="homeCommunityActions">
-              <Link href="/notices">공지사항 전체 보기 →</Link>
-              <Link href="/events">이벤트 보기 →</Link>
-              <Link href="/inquiry">1:1 문의 →</Link>
+            <div className="homeCommunityHeadingAside">
+              <p>새 공지사항을 확인하고, 필요한 상담은 1:1 문의로 바로 남길 수 있습니다.</p>
+              <Link href="/events">이벤트 보기 <span>→</span></Link>
             </div>
           </div>
 
-          <div className="homeNoticeList">
-            {notices.length ? notices.map((notice) => (
-              <Link className="homeNoticeRow" href={`/notices/${notice.id}`} key={notice.id}>
-                <div className="homeNoticeMeta">
-                  {notice.is_pinned ? <span>중요</span> : null}
-                  <b>{getLocationLabel(notice.location_id)}</b>
-                  <time>{formatNoticeDate(notice.published_at, notice.created_at)}</time>
+          <div className="homeCommunityGrid">
+            <div className="homeCommunityNotices">
+              <div className="homeCommunityPanelHeader">
+                <div>
+                  <span>NOTICE</span>
+                  <h3>공지사항</h3>
                 </div>
-                <h3>{notice.title}</h3>
-                <p>{notice.content.replace(/\s+/g, " ").slice(0, 110)}{notice.content.length > 110 ? "…" : ""}</p>
-                <i aria-hidden="true">→</i>
-              </Link>
-            )) : (
-              <div className="homeNoticeEmpty"><p>등록된 공지사항이 없습니다.</p></div>
-            )}
-          </div>
-
-          {events.length ? (
-            <div className="homeEvents">
-              <div className="homeEventsHeading">
-                <p className="eyebrow">CURRENT EVENTS</p>
-                <Link href="/events">전체 이벤트 →</Link>
+                <Link href="/notices">전체 보기 <span>→</span></Link>
               </div>
-              <div className="homeEventGrid">
-                {events.map((event) => {
-                  const metadata = getEventMetadata(event);
-                  return (
-                    <Link className="homeEventCard" href={`/events/${event.id}`} key={event.id}>
-                      <div className="homeEventImage">
-                        {metadata.imageUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={metadata.imageUrl} alt="" />
-                        ) : <span>HARMONY EVENT</span>}
-                      </div>
-                      <div className="homeEventCopy">
-                        <small>{getLocationLabel(event.location_id)} · {formatEventPeriod(event)}</small>
-                        <h3>{event.title}</h3>
-                        <p>{event.content.replace(/\s+/g, " ").slice(0, 90)}{event.content.length > 90 ? "…" : ""}</p>
-                      </div>
-                    </Link>
-                  );
-                })}
+
+              <div className="homeNoticeList">
+                {notices.length ? notices.map((notice) => (
+                  <Link className="homeNoticeRow" href={`/notices/${notice.id}`} key={notice.id}>
+                    <div className="homeNoticeMeta">
+                      {notice.is_pinned ? <span>중요</span> : null}
+                      <b>{getLocationLabel(notice.location_id)}</b>
+                      <time>{formatNoticeDate(notice.published_at, notice.created_at)}</time>
+                    </div>
+                    <h3>{notice.title}</h3>
+                    <i aria-hidden="true">→</i>
+                  </Link>
+                )) : (
+                  <div className="homeNoticeEmpty">
+                    <p>등록된 공지사항이 없습니다.</p>
+                  </div>
+                )}
               </div>
             </div>
-          ) : null}
+
+            <Link className="homeInquiryPanel" href="/inquiry">
+              <div>
+                <p className="eyebrow">1:1 INQUIRY</p>
+                <h3>궁금한 점을<br />편하게 남겨주세요.</h3>
+                <p>문의 등록부터 기존 문의의 답변 확인까지 한 화면에서 이어서 이용할 수 있습니다.</p>
+              </div>
+              <div className="homeInquiryPanelFooter">
+                <span>문의 등록 · 답변 확인</span>
+                <strong>1:1 문의하기 <i aria-hidden="true">→</i></strong>
+              </div>
+            </Link>
+          </div>
         </section>
 
         <section className="locations sectionShell" id="contact" data-header-theme="light" data-nav-key="#contact">

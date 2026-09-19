@@ -215,3 +215,77 @@
 .mobileMenu nav a.isActive span {
   color:var(--ink);
 }
+
+
+/* Standalone subpages */
+.subpageHeader {
+  position:relative;
+  z-index:20;
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  padding:0 4vw;
+  border-bottom:1px solid var(--line);
+  background:rgba(250,248,244,.97);
+}
+
+.subpageBrand {
+  width:min(260px,25vw);
+}
+
+.subpageBrand img {
+  width:100%;
+  height:auto;
+}
+
+.subpageHeaderSide {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.subpageHeaderSide>span {
+  color:#99928a;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.26em;
+}
+
+.subpageHomeLink {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.04em;
+}
+
+.subpageHomeLink span {
+  font-size:14px;
+  font-weight:400;
+}
+
+@media(max-width:900px) {
+  .subpageHeader {
+    height:68px;
+    padding:0 20px;
+  }
+
+  .subpageBrand {
+    width:min(215px,60vw);
+  }
+
+  .subpageHeaderSide {
+    gap:14px;
+  }
+
+  .subpageHeaderSide>span {
+    display:none;
+  }
+
+  .subpageHomeLink {
+    font-size:10px;
+  }
+}
