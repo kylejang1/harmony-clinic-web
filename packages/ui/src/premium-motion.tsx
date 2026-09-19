@@ -80,7 +80,7 @@ const DEPTH_SELECTORS = [
   ".centerSlide"
 ].join(",");
 
-const PARALLAX_IMAGE_SELECTORS = [
+const MOTION_IMAGE_SELECTORS = [
   ".branchSpaceCard > img",
   ".programHubCardMedia > img",
   ".programInfoMedia > img",
@@ -88,13 +88,14 @@ const PARALLAX_IMAGE_SELECTORS = [
   ".centerImage img"
 ].join(",");
 
-const MASK_SELECTORS = [
-  ".branchSpaceCard > img",
-  ".programHubCardMedia > img",
-  ".programInfoMedia > img",
-  ".programProcessGallery figure > img",
-  ".centerImage img"
-].join(",");
+function hexToRgb(hex: string) {
+  const value = hex.replace("#", "");
+  return [
+    Number.parseInt(value.slice(0, 2), 16),
+    Number.parseInt(value.slice(2, 4), 16),
+    Number.parseInt(value.slice(4, 6), 16)
+  ] as const;
+}
 
 export function PremiumMotion() {
   const pathname = usePathname();
@@ -114,10 +115,10 @@ export function PremiumMotion() {
 
     const typeItems = Array.from(document.querySelectorAll<HTMLElement>(TYPE_SELECTORS));
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
-    const maskItems = Array.from(document.querySelectorAll<HTMLElement>(MASK_SELECTORS));
+    const maskItems = Array.from(document.querySelectorAll<HTMLElement>(MOTION_IMAGE_SELECTORS));
     const lineItems = Array.from(document.querySelectorAll<HTMLElement>(LINE_SELECTORS));
     const depthItems = Array.from(document.querySelectorAll<HTMLElement>(DEPTH_SELECTORS));
-    const parallaxImages = Array.from(document.querySelectorAll<HTMLImageElement>(PARALLAX_IMAGE_SELECTORS));
+    const parallaxImages = Array.from(document.querySelectorAll<HTMLImageElement>(MOTION_IMAGE_SELECTORS));
     const finePointer = window.matchMedia("(min-width: 901px) and (pointer: fine)");
     const mainSurface = document.querySelector<HTMLElement>("main");
     const originalSurface = mainSurface?.style.backgroundColor ?? "";
@@ -285,16 +286,8 @@ export function PremiumMotion() {
         const raw = Math.min(1, Math.max(0, (focus - start) / Math.max(end - start, 1)));
         const eased = raw * raw * (3 - 2 * raw);
 
-        const parseHex = (hex: string) => {
-          const value = hex.replace("#", "");
-          return [
-            Number.parseInt(value.slice(0, 2), 16),
-            Number.parseInt(value.slice(2, 4), 16),
-            Number.parseInt(value.slice(4, 6), 16)
-          ];
-        };
-        const from = parseHex(current.color);
-        const to = parseHex(next.color);
+        const from = hexToRgb(current.color);
+        const to = hexToRgb(next.color);
         const mixed = from.map((value, index) => Math.round(value + (to[index] - value) * eased));
         mainSurface.style.backgroundColor = `rgb(${mixed[0]}, ${mixed[1]}, ${mixed[2]})`;
       }

@@ -195,26 +195,23 @@ Mobile/tablet touch:
 
 ## Motion
 
-- motion은 navigation/state 이해와 premium editorial feeling을 강화하되 콘텐츠보다 앞서지 않음
-- Hero: copy stagger reveal + desktop에서만 미세한 media/copy parallax
-- Section/card: IntersectionObserver 기반 1회 reveal, 짧은 stagger 사용
-- Image: Space/Program/Process/Center 이미지에 mask reveal과 2~3% hover zoom 허용
-- Community: row 이동과 divider sweep 정도의 micro-interaction만 사용
-- Header: main hero 스크롤 후 compact translucent + blur 상태로 전환
-- animation은 `transform`, `opacity`, `clip-path` 중심으로 구현하고 frame 단위 layout property 변경을 피함
-- mobile에서는 parallax를 사용하지 않고 reveal/hover 효과를 축소
-- `prefers-reduced-motion: reduce`에서는 scroll effect, smooth scroll, animation, transition을 최소화
-- internal route change: 첫 로드에는 표시하지 않고 실제 pathname 변경 시에만 짧은 warm curtain reveal 사용
-- fine-pointer desktop: card surface에 pointer spotlight depth 허용, 콘텐츠 위치 자체는 변경하지 않음
-- visible card media: object-position 기반의 미세한 내부 parallax 허용, mobile/coarse pointer에서는 비활성화
-- section/subnav divider: 1회 line-draw reveal 사용 가능
-- explicit `<br>`/newline이 있는 대형 제목은 line-by-line mask typography 사용 가능; 자동 줄바꿈을 재분할하지 않음
-- desktop에서는 section tone을 viewport 중심 기준으로 부드럽게 보간하고, paired text/media는 반대 방향의 10~12px 이내 scroll choreography 허용
-- global scroll progress line은 2px 이하로 유지
-- 카드 light sweep은 hover당 1회만 실행하고 layout geometry는 변경하지 않음
-- ambient grain은 3% 미만 opacity로 유지하며 mobile에서는 animation 비활성화
-- program image change는 blur→focus, detail open은 짧은 opacity/translate reveal 사용 가능
-- hover-only 정보 전달 금지
+- 움직임은 정보 구조와 상태 변화를 돕고, 정적인 레이아웃의 완성도를 높이는 용도로 사용합니다.
+- Hero: 텍스트 순차 reveal과 데스크톱 스크롤 기반의 미세한 media/copy parallax를 사용합니다. 마우스 위치를 따라 Hero가 움직이는 효과는 사용하지 않습니다.
+- Section/Card: `IntersectionObserver` 기반의 1회 reveal과 짧은 stagger를 사용합니다.
+- Image: Space/Program/Process/Center 이미지는 mask reveal, 미세한 내부 parallax, 2~3% 이내 hover zoom을 허용합니다.
+- Typography: 콘텐츠에 명시된 `<br>` 또는 newline만 line-by-line mask 대상으로 사용하며 자동 줄바꿈 결과를 재분할하지 않습니다.
+- Community: row 이동과 divider sweep 정도의 작은 상호작용만 사용합니다.
+- Header: 메인 Hero를 스크롤한 뒤 compact translucent + blur 상태로 전환합니다.
+- Route: 첫 진입에는 표시하지 않고 실제 pathname 변경 시에만 짧은 warm curtain reveal을 사용합니다.
+- Card surface: 데스크톱의 fine pointer에서만 약한 spotlight depth와 hover light sweep을 사용하며 카드 크기나 배치는 움직이지 않습니다.
+- Section tone: 데스크톱에서 viewport 중심을 기준으로 웜 뉴트럴 배경을 부드럽게 보간할 수 있습니다.
+- Scroll choreography: paired text/media 이동량은 약 10~12px 이내로 제한합니다.
+- Program: 이미지 전환은 blur → focus, 상세 펼침은 짧은 opacity/translate reveal을 사용합니다.
+- Global: 상단 scroll progress line은 2px 이하, ambient grain은 3% 미만 opacity로 유지합니다.
+- 애니메이션은 `transform`, `opacity`, `clip-path`, `object-position` 중심으로 구현하고 프레임마다 layout property를 변경하지 않습니다.
+- 모바일/coarse pointer에서는 spotlight, 내부 parallax 등 무거운 효과를 줄이거나 비활성화합니다.
+- `prefers-reduced-motion: reduce`에서는 scroll effect, smooth scroll, animation, transition을 최소화합니다.
+- hover 상태만으로 중요한 정보를 전달하지 않습니다.
 
 ## 검수 체크리스트
 
