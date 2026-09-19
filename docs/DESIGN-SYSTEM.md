@@ -229,9 +229,3 @@ Mobile/tablet touch:
 9. reduced motion 환경에서 페이지 이동 가능 여부 확인
 
 
-### Motion Lab
-
-- `/motion-lab` is a noindex, unlinked experimental route for comparing advanced visual effects.
-- It may demonstrate CSS mask/slice transitions, SVG displacement, and WebGL shader distortion.
-- Experimental effects must not be added to production navigation or core flows until explicitly selected.
-- Custom cursor effects are not part of the design direction.
