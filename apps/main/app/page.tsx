@@ -36,7 +36,7 @@ export default async function HomePage() {
             { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
             { label: "COMMUNITY", href: "#community" },
-            { label: "CONTACT", href: "#contact" }
+            { label: "CENTERS", href: "#centers" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">
             <source src="/hero/hero.mp4" type="video/mp4" />
@@ -142,7 +142,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="locations sectionShell" id="contact" data-header-theme="light" data-nav-key="#contact">
+        <section className="locations sectionShell" id="centers" data-header-theme="light" data-nav-key="#centers">
           <div className="sectionTitle split">
             <div><p className="eyebrow">OUR CENTERS</p><h2>가까운 지점을 선택해<br />상담과 방문 정보를 확인하세요.</h2></div>
             <p>각 지점의 프로그램, 치료사, 이벤트, 주소와 교통 정보는 지점 페이지에서 독립적으로 안내합니다.</p>

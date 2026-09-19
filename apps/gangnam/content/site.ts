@@ -22,10 +22,40 @@ export const gangnamSite: BranchSiteConfig = {
     { title: "상담 프로그램", summary: "아동·청소년·부모·성인 상담을 상황과 목표에 맞춰 진행합니다." },
     { title: "검사 프로그램", summary: "지능·발달·심리·풀배터리·언어발달 진단검사를 안내합니다." }
   ],
-  therapists: [],
+  therapists: [
+    {
+      name: "샘플 치료사 A",
+      role: "음악치료사",
+      specialties: ["아동·청소년 음악치료", "사회성 그룹", "정서 지원"],
+      credentials: ["음악치료 전공 석사 과정 (샘플)", "임상 음악치료 수련 (샘플)", "아동·청소년 세션 경험 (샘플)"],
+      isPlaceholder: true
+    },
+    {
+      name: "샘플 치료사 B",
+      role: "언어재활사",
+      specialties: ["언어발달", "조음·유창성", "부모 코칭"],
+      credentials: ["언어재활 관련 전공 (샘플)", "언어발달 평가 및 중재 경험 (샘플)", "개별 언어치료 세션 운영 (샘플)"],
+      isPlaceholder: true
+    },
+    {
+      name: "샘플 치료사 C",
+      role: "놀이·상담치료사",
+      specialties: ["놀이치료", "정서·행동 지원", "부모 상담"],
+      credentials: ["상담심리 관련 전공 (샘플)", "놀이치료 임상 수련 (샘플)", "아동·청소년 상담 경험 (샘플)"],
+      isPlaceholder: true
+    }
+  ],
+  notices: [],
   events: [],
   gallery: ["/branch/space-1.webp", "/branch/space-2.webp", "/branch/space-3.webp"],
-  spaceHighlights: ["미술치료실", "음악치료실", "놀이치료실", "아이들 대기실 — 책, 장난감, 색칠공부 등이 준비되어 있습니다."],
+  spaceHighlights: [
+    "초기 상담과 보호자 상담을 위한 독립 상담 공간",
+    "음악 매체와 악기를 활용할 수 있는 음악치료실",
+    "놀이·미술 활동이 가능한 개별 치료실",
+    "감각 및 신체 활동을 고려한 활동 공간",
+    "아동과 보호자가 편안하게 머무는 대기 공간",
+    "세션 전후 보호자 피드백을 위한 상담 동선"
+  ],
   visitDetails: [
     { label: "자가용", lines: ["주차 가능 (2시간 무료주차 제공)", "역삼점 이마트 지하주차장 이용"] },
     { label: "지하철", lines: ["수인분당선 / 2호선 선릉역 3번 출구 670m", "한티역 8번 출구 700m"] },

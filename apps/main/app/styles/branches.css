@@ -1069,3 +1069,157 @@
 .eventList a:hover h3 {
   opacity:.62;
 }
+
+
+.siteHeader .siteBrand img {
+  filter:none!important;
+}
+
+.therapistSampleNotice {
+  margin:0 0 24px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#f4f0ea;
+  color:#7b756e;
+  font-size:12px;
+  line-height:1.65;
+}
+
+.therapistRoleLine {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.therapistRoleLine .eyebrow {
+  margin-bottom:0;
+}
+
+.therapistSampleBadge {
+  display:inline-flex;
+  align-items:center;
+  min-height:22px;
+  padding:0 8px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:#8b857e;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.14em;
+}
+
+.therapistCredentials {
+  display:grid;
+  gap:7px;
+  margin:18px 0 0;
+  padding:16px 0 0;
+  border-top:1px solid var(--line);
+  list-style:none;
+}
+
+.therapistCredentials li {
+  color:#817b74;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.branchNewsGrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.branchNewsPanel {
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fff;
+}
+
+.branchNewsPanelHeader {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+
+.branchNewsPanelHeader span {
+  color:#9a948d;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.18em;
+}
+
+.branchNewsPanelHeader h3 {
+  margin:4px 0 0;
+  font-size:22px;
+  font-weight:500;
+}
+
+.branchNewsPanelHeader>a {
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.branchNewsList {
+  display:grid;
+}
+
+.branchNewsRow {
+  display:grid;
+  grid-template-columns:72px minmax(0,1fr) auto;
+  gap:14px;
+  align-items:start;
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.branchNewsRow>span {
+  color:#98928b;
+  font-size:9px;
+}
+
+.branchNewsRow h4 {
+  margin:0 0 6px;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.4;
+}
+
+.branchNewsRow p {
+  margin:0;
+  color:#817b74;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.branchNewsRow time {
+  color:#a09a93;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.branchNewsEmpty {
+  margin:0;
+  padding:22px 0;
+  color:#958f88;
+  font-size:12px;
+}
+
+@media(max-width:900px) {
+  .branchNewsGrid {
+    grid-template-columns:1fr;
+  }
+
+  .branchNewsRow {
+    grid-template-columns:60px minmax(0,1fr);
+  }
+
+  .branchNewsRow time {
+    grid-column:2;
+  }
+}

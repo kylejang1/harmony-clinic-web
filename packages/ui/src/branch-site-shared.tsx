@@ -5,7 +5,17 @@ export type BranchTherapist = {
   name: string;
   role: string;
   specialties: string[];
+  credentials?: string[];
   image?: string;
+  isPlaceholder?: boolean;
+};
+
+export type BranchNotice = {
+  title: string;
+  label: string;
+  date: string;
+  summary: string;
+  href?: string;
 };
 
 export type BranchEvent = {
@@ -41,6 +51,7 @@ export type BranchSiteConfig = {
   hours?: string[];
   programs?: BranchProgram[];
   therapists?: BranchTherapist[];
+  notices?: BranchNotice[];
   events?: BranchEvent[];
   gallery?: string[];
   spaceHighlights?: string[];

@@ -165,7 +165,8 @@
 }
 
 .siteHeader .siteBrand img {
-  transition:filter .32s ease,opacity .2s ease;
+  filter:none!important;
+  transition:opacity .2s ease;
 }
 
 .siteHeader.is-on-dark {
@@ -174,7 +175,7 @@
 }
 
 .siteHeader.is-on-dark .siteBrand img {
-  filter:none;
+  filter:none!important;
 }
 
 .siteHeader.is-menu-open {
@@ -293,4 +294,9 @@
   .subpageHomeLink {
     font-size:10px;
   }
+}
+
+.siteHeader .siteBrand img,
+.subpageBrand img {
+  filter:none!important;
 }

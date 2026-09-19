@@ -10,6 +10,14 @@ function formatDateTime(value: string) {
   }).format(new Date(value));
 }
 
+function formatNoticeDate(value: string) {
+  return new Intl.DateTimeFormat("ko-KR", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(value));
+}
+
 export function formatEventPeriod(board: PublicBoardRecord) {
   const metadata = getEventMetadata(board);
 
@@ -28,5 +36,15 @@ export function toBranchEvent(board: PublicBoardRecord) {
     period: formatEventPeriod(board),
     summary: board.content.replace(/\s+/g, " ").slice(0, 130),
     href: `/events/${board.id}`
+  };
+}
+
+export function toBranchNotice(board: PublicBoardRecord) {
+  return {
+    title: board.title,
+    label: getLocationLabel(board.location_id),
+    date: formatNoticeDate(board.published_at ?? board.created_at),
+    summary: board.content.replace(/\s+/g, " ").slice(0, 110),
+    href: `/notices/${board.id}`
   };
 }
