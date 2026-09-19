@@ -4,6 +4,7 @@ import { SiteFooter } from "@harmony/ui";
 import { BoardHeader, type CommunityLocation } from "../../../components/board-header";
 import { fetchPublicBoard, getEventMetadata, getLocationLabel } from "../../../lib/boards";
 import { formatEventPeriod } from "../../../lib/events";
+import { sanitizeWebsiteHtml } from "../../../lib/public-html";
 
 function parseLocation(value?: string): CommunityLocation | undefined {
   return value === "gangnam" || value === "daejeon" ? value : undefined;
@@ -23,6 +24,7 @@ export default async function EventDetailPage({
 
   const metadata = getEventMetadata(event);
   const backHref = location ? `/events?location=${location}` : "/events";
+  const contentHtml = sanitizeWebsiteHtml(event.content);
 
   return (
     <main className="boardPage">
@@ -39,9 +41,7 @@ export default async function EventDetailPage({
           <img className="eventDetailImage" src={metadata.imageUrl} alt="" />
         ) : null}
 
-        <div className="boardDetailBody">
-          {event.content.split("\n").map((line, index) => line ? <p key={index}>{line}</p> : <br key={index} />)}
-        </div>
+        <div className="boardDetailBody richTextContent" dangerouslySetInnerHTML={{ __html: contentHtml }} />
 
         <div className="eventDetailActions">
           <Link className="boardBackLink" href={backHref}>← 이벤트 목록</Link>

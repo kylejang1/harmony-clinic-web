@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteFooter } from "@harmony/ui";
 import { BoardHeader, type CommunityLocation } from "../../components/board-header";
 import { fetchPublicBoards, getLocationLabel, HARMONY_LOCATIONS } from "../../lib/boards";
+import { websiteHtmlToText } from "../../lib/public-html";
 
 function formatDate(value: string | null, fallback: string) {
   return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value ?? fallback));
@@ -35,7 +36,9 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
       </nav>
 
       <section className="boardList sectionShell">
-        {notices.length ? notices.map((notice) => (
+        {notices.length ? notices.map((notice) => {
+          const summary = websiteHtmlToText(notice.content);
+          return (
           <Link className="boardListRow" href={`/notices/${notice.id}${query}`} key={notice.id}>
             <div className="boardListMeta">
               {notice.is_pinned ? <span className="boardPinned">중요</span> : null}
@@ -43,10 +46,11 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
               <time>{formatDate(notice.published_at, notice.created_at)}</time>
             </div>
             <h2>{notice.title}</h2>
-            <p>{notice.content.replace(/\s+/g, " ").slice(0, 150)}{notice.content.length > 150 ? "…" : ""}</p>
+            <p>{summary.slice(0, 150)}{summary.length > 150 ? "…" : ""}</p>
             <span className="boardRowArrow">→</span>
           </Link>
-        )) : (
+          );
+        }) : (
           <div className="boardEmpty">
             <strong>등록된 공지사항이 없습니다.</strong>
             <p>새 공지가 등록되면 이곳에 표시됩니다.</p>

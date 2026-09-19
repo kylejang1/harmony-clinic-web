@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@harmony/ui";
 import { BoardHeader, type CommunityLocation } from "../../../components/board-header";
 import { fetchPublicBoard, getLocationLabel } from "../../../lib/boards";
+import { sanitizeWebsiteHtml } from "../../../lib/public-html";
 
 function parseLocation(value?: string): CommunityLocation | undefined {
   return value === "gangnam" || value === "daejeon" ? value : undefined;
@@ -22,6 +23,7 @@ export default async function NoticeDetailPage({
 
   const date = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }).format(new Date(notice.published_at ?? notice.created_at));
   const backHref = location ? `/notices?location=${location}` : "/notices";
+  const contentHtml = sanitizeWebsiteHtml(notice.content);
 
   return (
     <main className="boardPage">
@@ -33,9 +35,7 @@ export default async function NoticeDetailPage({
           <time>{date}</time>
         </div>
         <h1>{notice.title}</h1>
-        <div className="boardDetailBody">
-          {notice.content.split("\n").map((line, index) => line ? <p key={index}>{line}</p> : <br key={index} />)}
-        </div>
+        <div className="boardDetailBody richTextContent" dangerouslySetInnerHTML={{ __html: contentHtml }} />
         <Link className="boardBackLink" href={backHref}>← 공지사항 목록</Link>
       </article>
       <SiteFooter />

@@ -1,4 +1,5 @@
 import { getEventMetadata, getLocationLabel, type PublicBoardRecord } from "./boards";
+import { websiteHtmlToText } from "./public-html";
 
 function formatDateTime(value: string) {
   return new Intl.DateTimeFormat("ko-KR", {
@@ -34,7 +35,7 @@ export function toBranchEvent(board: PublicBoardRecord) {
     title: board.title,
     label: getLocationLabel(board.location_id),
     period: formatEventPeriod(board),
-    summary: board.content.replace(/\s+/g, " ").slice(0, 130),
+    summary: websiteHtmlToText(board.content).slice(0, 130),
     href: `/events/${board.id}`
   };
 }
@@ -44,7 +45,7 @@ export function toBranchNotice(board: PublicBoardRecord) {
     title: board.title,
     label: getLocationLabel(board.location_id),
     date: formatNoticeDate(board.published_at ?? board.created_at),
-    summary: board.content.replace(/\s+/g, " ").slice(0, 110),
+    summary: websiteHtmlToText(board.content).slice(0, 110),
     href: `/notices/${board.id}`
   };
 }

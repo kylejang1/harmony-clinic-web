@@ -8,6 +8,7 @@ import {
   HARMONY_LOCATIONS,
 } from "../../lib/boards";
 import { formatEventPeriod } from "../../lib/events";
+import { websiteHtmlToText } from "../../lib/public-html";
 
 function parseLocation(value?: string): CommunityLocation | undefined {
   return value === "gangnam" || value === "daejeon" ? value : undefined;
@@ -43,6 +44,7 @@ export default async function EventsPage({
       <section className="eventBoardGrid sectionShell">
         {events.length ? events.map((event) => {
           const metadata = getEventMetadata(event);
+          const summary = websiteHtmlToText(event.content);
           return (
             <Link className="eventBoardCard" href={`/events/${event.id}${query}`} key={event.id}>
               <div className="eventBoardImage">
@@ -57,7 +59,7 @@ export default async function EventsPage({
                   <time>{formatEventPeriod(event)}</time>
                 </div>
                 <h2>{event.title}</h2>
-                <p>{event.content.replace(/\s+/g, " ").slice(0, 150)}{event.content.length > 150 ? "…" : ""}</p>
+                <p>{summary.slice(0, 150)}{summary.length > 150 ? "…" : ""}</p>
                 <b>자세히 보기 →</b>
               </div>
             </Link>

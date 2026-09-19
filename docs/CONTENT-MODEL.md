@@ -60,6 +60,15 @@ musical-therapy-clinic
 → harmony-clinic-web 공개 read
 ```
 
+NOTICE/EVENT의 `boards.content`는 **sanitized HTML**을 저장합니다.
+
+- 운영 앱: rich HTML editor + HTML source mode
+- 공개 사이트: allowlist sanitizing 후 HTML 렌더링
+- 목록/Community/popup summary: HTML tag를 제거한 text summary 사용
+- 기존 plain text 게시글: 렌더링 단계에서 paragraph HTML로 자동 호환
+- `script`, `style`, `iframe`, form 계열 tag와 event handler/style attribute는 허용하지 않음
+
+
 공개 사이트는 다음 조건에 맞는 NOTICE/EVENT만 노출합니다.
 
 - 해당 Harmony tenant

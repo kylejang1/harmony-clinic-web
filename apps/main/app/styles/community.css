@@ -995,3 +995,160 @@
     border-radius:18px;
   }
 }
+
+
+/* Sanitized HTML content for notices and events. */
+.richTextContent {
+  color:#5f5a54;
+  font-size:15px;
+  line-height:1.9;
+  word-break:keep-all;
+}
+
+.richTextContent > :first-child {
+  margin-top:0;
+}
+
+.richTextContent > :last-child {
+  margin-bottom:0;
+}
+
+.richTextContent p,
+.richTextContent div {
+  margin:0 0 16px;
+}
+
+.richTextContent h2,
+.richTextContent h3,
+.richTextContent h4 {
+  margin:34px 0 14px;
+  color:var(--ink);
+  font-weight:500;
+  letter-spacing:-.04em;
+  line-height:1.28;
+  text-wrap:balance;
+}
+
+.richTextContent h2 {
+  font-size:30px;
+}
+
+.richTextContent h3 {
+  font-size:24px;
+}
+
+.richTextContent h4 {
+  font-size:19px;
+}
+
+.richTextContent ul,
+.richTextContent ol {
+  margin:16px 0;
+  padding-left:1.5em;
+}
+
+.richTextContent li {
+  margin:7px 0;
+}
+
+.richTextContent blockquote {
+  margin:22px 0;
+  padding:4px 0 4px 18px;
+  border-left:2px solid rgba(51,48,44,.24);
+  color:#706a63;
+}
+
+.richTextContent a {
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+
+.richTextContent hr {
+  margin:30px 0;
+  border:0;
+  border-top:1px solid var(--line);
+}
+
+.richTextContent img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  max-height:760px;
+  margin:28px auto;
+  border-radius:18px;
+  object-fit:contain;
+}
+
+.richTextContent figure {
+  margin:28px 0;
+}
+
+.richTextContent figcaption {
+  margin-top:8px;
+  color:#918a83;
+  font-size:11px;
+  text-align:center;
+}
+
+.richTextContent pre {
+  overflow-x:auto;
+  margin:22px 0;
+  padding:16px 18px;
+  border-radius:14px;
+  background:#f3efe9;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.richTextContent code {
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+
+.richTextContent table {
+  width:100%;
+  margin:24px 0;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+.richTextContent th,
+.richTextContent td {
+  padding:11px 12px;
+  border:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+}
+
+.richTextContent th {
+  background:#f4f0ea;
+  color:var(--ink);
+  font-weight:600;
+}
+
+@media(max-width:560px) {
+  .richTextContent {
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  .richTextContent h2 {
+    font-size:25px;
+  }
+
+  .richTextContent h3 {
+    font-size:21px;
+  }
+
+  .richTextContent table {
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+
+  .richTextContent img {
+    margin:22px auto;
+    border-radius:14px;
+  }
+}

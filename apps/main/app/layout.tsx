@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
 import { fetchPublicBoards, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
+import { websiteHtmlToText } from "../lib/public-html";
 import "./styles/base.css";
 import "./styles/header.css";
 import "./styles/home.css";
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     .map((row) => {
       const event = getEventMetadata(row);
       const popup = getEventPopupMetadata(row);
-      const summary = row.content.replace(/\s+/g, " ").trim();
+      const summary = websiteHtmlToText(row.content);
 
       return {
         id: row.id,
