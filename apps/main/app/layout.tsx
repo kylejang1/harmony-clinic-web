@@ -11,6 +11,7 @@ import "./styles/branches.css";
 import "./styles/community.css";
 import "./styles/footer.css";
 import "./styles/popup.css";
+import "./styles/motion-lab.css";
 
 export const metadata: Metadata = {
   title: "하모니 발달클리닉 | Harmony Clinic",

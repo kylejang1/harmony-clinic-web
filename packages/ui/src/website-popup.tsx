@@ -67,6 +67,7 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
     return [...popups]
       .sort((left, right) => right.priority - left.priority)
       .filter((item) => {
+        if (pathname.startsWith("/motion-lab")) return false;
         if (hiddenIds.includes(item.id) || isDismissed(item.id)) return false;
         if (item.placement !== currentPlacement) return false;
         if (item.ctaHref && pathname === item.ctaHref) return false;

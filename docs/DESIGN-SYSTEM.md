@@ -228,3 +228,11 @@ Mobile/tablet touch:
 7. program mobile sticky 영역에서 내용 clipping 확인
 8. touch scroll이 section snap에 의해 막히지 않는지 확인
 9. reduced motion 환경에서 페이지 이동 가능 여부 확인
+
+
+### Motion Lab
+
+- `/motion-lab` is a noindex, unlinked experimental route for comparing advanced visual effects.
+- It may demonstrate CSS mask/slice transitions, SVG displacement, and WebGL shader distortion.
+- Experimental effects must not be added to production navigation or core flows until explicitly selected.
+- Custom cursor effects are not part of the design direction.
