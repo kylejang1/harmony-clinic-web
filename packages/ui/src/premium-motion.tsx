@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const REVEAL_SELECTORS = [
@@ -25,6 +25,30 @@ const REVEAL_SELECTORS = [
   ".centerSlide"
 ].join(",");
 
+const LINE_SELECTORS = [
+  ".programSubnav",
+  ".programCategoryNav",
+  ".branchOverviewVisit",
+  ".branchNewsPanelHeader",
+  ".sectionTitle.split"
+].join(",");
+
+const DEPTH_SELECTORS = [
+  ".programHubCard",
+  ".programInfoCard",
+  ".branchSpaceCard",
+  ".branchNewsPanel",
+  ".centerSlide"
+].join(",");
+
+const PARALLAX_IMAGE_SELECTORS = [
+  ".branchSpaceCard > img",
+  ".programHubCardMedia > img",
+  ".programInfoMedia > img",
+  ".programProcessGallery figure > img",
+  ".centerImage img"
+].join(",");
+
 const MASK_SELECTORS = [
   ".branchSpaceCard > img",
   ".programHubCardMedia > img",
@@ -35,6 +59,14 @@ const MASK_SELECTORS = [
 
 export function PremiumMotion() {
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
+  const [routeRevealKey, setRouteRevealKey] = useState(0);
+
+  useLayoutEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    setRouteRevealKey((value) => value + 1);
+  }, [pathname]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,6 +74,10 @@ export function PremiumMotion() {
 
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
     const maskItems = Array.from(document.querySelectorAll<HTMLElement>(MASK_SELECTORS));
+    const lineItems = Array.from(document.querySelectorAll<HTMLElement>(LINE_SELECTORS));
+    const depthItems = Array.from(document.querySelectorAll<HTMLElement>(DEPTH_SELECTORS));
+    const parallaxImages = Array.from(document.querySelectorAll<HTMLImageElement>(PARALLAX_IMAGE_SELECTORS));
+    const finePointer = window.matchMedia("(min-width: 901px) and (pointer: fine)");
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
       for (const entry of entries) {
@@ -92,6 +128,47 @@ export function PremiumMotion() {
 
     maskItems.forEach((element) => maskObserver.observe(element));
 
+    const lineObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target as HTMLElement;
+        element.classList.add("is-motion-line-in");
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+
+    lineItems.forEach((element) => {
+      element.classList.add("premiumLineHost");
+      lineObserver.observe(element);
+    });
+
+    const depthCleanups: Array<() => void> = [];
+    if (finePointer.matches) {
+      depthItems.forEach((element) => {
+        const onPointerMove = (event: PointerEvent) => {
+          const rect = element.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+          const y = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+          element.style.setProperty("--motion-x", `${x.toFixed(1)}%`);
+          element.style.setProperty("--motion-y", `${y.toFixed(1)}%`);
+          element.classList.add("is-motion-depth");
+        };
+        const onPointerLeave = () => {
+          element.classList.remove("is-motion-depth");
+          element.style.removeProperty("--motion-x");
+          element.style.removeProperty("--motion-y");
+        };
+
+        element.addEventListener("pointermove", onPointerMove);
+        element.addEventListener("pointerleave", onPointerLeave);
+        depthCleanups.push(() => {
+          element.removeEventListener("pointermove", onPointerMove);
+          element.removeEventListener("pointerleave", onPointerLeave);
+          onPointerLeave();
+        });
+      });
+    }
+
     const hero = document.querySelector<HTMLElement>(".hero, .branchHero");
     const heroMedia = hero?.querySelector<HTMLElement>(".heroVideo, .branchHeroImage");
     const heroCopy = hero?.querySelector<HTMLElement>(".heroCopy, .branchHeroCopy");
@@ -103,6 +180,17 @@ export function PremiumMotion() {
       frame = 0;
       const scrollY = window.scrollY;
       header?.classList.toggle("is-scrolled", scrollY > 24);
+
+      if (desktop.matches && finePointer.matches) {
+        parallaxImages.forEach((image) => {
+          const imageRect = image.getBoundingClientRect();
+          if (imageRect.bottom < -80 || imageRect.top > window.innerHeight + 80) return;
+          const center = imageRect.top + imageRect.height * 0.5;
+          const viewportCenter = window.innerHeight * 0.5;
+          const normalized = Math.max(-1, Math.min(1, (center - viewportCenter) / Math.max(window.innerHeight, 1)));
+          image.style.objectPosition = `center calc(50% + ${(normalized * -7).toFixed(2)}%)`;
+        });
+      }
 
       if (!hero || !heroMedia || !desktop.matches) return;
       const rect = hero.getBoundingClientRect();
@@ -127,6 +215,10 @@ export function PremiumMotion() {
     return () => {
       revealObserver.disconnect();
       maskObserver.disconnect();
+      lineObserver.disconnect();
+      lineItems.forEach((element) => element.classList.remove("premiumLineHost", "is-motion-line-in"));
+      depthCleanups.forEach((cleanup) => cleanup());
+      parallaxImages.forEach((image) => image.style.removeProperty("object-position"));
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       if (frame) window.cancelAnimationFrame(frame);
@@ -137,5 +229,9 @@ export function PremiumMotion() {
     };
   }, [pathname]);
 
-  return null;
+  return routeRevealKey > 0 ? (
+    <div className="premiumRouteReveal" key={routeRevealKey} aria-hidden="true">
+      <span />
+    </div>
+  ) : null;
 }

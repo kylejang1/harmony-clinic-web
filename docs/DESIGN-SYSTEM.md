@@ -204,6 +204,10 @@ Mobile/tablet touch:
 - animation은 `transform`, `opacity`, `clip-path` 중심으로 구현하고 frame 단위 layout property 변경을 피함
 - mobile에서는 parallax를 사용하지 않고 reveal/hover 효과를 축소
 - `prefers-reduced-motion: reduce`에서는 scroll effect, smooth scroll, animation, transition을 최소화
+- internal route change: 첫 로드에는 표시하지 않고 실제 pathname 변경 시에만 짧은 warm curtain reveal 사용
+- fine-pointer desktop: card surface에 pointer spotlight depth 허용, 콘텐츠 위치 자체는 변경하지 않음
+- visible card media: object-position 기반의 미세한 내부 parallax 허용, mobile/coarse pointer에서는 비활성화
+- section/subnav divider: 1회 line-draw reveal 사용 가능
 - hover-only 정보 전달 금지
 
 ## 검수 체크리스트

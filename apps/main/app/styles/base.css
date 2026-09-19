@@ -235,3 +235,125 @@ img,video {
   .heroCopy>p:not(.eyebrow) { animation-delay:.16s; }
   .heroCopy>.primaryButton { animation-delay:.24s; }
 }
+
+/* Premium motion phase 2: route reveal, pointer depth, line draw */
+.premiumRouteReveal {
+  position:fixed;
+  z-index:90;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:#eee8df;
+  transform:translateY(0);
+  animation:premiumRouteCurtain .62s var(--ease) both;
+}
+
+.premiumRouteReveal>span {
+  position:absolute;
+  left:8vw;
+  right:8vw;
+  top:50%;
+  height:1px;
+  background:rgba(51,48,44,.22);
+  transform:scaleX(0);
+  transform-origin:left;
+  animation:premiumRouteLine .4s .04s var(--ease) both;
+}
+
+@keyframes premiumRouteCurtain {
+  0% { transform:translateY(0); }
+  26% { transform:translateY(0); }
+  100% { transform:translateY(-102%); }
+}
+
+@keyframes premiumRouteLine {
+  0% { transform:scaleX(0); opacity:0; }
+  100% { transform:scaleX(1); opacity:1; }
+}
+
+.programHubCard,
+.programInfoCard,
+.branchSpaceCard,
+.branchNewsPanel,
+.centerSlide {
+  position:relative;
+  isolation:isolate;
+  --motion-x:50%;
+  --motion-y:50%;
+}
+
+.programHubCard::before,
+.programInfoCard::before,
+.branchSpaceCard::before,
+.branchNewsPanel::before,
+.centerSlide::before {
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(
+      circle at var(--motion-x) var(--motion-y),
+      rgba(255,255,255,.48) 0,
+      rgba(242,237,230,.24) 22%,
+      transparent 48%
+    );
+  transition:opacity .28s ease;
+}
+
+.programHubCard.is-motion-depth::before,
+.programInfoCard.is-motion-depth::before,
+.branchSpaceCard.is-motion-depth::before,
+.branchNewsPanel.is-motion-depth::before,
+.centerSlide.is-motion-depth::before {
+  opacity:1;
+}
+
+.programCategoryNav.premiumLineHost,
+.branchOverviewVisit.premiumLineHost,
+.branchNewsPanelHeader.premiumLineHost,
+.sectionTitle.split.premiumLineHost {
+  position:relative;
+}
+
+.premiumLineHost::after {
+  content:"";
+  position:absolute;
+  z-index:5;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:1px;
+  pointer-events:none;
+  background:rgba(51,48,44,.34);
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .82s var(--ease);
+}
+
+.premiumLineHost.is-motion-line-in::after {
+  transform:scaleX(1);
+}
+
+@media(max-width:900px), (pointer:coarse) {
+  .programHubCard::before,
+  .programInfoCard::before,
+  .branchSpaceCard::before,
+  .branchNewsPanel::before,
+  .centerSlide::before {
+    display:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .premiumRouteReveal {
+    display:none;
+  }
+
+  .premiumLineHost::after {
+    transform:scaleX(1);
+  }
+}

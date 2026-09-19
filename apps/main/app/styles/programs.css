@@ -1908,3 +1908,24 @@
   transform:scale(1.025);
   filter:saturate(1.025);
 }
+
+/* Program navigation refinement */
+.programSubnav a,
+.programCategoryNav a {
+  transition:color .28s ease,background-color .28s ease,transform .28s var(--ease),letter-spacing .28s ease;
+}
+
+.programSubnav a:hover {
+  color:var(--ink);
+  transform:translateY(-1px);
+  letter-spacing:.18em;
+}
+
+.programCategoryNav a:hover {
+  background:rgba(255,255,255,.62);
+  transform:translateY(-1px);
+}
+
+.programCategoryNav a:hover b {
+  color:var(--ink);
+}
