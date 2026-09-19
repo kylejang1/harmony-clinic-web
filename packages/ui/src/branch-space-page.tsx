@@ -21,7 +21,7 @@ export function BranchSpacePage({ config }: { config: BranchSiteConfig }) {
             <div className="branchSpaceCards">
               {spaces.map((space, index) => (
                 <article className="branchSpaceCard" key={`${space.image}-${index}`}>
-                  <img src={space.image} alt={`${config.name} ${space.title}`} />
+                  <img src={space.image} alt={`${config.name} ${space.title}`} loading="lazy" />
                   <div className="branchSpaceCardCopy">
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <h2>{space.title}</h2>

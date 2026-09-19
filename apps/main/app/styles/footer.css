@@ -318,3 +318,30 @@
     border-left:0;
   }
 }
+
+
+@media(max-width:560px) {
+  .compactFooterBrand {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .compactFooterBrand>img {
+    width:min(170px,58vw);
+  }
+
+  .compactFooter .footerSocials {
+    flex-wrap:wrap;
+  }
+
+  .compactFooterInfo p {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  .compactFooterInfo i {
+    display:none;
+  }
+}

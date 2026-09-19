@@ -58,7 +58,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
               {spaces.slice(0, 4).map((space, index) => (
                 <article className="branchSpaceCard" key={`${space.image}-${index}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={space.image} alt={`${config.name} ${space.title}`} />
+                  <img src={space.image} alt={`${config.name} ${space.title}`} loading="lazy" />
                   <div className="branchSpaceCardCopy">
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <h3>{space.title}</h3>

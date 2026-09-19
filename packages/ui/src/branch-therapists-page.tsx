@@ -12,7 +12,7 @@ export function BranchTherapistsPage({ config }: { config: BranchSiteConfig }) {
         <section className="branchTeamPage contentShell">
           {therapists.length ? <div className="therapistGrid therapistGridDetail">{therapists.map((therapist) => (
             <article key={therapist.name}>
-              <div className="therapistImage">{therapist.image ? <img src={therapist.image} alt={therapist.name} /> : <span>{therapist.isPlaceholder ? therapist.name.slice(-1) : therapist.name.slice(0,1)}</span>}</div>
+              <div className="therapistImage">{therapist.image ? <img src={therapist.image} alt={therapist.name} loading="lazy" /> : <span>{therapist.isPlaceholder ? therapist.name.slice(-1) : therapist.name.slice(0,1)}</span>}</div>
               <div className="therapistRoleLine"><p className="eyebrow">{therapist.role}</p></div>
               <h3>{therapist.name}</h3>
               <p>{therapist.specialties.join(" · ")}</p>

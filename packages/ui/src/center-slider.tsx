@@ -34,7 +34,7 @@ export function CenterSlider({ centers }: { centers: CenterSummary[] }) {
           <a className="centerSlide" href={center.href} key={`${center.slug}-${offset}`}>
             <div className="centerImage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={center.image} alt={center.name} />
+              <img src={center.image} alt={center.name} loading="lazy" />
             </div>
             <div className="centerCopy">
               <span>{String(((start + offset) % centers.length) + 1).padStart(2, "0")} · {center.englishName}</span>

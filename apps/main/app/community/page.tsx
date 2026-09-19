@@ -46,12 +46,11 @@ export default async function CommunityPage({
   return (
     <main className="boardPage communityPage">
       <BoardHeader location={location} />
-      <section className="communityHero sectionShell">
+      <section className="communityHero communityHeroCompact sectionShell">
         <div>
           <p className="eyebrow">COMMUNITY</p>
-          <h1>{locationName ? <>{locationName}의<br />커뮤니티</> : <>하모니의 소식과<br />문의 창구를 한곳에서.</>}</h1>
+          <h1>{locationName ? `${locationName} 커뮤니티` : "커뮤니티"}</h1>
         </div>
-        <p>공지사항과 진행 중인 이벤트를 확인하고, 필요한 상담은 1:1 문의로 남겨주세요.</p>
       </section>
 
       <section className="communityGrid sectionShell">

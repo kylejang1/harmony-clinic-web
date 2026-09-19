@@ -1495,3 +1495,46 @@
     grid-template-columns:1fr;
   }
 }
+
+
+/* Detail pages use a true responsive grid instead of the overview carousel. */
+@media(max-width:900px) {
+  .therapistGridDetail {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 14px;
+    overflow:visible;
+  }
+
+  .therapistGridDetail article {
+    min-width:0;
+  }
+
+  .therapistGridDetail .therapistImage {
+    height:auto;
+    aspect-ratio:4 / 5;
+    border-radius:18px;
+  }
+}
+
+@media(max-width:560px) {
+  .branchPageIntro {
+    padding:46px 0 30px;
+  }
+
+  .branchPageIntro h1 {
+    font-size:clamp(34px,10.5vw,42px);
+  }
+
+  .therapistGridDetail {
+    grid-template-columns:1fr;
+  }
+
+  .branchSpaceCard {
+    border-radius:18px;
+  }
+
+  .branchSpaceCardCopy {
+    padding:18px 18px 21px;
+  }
+}

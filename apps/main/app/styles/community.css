@@ -969,3 +969,29 @@
     padding:17px 0 15px;
   }
 }
+
+
+.communityHeroCompact {
+  display:block;
+  padding-bottom:34px;
+}
+
+.communityHeroCompact h1 {
+  white-space:nowrap;
+}
+
+@media(max-width:560px) {
+  .communityHeroCompact {
+    padding:48px 0 26px;
+  }
+
+  .communityHeroCompact h1 {
+    font-size:38px;
+    white-space:normal;
+  }
+
+  .communityCard {
+    padding:22px;
+    border-radius:18px;
+  }
+}
