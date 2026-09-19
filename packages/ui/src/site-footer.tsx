@@ -34,7 +34,7 @@ function SocialIcon({ label }: { label: string }) {
 }
 
 export function SiteFooter({
-  logo = "/logo-approved.webp",
+  logo = "/logo-approved.png",
   businessLine,
   businessInfo
 }: {
