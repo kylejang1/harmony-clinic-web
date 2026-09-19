@@ -4,9 +4,9 @@ export type ProgramSection = "overview" | "therapy" | "assessment" | "process";
 
 const items: Array<{ key: ProgramSection; label: string; href: string }> = [
   { key: "overview", label: "PROGRAM", href: "/programs" },
-  { key: "therapy", label: "치료·상담", href: "/programs/therapy" },
-  { key: "assessment", label: "검사", href: "/programs/assessment" },
-  { key: "process", label: "치료 과정", href: "/programs/process" }
+  { key: "therapy", label: "THERAPY", href: "/programs/therapy" },
+  { key: "assessment", label: "ASSESSMENT", href: "/programs/assessment" },
+  { key: "process", label: "PROCESS", href: "/programs/process" }
 ];
 
 export function ProgramSubnav({ active }: { active: ProgramSection }) {

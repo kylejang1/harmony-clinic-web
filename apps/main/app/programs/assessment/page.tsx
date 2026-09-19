@@ -50,11 +50,11 @@ export default function AssessmentProgramsPage() {
         </section>
 
         <nav className="programCategoryNav programAssessmentNav sectionShell" aria-label="검사 프로그램 분류">
-          <a href="#intelligence"><span>01</span><b>지능검사</b></a>
-          <a href="#development"><span>02</span><b>발달검사</b></a>
-          <a href="#psychology"><span>03</span><b>심리검사</b></a>
-          <a href="#full-battery"><span>04</span><b>풀배터리검사</b></a>
-          <a href="#language-assessment"><span>05</span><b>언어발달 진단 검사</b></a>
+          <a href="#intelligence"><span>01</span><b>INTELLIGENCE</b></a>
+          <a href="#development"><span>02</span><b>DEVELOPMENT</b></a>
+          <a href="#psychology"><span>03</span><b>PSYCHOLOGY</b></a>
+          <a href="#full-battery"><span>04</span><b>FULL BATTERY</b></a>
+          <a href="#language-assessment"><span>05</span><b>LANGUAGE</b></a>
         </nav>
 
         <section className="programCollection sectionShell">

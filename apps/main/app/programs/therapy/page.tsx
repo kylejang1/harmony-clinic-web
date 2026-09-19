@@ -74,10 +74,10 @@ export default function TherapyProgramsPage() {
         </section>
 
         <nav className="programCategoryNav sectionShell" aria-label="치료·상담 프로그램 분류">
-          <a href="#individual"><span>01</span><b>개별 프로그램</b><small>10</small></a>
-          <a href="#group"><span>02</span><b>그룹 프로그램</b><small>01</small></a>
-          <a href="#english"><span>03</span><b>영어 프로그램</b><small>01</small></a>
-          <a href="#online"><span>04</span><b>온라인 프로그램</b><small>01</small></a>
+          <a href="#individual"><span>01</span><b>INDIVIDUAL</b><small>10</small></a>
+          <a href="#group"><span>02</span><b>GROUP</b><small>01</small></a>
+          <a href="#english"><span>03</span><b>ENGLISH</b><small>01</small></a>
+          <a href="#online"><span>04</span><b>ONLINE</b><small>01</small></a>
         </nav>
 
         <section className="programCollection sectionShell" id="individual">
