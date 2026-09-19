@@ -211,7 +211,6 @@ Mobile/tablet touch:
 - explicit `<br>`/newline이 있는 대형 제목은 line-by-line mask typography 사용 가능; 자동 줄바꿈을 재분할하지 않음
 - desktop에서는 section tone을 viewport 중심 기준으로 부드럽게 보간하고, paired text/media는 반대 방향의 10~12px 이내 scroll choreography 허용
 - global scroll progress line은 2px 이하로 유지
-- desktop fine-pointer에서 Hero pointer drift는 media 6px / copy 2.5px 이내로 제한
 - 카드 light sweep은 hover당 1회만 실행하고 layout geometry는 변경하지 않음
 - ambient grain은 3% 미만 opacity로 유지하며 mobile에서는 animation 비활성화
 - program image change는 blur→focus, detail open은 짧은 opacity/translate reveal 사용 가능
