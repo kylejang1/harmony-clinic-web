@@ -253,6 +253,17 @@
 
 ---
 
+## 기존 사이트 콘텐츠 아카이브
+
+구 사이트(http://아동발달클리닉.kr/0-hamony/)의 전체 콘텐츠를 2026-09-19에 수집했습니다.
+
+- 일반 페이지 16개, 게시글 109개 (마크다운)
+- 이미지 274개 (중복 제거)
+- 상세 목록과 이관 시 참고사항은 [docs/SITE-ARCHIVE.md](./docs/SITE-ARCHIVE.md) 참조
+- 원본 파일: `/Users/kylejang/Documents/Codex/2026-09-18/http-harmonyclinic-kr/outputs/`
+
+---
+
 ## 개발 참고
 
 개발 작업을 시작하기 전 [AGENTS.md](./AGENTS.md)를 확인합니다.
