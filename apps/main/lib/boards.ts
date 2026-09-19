@@ -16,7 +16,7 @@ export const HARMONY_LOCATIONS = {
   }
 } as const;
 
-export type PublicBoardType = "NOTICE" | "EVENT" | "POPUP";
+export type PublicBoardType = "NOTICE" | "EVENT";
 
 export type PublicBoardRecord = {
   id: string;
@@ -39,11 +39,11 @@ export type PublicEventMetadata = {
   ctaHref: string | null;
 };
 
-export type PublicPopupMetadata = {
-  imageUrl: string | null;
+export type PublicEventPopupMetadata = {
+  enabled: boolean;
+  startsAt: string | null;
+  endsAt: string | null;
   targetPaths: string[];
-  ctaLabel: string | null;
-  ctaHref: string | null;
   dismissDays: number;
   priority: number;
 };
@@ -76,6 +76,10 @@ function metadataNumber(metadata: Record<string, unknown>, key: string, fallback
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
 
+function metadataBoolean(metadata: Record<string, unknown>, key: string) {
+  return metadata[key] === true;
+}
+
 function popupDefaultPaths(locationId: string | null) {
   if (locationId === HARMONY_LOCATIONS.gangnam.id) return ["/gangnam*"];
   if (locationId === HARMONY_LOCATIONS.daejeon.id) return ["/daejeon*"];
@@ -92,20 +96,36 @@ export function getEventMetadata(board: PublicBoardRecord): PublicEventMetadata 
   };
 }
 
-export function getPopupMetadata(board: PublicBoardRecord): PublicPopupMetadata {
-  const rawPaths = board.metadata.target_paths;
+export function getEventPopupMetadata(board: PublicBoardRecord): PublicEventPopupMetadata {
+  const rawPaths = board.metadata.popup_target_paths;
   const targetPaths = Array.isArray(rawPaths)
     ? rawPaths.filter((value): value is string => typeof value === "string" && Boolean(value.trim())).map((value) => value.trim())
     : [];
 
   return {
-    imageUrl: metadataString(board.metadata, "image_url"),
+    enabled: metadataBoolean(board.metadata, "popup_enabled"),
+    startsAt: metadataString(board.metadata, "popup_starts_at"),
+    endsAt: metadataString(board.metadata, "popup_ends_at"),
     targetPaths: targetPaths.length ? targetPaths : popupDefaultPaths(board.location_id),
-    ctaLabel: metadataString(board.metadata, "cta_label"),
-    ctaHref: metadataString(board.metadata, "cta_href"),
-    dismissDays: Math.max(0, metadataNumber(board.metadata, "dismiss_days", 1)),
-    priority: metadataNumber(board.metadata, "priority", 0)
+    dismissDays: Math.max(0, metadataNumber(board.metadata, "popup_dismiss_days", 1)),
+    priority: metadataNumber(board.metadata, "popup_priority", 0)
   };
+}
+
+export function isEventPopupActive(board: PublicBoardRecord, now = Date.now()) {
+  const popup = getEventPopupMetadata(board);
+  if (!popup.enabled) return false;
+
+  const startsAt = popup.startsAt ?? board.published_at ?? board.created_at;
+  const startsAtTime = new Date(startsAt).getTime();
+  if (Number.isFinite(startsAtTime) && startsAtTime > now) return false;
+
+  if (popup.endsAt) {
+    const endsAtTime = new Date(popup.endsAt).getTime();
+    if (Number.isFinite(endsAtTime) && endsAtTime <= now) return false;
+  }
+
+  return true;
 }
 
 export function getLocationLabel(locationId: string | null) {
@@ -122,6 +142,7 @@ export async function fetchPublicBoards(
 ) {
   const params = new URLSearchParams({
     select: "id,location_id,board_type,title,content,is_pinned,published_at,expires_at,created_at,metadata",
+    tenant_id: `eq.${HARMONY_TENANT_ID}`,
     board_type: `eq.${type}`,
     parent_id: "is.null",
     visibility: "eq.PUBLIC",
@@ -149,6 +170,7 @@ export async function fetchPublicBoards(
 export async function fetchPublicBoard(id: string, type: PublicBoardType) {
   const params = new URLSearchParams({
     select: "id,location_id,board_type,title,content,is_pinned,published_at,expires_at,created_at,metadata",
+    tenant_id: `eq.${HARMONY_TENANT_ID}`,
     id: `eq.${id}`,
     board_type: `eq.${type}`,
     parent_id: "is.null",

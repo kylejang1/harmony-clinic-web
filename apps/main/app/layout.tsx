@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
-import { fetchPublicBoards, getPopupMetadata } from "../lib/boards";
+import { fetchPublicBoards, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
 import "./styles/base.css";
 import "./styles/header.css";
 import "./styles/home.css";
@@ -24,21 +24,26 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const rows = await fetchPublicBoards("POPUP").catch(() => []);
-  const popups: WebsitePopupItem[] = rows.map((row) => {
-    const metadata = getPopupMetadata(row);
-    return {
-      id: row.id,
-      title: row.title,
-      content: row.content,
-      imageUrl: metadata.imageUrl,
-      ctaLabel: metadata.ctaLabel,
-      ctaHref: metadata.ctaHref,
-      targetPaths: metadata.targetPaths,
-      dismissDays: metadata.dismissDays,
-      priority: metadata.priority,
-    };
-  });
+  const rows = await fetchPublicBoards("EVENT").catch(() => []);
+  const popups: WebsitePopupItem[] = rows
+    .filter((row) => isEventPopupActive(row))
+    .map((row) => {
+      const event = getEventMetadata(row);
+      const popup = getEventPopupMetadata(row);
+      const summary = row.content.replace(/\s+/g, " ").trim();
+
+      return {
+        id: row.id,
+        title: row.title,
+        content: summary.length > 180 ? `${summary.slice(0, 180)}…` : summary,
+        imageUrl: event.imageUrl,
+        ctaLabel: "자세히 보기",
+        ctaHref: `/events/${row.id}`,
+        targetPaths: popup.targetPaths,
+        dismissDays: popup.dismissDays,
+        priority: popup.priority,
+      };
+    });
 
   return (
     <html lang="ko">

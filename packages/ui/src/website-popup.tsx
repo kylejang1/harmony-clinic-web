@@ -57,6 +57,7 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
       .sort((left, right) => right.priority - left.priority)
       .find((item) => {
         if (hiddenIds.includes(item.id) || isDismissed(item.id)) return false;
+        if (item.ctaHref && pathname === item.ctaHref) return false;
         return item.targetPaths.some((target) => matchesPath(pathname, target));
       }) ?? null;
   }, [hiddenIds, mounted, pathname, popups]);
@@ -88,7 +89,7 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
         ) : null}
         <button className="websitePopupClose" type="button" aria-label="팝업 닫기" onClick={close}>×</button>
         <div className="websitePopupBody">
-          <p className="eyebrow">HARMONY NEWS</p>
+          <p className="eyebrow">EVENT</p>
           <h2 id={`popup-title-${popup.id}`}>{popup.title}</h2>
           <p>{popup.content}</p>
           <div className="websitePopupActions">

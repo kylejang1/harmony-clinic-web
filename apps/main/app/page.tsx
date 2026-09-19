@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { brandPrograms, brandStory, centers } from "@harmony/content";
 import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
-import { fetchPublicBoards, getLocationLabel } from "../lib/boards";
+import { fetchPublicBoards, getEventMetadata, getLocationLabel } from "../lib/boards";
+import { formatEventPeriod } from "../lib/events";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -18,7 +19,12 @@ function formatNoticeDate(value: string | null, fallback: string) {
 }
 
 export default async function HomePage() {
-  const notices = (await fetchPublicBoards("NOTICE")).slice(0, 5);
+  const [noticeRows, eventRows] = await Promise.all([
+    fetchPublicBoards("NOTICE"),
+    fetchPublicBoards("EVENT")
+  ]);
+  const notices = noticeRows.slice(0, 5);
+  const events = eventRows.slice(0, 5);
 
   return (
     <LegalModalProvider>
@@ -63,11 +69,11 @@ export default async function HomePage() {
           <div className="homeCommunityHeading">
             <div>
               <p className="eyebrow">COMMUNITY</p>
-              <h2>하모니의 새로운 소식과<br />상담 창구입니다.</h2>
+              <h2>하모니의 새로운 소식과 상담 창구입니다.</h2>
             </div>
             <div className="homeCommunityHeadingAside">
-              <p>새 공지사항을 확인하고, 필요한 상담은 1:1 문의로 바로 남길 수 있습니다.</p>
-              <Link href="/events">이벤트 보기 <span>→</span></Link>
+              <p>새 공지사항과 진행 중인 이벤트를 확인하고, 필요한 상담은 1:1 문의로 남겨주세요.</p>
+              <Link href="/inquiry">1:1 문의 <span>→</span></Link>
             </div>
           </div>
 
@@ -93,24 +99,46 @@ export default async function HomePage() {
                     <i aria-hidden="true">→</i>
                   </Link>
                 )) : (
-                  <div className="homeNoticeEmpty">
-                    <p>등록된 공지사항이 없습니다.</p>
-                  </div>
+                  <div className="homeNoticeEmpty"><p>등록된 공지사항이 없습니다.</p></div>
                 )}
               </div>
             </div>
 
-            <Link className="homeInquiryPanel" href="/inquiry">
-              <div>
-                <p className="eyebrow">1:1 INQUIRY</p>
-                <h3>궁금한 점을<br />편하게 남겨주세요.</h3>
-                <p>문의 등록부터 기존 문의의 답변 확인까지 한 화면에서 이어서 이용할 수 있습니다.</p>
+            <div className="homeCommunityEvents">
+              <div className="homeCommunityPanelHeader">
+                <div>
+                  <span>EVENT</span>
+                  <h3>이벤트</h3>
+                </div>
+                <Link href="/events">전체 보기 <span>→</span></Link>
               </div>
-              <div className="homeInquiryPanelFooter">
-                <span>문의 등록 · 답변 확인</span>
-                <strong>1:1 문의하기 <i aria-hidden="true">→</i></strong>
+
+              <div className="homeEventList">
+                {events.length ? events.map((event) => {
+                  const metadata = getEventMetadata(event);
+                  return (
+                    <Link className="homeEventRow" href={`/events/${event.id}`} key={event.id}>
+                      <div className="homeEventThumb">
+                        {metadata.imageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={metadata.imageUrl} alt="" />
+                        ) : <span>EVENT</span>}
+                      </div>
+                      <div className="homeEventRowCopy">
+                        <div className="homeEventMeta">
+                          <b>{getLocationLabel(event.location_id)}</b>
+                          <time>{formatEventPeriod(event)}</time>
+                        </div>
+                        <h3>{event.title}</h3>
+                      </div>
+                      <i aria-hidden="true">→</i>
+                    </Link>
+                  );
+                }) : (
+                  <div className="homeNoticeEmpty"><p>현재 등록된 이벤트가 없습니다.</p></div>
+                )}
               </div>
-            </Link>
+            </div>
           </div>
         </section>
 
