@@ -5,8 +5,8 @@ import { gangnamPageConfig } from "./config";
 
 export default async function GangnamPage() {
   const [notices, events] = await Promise.all([
-    fetchPublicBoards("NOTICE", HARMONY_LOCATIONS.gangnam.id, true),
-    fetchPublicBoards("EVENT", HARMONY_LOCATIONS.gangnam.id, true)
+    fetchPublicBoards("NOTICE", HARMONY_LOCATIONS.gangnam.id),
+    fetchPublicBoards("EVENT", HARMONY_LOCATIONS.gangnam.id)
   ]);
 
   return (

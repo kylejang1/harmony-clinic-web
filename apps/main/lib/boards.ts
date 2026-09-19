@@ -17,6 +17,7 @@ export const HARMONY_LOCATIONS = {
 } as const;
 
 export type PublicBoardType = "NOTICE" | "EVENT";
+export type PublicBoardPlacement = "main" | "gangnam" | "daejeon";
 
 export type PublicBoardRecord = {
   id: string;
@@ -80,10 +81,14 @@ function metadataBoolean(metadata: Record<string, unknown>, key: string) {
   return metadata[key] === true;
 }
 
-function popupDefaultPaths(locationId: string | null) {
-  if (locationId === HARMONY_LOCATIONS.gangnam.id) return ["/gangnam*"];
-  if (locationId === HARMONY_LOCATIONS.daejeon.id) return ["/daejeon*"];
+function popupDefaultPaths() {
   return ["*"];
+}
+
+export function getBoardPlacement(locationId: string | null): PublicBoardPlacement {
+  if (locationId === HARMONY_LOCATIONS.gangnam.id) return "gangnam";
+  if (locationId === HARMONY_LOCATIONS.daejeon.id) return "daejeon";
+  return "main";
 }
 
 export function getEventMetadata(board: PublicBoardRecord): PublicEventMetadata {
@@ -106,7 +111,7 @@ export function getEventPopupMetadata(board: PublicBoardRecord): PublicEventPopu
     enabled: metadataBoolean(board.metadata, "popup_enabled"),
     startsAt: metadataString(board.metadata, "popup_starts_at"),
     endsAt: metadataString(board.metadata, "popup_ends_at"),
-    targetPaths: targetPaths.length ? targetPaths : popupDefaultPaths(board.location_id),
+    targetPaths: targetPaths.length ? targetPaths : popupDefaultPaths(),
     dismissDays: Math.max(0, metadataNumber(board.metadata, "popup_dismiss_days", 1)),
     priority: metadataNumber(board.metadata, "popup_priority", 0)
   };
@@ -129,7 +134,7 @@ export function isEventPopupActive(board: PublicBoardRecord, now = Date.now()) {
 }
 
 export function getLocationLabel(locationId: string | null) {
-  if (!locationId) return "전체";
+  if (!locationId) return "메인";
   if (locationId === HARMONY_LOCATIONS.gangnam.id) return HARMONY_LOCATIONS.gangnam.name;
   if (locationId === HARMONY_LOCATIONS.daejeon.id) return HARMONY_LOCATIONS.daejeon.name;
   return "지점";
@@ -137,8 +142,7 @@ export function getLocationLabel(locationId: string | null) {
 
 export async function fetchPublicBoards(
   type: PublicBoardType,
-  locationId?: string | null,
-  includeTenantWide = false
+  locationId?: string | null
 ) {
   const params = new URLSearchParams({
     select: "id,location_id,board_type,title,content,is_pinned,published_at,expires_at,created_at,metadata",
@@ -150,12 +154,10 @@ export async function fetchPublicBoards(
     order: "is_pinned.desc,published_at.desc.nullslast,created_at.desc"
   });
 
-  if (locationId) {
-    if (includeTenantWide) {
-      params.set("or", `(location_id.is.null,location_id.eq.${locationId})`);
-    } else {
-      params.set("location_id", `eq.${locationId}`);
-    }
+  if (locationId === null) {
+    params.set("location_id", "is.null");
+  } else if (typeof locationId === "string") {
+    params.set("location_id", `eq.${locationId}`);
   }
 
   const response = await fetch(`${SUPABASE_URL}/rest/v1/boards?${params.toString()}`, {

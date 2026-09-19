@@ -5,8 +5,8 @@ import { daejeonPageConfig } from "./config";
 
 export default async function DaejeonPage() {
   const [notices, events] = await Promise.all([
-    fetchPublicBoards("NOTICE", HARMONY_LOCATIONS.daejeon.id, true),
-    fetchPublicBoards("EVENT", HARMONY_LOCATIONS.daejeon.id, true)
+    fetchPublicBoards("NOTICE", HARMONY_LOCATIONS.daejeon.id),
+    fetchPublicBoards("EVENT", HARMONY_LOCATIONS.daejeon.id)
   ]);
 
   return (

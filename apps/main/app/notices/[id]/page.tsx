@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@harmony/ui";
 import { BoardHeader, type CommunityLocation } from "../../../components/board-header";
-import { fetchPublicBoard, getLocationLabel } from "../../../lib/boards";
+import { fetchPublicBoard, getLocationLabel, HARMONY_LOCATIONS } from "../../../lib/boards";
 import { sanitizeWebsiteHtml } from "../../../lib/public-html";
 
 function parseLocation(value?: string): CommunityLocation | undefined {
@@ -19,7 +19,8 @@ export default async function NoticeDetailPage({
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const location = parseLocation(query.location);
   const notice = await fetchPublicBoard(id, "NOTICE");
-  if (!notice) notFound();
+  const expectedLocationId = location ? HARMONY_LOCATIONS[location].id : null;
+  if (!notice || notice.location_id !== expectedLocationId) notFound();
 
   const date = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }).format(new Date(notice.published_at ?? notice.created_at));
   const backHref = location ? `/notices?location=${location}` : "/notices";

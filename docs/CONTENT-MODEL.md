@@ -79,6 +79,15 @@ NOTICE/EVENT의 `boards.content`는 **sanitized HTML**을 저장합니다.
 
 이벤트 popup도 별도 popup record를 만들지 않고 같은 EVENT의 metadata를 사용합니다.
 
+게시물 배치는 배타적으로 동작합니다.
+
+- `location_id = null` → **메인**에만 노출
+- 강남 location id → 강남 지점에만 노출
+- 대전 location id → 대전 지점에만 노출
+- 메인 게시물을 지점 페이지에 자동 상속하지 않음
+- 이벤트 popup도 게시물 배치와 동일한 surface에서만 노출
+
+
 ## 4. 1:1 문의
 
 현재 고객 UX:

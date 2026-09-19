@@ -24,7 +24,7 @@ export default async function EventsPage({
   const locationId = locationKey ? HARMONY_LOCATIONS[locationKey].id : null;
   const query = locationKey ? `?location=${locationKey}` : "";
 
-  const events = await fetchPublicBoards("EVENT", locationId, Boolean(locationId));
+  const events = await fetchPublicBoards("EVENT", locationId);
 
   return (
     <main className="boardPage">
@@ -32,11 +32,11 @@ export default async function EventsPage({
       <section className="boardHero sectionShell">
         <p className="eyebrow">EVENT</p>
         <h1>이벤트</h1>
-        <p>하모니 전체와 각 지점에서 진행하는 프로그램, 모집, 행사 소식을 확인할 수 있습니다.</p>
+        <p>{locationKey ? `${HARMONY_LOCATIONS[locationKey].name} 이벤트입니다.` : "메인 홈페이지 이벤트입니다."}</p>
       </section>
 
       <nav className="boardFilters sectionShell" aria-label="이벤트 지점 필터">
-        <Link className={!locationKey ? "isActive" : ""} href="/events">전체</Link>
+        <Link className={!locationKey ? "isActive" : ""} href="/events">메인</Link>
         <Link className={locationKey === "gangnam" ? "isActive" : ""} href="/events?location=gangnam">강남 본점</Link>
         <Link className={locationKey === "daejeon" ? "isActive" : ""} href="/events?location=daejeon">대전 유성점</Link>
       </nav>

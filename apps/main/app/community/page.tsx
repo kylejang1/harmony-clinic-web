@@ -15,7 +15,7 @@ const items = [
     no: "01",
     eyebrow: "NOTICE",
     title: "공지사항",
-    description: "하모니 전체 공지와 각 지점의 안내를 확인합니다.",
+    description: "메인 또는 선택한 지점의 공지사항을 확인합니다.",
     path: "/notices"
   },
   {

@@ -11,8 +11,8 @@ const showcasePrograms = showcaseSlugs.flatMap((slug) => {
 
 export default async function HomePage() {
   const [noticeRows, eventRows] = await Promise.all([
-    fetchPublicBoards("NOTICE"),
-    fetchPublicBoards("EVENT")
+    fetchPublicBoards("NOTICE", null),
+    fetchPublicBoards("EVENT", null)
   ]);
   const notices = noticeRows.slice(0, 3).map(toBranchNotice);
   const events = eventRows.slice(0, 3).map(toBranchEvent);

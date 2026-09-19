@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PremiumMotion, WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
-import { fetchPublicBoards, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
+import { fetchPublicBoards, getBoardPlacement, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
 import { websiteHtmlToText } from "../lib/public-html";
 import "./styles/base.css";
 import "./styles/header.css";
@@ -35,6 +35,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
       return {
         id: row.id,
+        placement: getBoardPlacement(row.location_id),
         title: row.title,
         content: summary.length > 180 ? `${summary.slice(0, 180)}…` : summary,
         imageUrl: event.imageUrl,

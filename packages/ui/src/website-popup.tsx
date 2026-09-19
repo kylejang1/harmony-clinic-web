@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+
+export type WebsitePopupPlacement = "main" | "gangnam" | "daejeon";
 
 export type WebsitePopupItem = {
   id: string;
+  placement: WebsitePopupPlacement;
   title: string;
   content: string;
   imageUrl: string | null;
@@ -43,6 +46,14 @@ function isDismissed(id: string) {
 
 export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const locationContext = searchParams.get("location");
+  const currentPlacement: WebsitePopupPlacement =
+    pathname.startsWith("/gangnam") || locationContext === "gangnam"
+      ? "gangnam"
+      : pathname.startsWith("/daejeon") || locationContext === "daejeon"
+        ? "daejeon"
+        : "main";
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);
 
@@ -57,11 +68,12 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
       .sort((left, right) => right.priority - left.priority)
       .filter((item) => {
         if (hiddenIds.includes(item.id) || isDismissed(item.id)) return false;
+        if (item.placement !== currentPlacement) return false;
         if (item.ctaHref && pathname === item.ctaHref) return false;
         return item.targetPaths.some((target) => matchesPath(pathname, target));
       })
       .slice(0, 2);
-  }, [hiddenIds, mounted, pathname, popups]);
+  }, [currentPlacement, hiddenIds, mounted, pathname, popups]);
 
   useEffect(() => {
     if (!visiblePopups.length) return;

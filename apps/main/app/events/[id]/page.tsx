@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@harmony/ui";
 import { BoardHeader, type CommunityLocation } from "../../../components/board-header";
-import { fetchPublicBoard, getEventMetadata, getLocationLabel } from "../../../lib/boards";
+import { fetchPublicBoard, getEventMetadata, getLocationLabel, HARMONY_LOCATIONS } from "../../../lib/boards";
 import { formatEventPeriod } from "../../../lib/events";
 import { sanitizeWebsiteHtml } from "../../../lib/public-html";
 
@@ -20,7 +20,8 @@ export default async function EventDetailPage({
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const location = parseLocation(query.location);
   const event = await fetchPublicBoard(id, "EVENT");
-  if (!event) notFound();
+  const expectedLocationId = location ? HARMONY_LOCATIONS[location].id : null;
+  if (!event || event.location_id !== expectedLocationId) notFound();
 
   const metadata = getEventMetadata(event);
   const backHref = location ? `/events?location=${location}` : "/events";
