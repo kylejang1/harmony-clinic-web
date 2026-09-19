@@ -28,7 +28,7 @@
   left:5vw;
   top:53%;
   transform:translateY(-50%);
-  width:min(580px,48vw);
+  width:min(720px,60vw);
 }
 
 .heroCopy h1 {
@@ -41,6 +41,12 @@
 
 .heroCopy h1 span {
   display:block;
+}
+
+@media(min-width:901px) {
+  .heroCopy h1 span:last-child {
+    white-space:nowrap;
+  }
 }
 
 .heroCopy>p:not(.eyebrow) {
