@@ -57,12 +57,12 @@ export function getBranchNav(config: BranchSiteConfig) {
   const base = `/${config.code}`;
 
   return [
-    { label: "센터 소개", href: `${base}/about` },
-    { label: "프로그램", href: `${base}/programs` },
-    { label: "치료사", href: `${base}/therapists` },
-    { label: "이벤트", href: `${base}/events` },
-    { label: "공간", href: `${base}/space` },
-    { label: "상담문의", href: `${base}/contact` },
+    { label: "ABOUT", href: `${base}/about` },
+    { label: "PROGRAM", href: `${base}/programs` },
+    { label: "THERAPISTS", href: `${base}/therapists` },
+    { label: "EVENTS", href: `${base}/events` },
+    { label: "SPACE", href: `${base}/space` },
+    { label: "CONTACT", href: `${base}/contact` },
   ];
 }
 
