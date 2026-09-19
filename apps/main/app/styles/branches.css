@@ -1227,3 +1227,12 @@
     min-height:300px!important;
   }
 }
+
+
+.eventList a h3 {
+  transition:opacity .2s ease;
+}
+
+.eventList a:hover h3 {
+  opacity:.62;
+}

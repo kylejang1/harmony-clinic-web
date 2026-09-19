@@ -85,6 +85,7 @@ export function SiteFooter({
         <div className="footerMetaLinks">
           <nav className="footerCommunityLinks" aria-label="커뮤니티">
             <Link href="/notices">공지사항</Link>
+            <Link href="/events">이벤트</Link>
             <Link href="/inquiry">1:1 문의</Link>
           </nav>
           <LegalButtons />

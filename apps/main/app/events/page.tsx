@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { SiteFooter } from "@harmony/ui";
+import { BoardHeader } from "../../components/board-header";
+import {
+  fetchPublicBoards,
+  getEventMetadata,
+  getLocationLabel,
+  HARMONY_LOCATIONS,
+} from "../../lib/boards";
+import { formatEventPeriod } from "../../lib/events";
+
+export default async function EventsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ location?: string }>;
+}) {
+  const params = await searchParams;
+  const locationKey = params.location;
+  const locationId =
+    locationKey === "gangnam"
+      ? HARMONY_LOCATIONS.gangnam.id
+      : locationKey === "daejeon"
+        ? HARMONY_LOCATIONS.daejeon.id
+        : null;
+
+  const events = await fetchPublicBoards("EVENT", locationId, Boolean(locationId));
+
+  return (
+    <main className="boardPage">
+      <BoardHeader />
+      <section className="boardHero sectionShell">
+        <p className="eyebrow">EVENT</p>
+        <h1>이벤트</h1>
+        <p>하모니 전체와 각 지점에서 진행하는 프로그램, 모집, 행사 소식을 확인할 수 있습니다.</p>
+      </section>
+
+      <nav className="boardFilters sectionShell" aria-label="이벤트 지점 필터">
+        <Link className={!locationKey ? "isActive" : ""} href="/events">전체</Link>
+        <Link className={locationKey === "gangnam" ? "isActive" : ""} href="/events?location=gangnam">강남 본점</Link>
+        <Link className={locationKey === "daejeon" ? "isActive" : ""} href="/events?location=daejeon">대전 유성점</Link>
+      </nav>
+
+      <section className="eventBoardGrid sectionShell">
+        {events.length ? events.map((event) => {
+          const metadata = getEventMetadata(event);
+          return (
+            <Link className="eventBoardCard" href={`/events/${event.id}`} key={event.id}>
+              <div className="eventBoardImage">
+                {metadata.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={metadata.imageUrl} alt="" />
+                ) : <span>HARMONY EVENT</span>}
+              </div>
+              <div className="eventBoardCopy">
+                <div className="eventBoardMeta">
+                  <span>{getLocationLabel(event.location_id)}</span>
+                  <time>{formatEventPeriod(event)}</time>
+                </div>
+                <h2>{event.title}</h2>
+                <p>{event.content.replace(/\s+/g, " ").slice(0, 150)}{event.content.length > 150 ? "…" : ""}</p>
+                <b>자세히 보기 →</b>
+              </div>
+            </Link>
+          );
+        }) : (
+          <div className="boardEmpty eventBoardEmpty">
+            <strong>현재 등록된 이벤트가 없습니다.</strong>
+            <p>새 이벤트가 등록되면 이곳에 표시됩니다.</p>
+          </div>
+        )}
+      </section>
+      <SiteFooter />
+    </main>
+  );
+}

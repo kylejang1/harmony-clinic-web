@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { brandPrograms, brandStory, centers } from "@harmony/content";
 import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
-import { fetchPublicBoards, getLocationLabel } from "../lib/boards";
+import { fetchPublicBoards, getEventMetadata, getLocationLabel } from "../lib/boards";
+import { formatEventPeriod } from "../lib/events";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -18,7 +19,12 @@ function formatNoticeDate(value: string | null, fallback: string) {
 }
 
 export default async function HomePage() {
-  const notices = (await fetchPublicBoards("NOTICE")).slice(0, 4);
+  const [noticeRows, eventRows] = await Promise.all([
+    fetchPublicBoards("NOTICE"),
+    fetchPublicBoards("EVENT")
+  ]);
+  const notices = noticeRows.slice(0, 4);
+  const events = eventRows.slice(0, 3);
 
   return (
     <LegalModalProvider>
@@ -30,7 +36,7 @@ export default async function HomePage() {
             { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
             { label: "COMMUNITY", href: "#community" },
-            { label: "CENTERS", href: "#contact" }
+            { label: "CONTACT", href: "#contact" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">
             <source src="/hero/hero.mp4" type="video/mp4" />
@@ -67,6 +73,7 @@ export default async function HomePage() {
             </div>
             <div className="homeCommunityActions">
               <Link href="/notices">공지사항 전체 보기 →</Link>
+              <Link href="/events">이벤트 보기 →</Link>
               <Link href="/inquiry">1:1 문의 →</Link>
             </div>
           </div>
@@ -84,11 +91,38 @@ export default async function HomePage() {
                 <i aria-hidden="true">→</i>
               </Link>
             )) : (
-              <div className="homeNoticeEmpty">
-                <p>등록된 공지사항이 없습니다.</p>
-              </div>
+              <div className="homeNoticeEmpty"><p>등록된 공지사항이 없습니다.</p></div>
             )}
           </div>
+
+          {events.length ? (
+            <div className="homeEvents">
+              <div className="homeEventsHeading">
+                <p className="eyebrow">CURRENT EVENTS</p>
+                <Link href="/events">전체 이벤트 →</Link>
+              </div>
+              <div className="homeEventGrid">
+                {events.map((event) => {
+                  const metadata = getEventMetadata(event);
+                  return (
+                    <Link className="homeEventCard" href={`/events/${event.id}`} key={event.id}>
+                      <div className="homeEventImage">
+                        {metadata.imageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={metadata.imageUrl} alt="" />
+                        ) : <span>HARMONY EVENT</span>}
+                      </div>
+                      <div className="homeEventCopy">
+                        <small>{getLocationLabel(event.location_id)} · {formatEventPeriod(event)}</small>
+                        <h3>{event.title}</h3>
+                        <p>{event.content.replace(/\s+/g, " ").slice(0, 90)}{event.content.length > 90 ? "…" : ""}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <section className="locations sectionShell" id="contact" data-header-theme="light" data-nav-key="#contact">

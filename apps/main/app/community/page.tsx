@@ -12,6 +12,13 @@ const items = [
   },
   {
     no: "02",
+    eyebrow: "EVENT",
+    title: "이벤트",
+    description: "전체 및 지점별 프로그램 모집, 행사와 이벤트를 확인합니다.",
+    href: "/events"
+  },
+  {
+    no: "03",
     eyebrow: "1:1 INQUIRY",
     title: "1:1 문의",
     description: "비회원으로 문의를 등록하고 발급된 문의번호와 접근코드로 답변을 확인합니다.",
@@ -26,7 +33,7 @@ export default function CommunityPage() {
       <section className="communityHero sectionShell">
         <p className="eyebrow">COMMUNITY</p>
         <h1>하모니의 소식과<br />문의 창구를 한곳에서.</h1>
-        <p>공지사항과 1:1 문의를 웹사이트에서 직접 확인하고 이용할 수 있습니다.</p>
+        <p>공지사항, 이벤트와 1:1 문의를 웹사이트에서 직접 확인하고 이용할 수 있습니다.</p>
       </section>
 
       <section className="communityGrid sectionShell">

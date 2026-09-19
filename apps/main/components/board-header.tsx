@@ -9,6 +9,7 @@ export function BoardHeader() {
           { label: "HOME", href: "/" },
           { label: "COMMUNITY", href: "/community" },
           { label: "공지사항", href: "/notices" },
+          { label: "이벤트", href: "/events" },
           { label: "1:1 문의", href: "/inquiry" }
         ]}
       />

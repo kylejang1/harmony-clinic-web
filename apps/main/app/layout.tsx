@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
+import { fetchPublicBoards, getPopupMetadata } from "../lib/boards";
 import "./styles/base.css";
 import "./styles/header.css";
 import "./styles/home.css";
@@ -6,6 +8,7 @@ import "./styles/programs.css";
 import "./styles/branches.css";
 import "./styles/community.css";
 import "./styles/footer.css";
+import "./styles/popup.css";
 
 export const metadata: Metadata = {
   title: "하모니 발달클리닉 | Harmony Clinic",
@@ -20,6 +23,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ko"><body>{children}</body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const rows = await fetchPublicBoards("POPUP").catch(() => []);
+  const popups: WebsitePopupItem[] = rows.map((row) => {
+    const metadata = getPopupMetadata(row);
+    return {
+      id: row.id,
+      title: row.title,
+      content: row.content,
+      imageUrl: metadata.imageUrl,
+      ctaLabel: metadata.ctaLabel,
+      ctaHref: metadata.ctaHref,
+      targetPaths: metadata.targetPaths,
+      dismissDays: metadata.dismissDays,
+      priority: metadata.priority,
+    };
+  });
+
+  return (
+    <html lang="ko">
+      <body>
+        {children}
+        <WebsitePopupHost popups={popups} />
+      </body>
+    </html>
+  );
 }

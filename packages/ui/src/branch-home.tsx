@@ -80,7 +80,7 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
           <section className="branchSection contentShell">
             <div className="sectionHeading compact"><p className="eyebrow">EVENT & NEWS</p><h2>{config.name}의 새로운 소식</h2></div>
             <div className="eventList">{events.slice(0, 3).map((event) => (
-              <article key={event.title}><span>{event.label}</span><div><h3>{event.title}</h3><p>{event.summary}</p></div><time>{event.period}</time></article>
+              <article key={event.title}><span>{event.label}</span><div>{event.href ? <Link href={event.href}><h3>{event.title}</h3></Link> : <h3>{event.title}</h3>}<p>{event.summary}</p></div><time>{event.period}</time></article>
             ))}</div>
             <Link className="branchSectionMore" href={`${base}/events`}>이벤트 전체 보기 →</Link>
           </section>

@@ -13,6 +13,7 @@ export type BranchEvent = {
   label: string;
   period: string;
   summary: string;
+  href?: string;
 };
 
 export type BranchProgram = {
@@ -48,7 +49,10 @@ export type BranchSiteConfig = {
     naver?: string;
     kakao?: string;
   };
-  mapPreviewImage?: string;
+  mapEmbed?: {
+    timestamp: string;
+    key: string;
+  };
   businessInfo?: FooterBusinessInfo | null;
 };
 
