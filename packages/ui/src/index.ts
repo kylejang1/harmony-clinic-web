@@ -11,6 +11,7 @@ export * from "./community-preview";
 export * from "./legal-modal";
 export * from "./main-section-paging";
 export * from "./program-showcase";
+export * from "./premium-motion";
 export * from "./site-footer";
 export * from "./site-header";
 export * from "./website-popup";

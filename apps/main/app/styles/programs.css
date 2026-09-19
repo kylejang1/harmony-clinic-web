@@ -1839,3 +1839,72 @@
     min-height:230px;
   }
 }
+
+/* Premium program interactions */
+.programHubCard,
+.programInfoCard {
+  transition:transform .4s var(--ease),box-shadow .4s ease,border-color .4s ease;
+}
+
+.programHubCard:hover,
+.programInfoCard:hover {
+  transform:translateY(-5px);
+  border-color:rgba(51,48,44,.18);
+  box-shadow:0 24px 58px rgba(51,48,44,.09);
+}
+
+.programHubCardMedia,
+.programInfoMedia {
+  overflow:hidden;
+}
+
+.programHubCardMedia img,
+.programInfoMedia img {
+  transition:transform .72s var(--ease),filter .5s ease;
+}
+
+.programHubCard:hover .programHubCardMedia img,
+.programInfoCard:hover .programInfoMedia img {
+  transform:scale(1.035);
+  filter:saturate(1.03) contrast(1.015);
+}
+
+.programHubCard b span,
+.programInfoSummary b,
+.programContactActions a span,
+.programMore span {
+  transition:transform .28s var(--ease);
+}
+
+.programHubCard:hover b span,
+.programInfoCard:hover .programInfoSummary b,
+.programContactActions a:hover span,
+.programMore:hover span {
+  transform:translateX(4px);
+}
+
+.programVisual {
+  isolation:isolate;
+}
+
+.programImage.isActive {
+  transition:opacity .65s ease,transform 1.05s var(--ease),filter .6s ease;
+}
+
+.programVisual:hover .programImage.isActive {
+  transform:scale(1.018);
+  filter:saturate(1.025);
+}
+
+.programProcessGallery figure {
+  overflow:hidden;
+}
+
+.programProcessGallery figure img {
+  transition:transform .72s var(--ease),filter .5s ease;
+}
+
+.programProcessGallery figure:hover img {
+  transform:scale(1.025);
+  filter:saturate(1.025);
+}

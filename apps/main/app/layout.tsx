@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
+import { PremiumMotion, WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
 import { fetchPublicBoards, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
 import { websiteHtmlToText } from "../lib/public-html";
 import "./styles/base.css";
@@ -50,6 +50,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="ko">
       <body>
         {children}
+        <PremiumMotion />
         <WebsitePopupHost popups={popups} />
       </body>
     </html>

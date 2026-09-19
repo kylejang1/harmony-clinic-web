@@ -196,3 +196,42 @@ img,video {
     transition-duration:.01ms!important;
   }
 }
+
+/* Premium motion system */
+.primaryButton,
+.branchSectionMore,
+.programMore,
+.programContactActions a {
+  transition:transform .28s var(--ease),box-shadow .28s ease,opacity .28s ease;
+}
+
+.primaryButton:hover {
+  transform:translateY(-2px);
+  box-shadow:0 18px 38px rgba(51,48,44,.17);
+}
+
+@keyframes premiumHeroReveal {
+  0% {
+    opacity:0;
+    transform:translate3d(0,28px,0);
+    clip-path:inset(0 0 100% 0);
+  }
+  100% {
+    opacity:1;
+    transform:translate3d(0,0,0);
+    clip-path:inset(0 0 0 0);
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .heroCopy>.eyebrow,
+  .heroCopy>h1,
+  .heroCopy>p:not(.eyebrow),
+  .heroCopy>.primaryButton {
+    animation:premiumHeroReveal .82s var(--ease) both;
+  }
+
+  .heroCopy>h1 { animation-delay:.08s; }
+  .heroCopy>p:not(.eyebrow) { animation-delay:.16s; }
+  .heroCopy>.primaryButton { animation-delay:.24s; }
+}

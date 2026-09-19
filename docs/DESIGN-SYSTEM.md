@@ -195,8 +195,15 @@ Mobile/tablet touch:
 
 ## Motion
 
-- motion은 navigation/state 이해를 돕는 용도로만 사용
-- `prefers-reduced-motion: reduce`에서는 smooth scroll, animation, transition을 최소화
+- motion은 navigation/state 이해와 premium editorial feeling을 강화하되 콘텐츠보다 앞서지 않음
+- Hero: copy stagger reveal + desktop에서만 미세한 media/copy parallax
+- Section/card: IntersectionObserver 기반 1회 reveal, 짧은 stagger 사용
+- Image: Space/Program/Process/Center 이미지에 mask reveal과 2~3% hover zoom 허용
+- Community: row 이동과 divider sweep 정도의 micro-interaction만 사용
+- Header: main hero 스크롤 후 compact translucent + blur 상태로 전환
+- animation은 `transform`, `opacity`, `clip-path` 중심으로 구현하고 frame 단위 layout property 변경을 피함
+- mobile에서는 parallax를 사용하지 않고 reveal/hover 효과를 축소
+- `prefers-reduced-motion: reduce`에서는 scroll effect, smooth scroll, animation, transition을 최소화
 - hover-only 정보 전달 금지
 
 ## 검수 체크리스트
