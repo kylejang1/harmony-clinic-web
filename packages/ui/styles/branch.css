@@ -26,7 +26,18 @@ body {
   margin:0;
   background:var(--paper);
   color:var(--ink);
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
+}
+
+/* Korean copy should wrap between words, never between Hangul syllables. */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd {
+  word-break:keep-all;
+}
+
+h1,h2,h3 {
+  text-wrap:balance;
 }
 
 a {
@@ -1081,12 +1092,15 @@ img {
 }
 
 .branchPageIntro h1 {
+  max-width:none;
   margin:0;
   font-size:clamp(40px,4.8vw,68px);
   font-weight:300;
   line-height:1.12;
   letter-spacing:-.06em;
-  white-space:pre-line;
+  white-space:normal;
+  word-break:keep-all;
+  text-wrap:balance;
 }
 
 .branchOverlayHeader {
@@ -1262,6 +1276,17 @@ img {
 
 
 /* Branch structure alignment */
+.branchPageIntro h1,
+.branchIntro h2,
+.sectionHeading h2,
+.branchVisit h2,
+.branchCta h2,
+.branchPhilosophyIntro h2,
+.branchOverviewVisit h2,
+.branchSpaceCardCopy h2,
+.branchSpaceCardCopy h3,
+.branchNewsPanelHeader h3,
+.branchNewsRow h4,
 .branchPageIntro>p:last-child,
 .branchPhilosophyIntro>p:last-child,
 .branchProgramGrid p,

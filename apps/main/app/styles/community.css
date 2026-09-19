@@ -163,12 +163,14 @@
 }
 
 .boardDetail h1 {
-  max-width:950px;
+  max-width:none;
   margin:24px 0 38px;
   font-size:clamp(38px,4.4vw,62px);
   font-weight:300;
   line-height:1.15;
   letter-spacing:-.055em;
+  word-break:keep-all;
+  text-wrap:balance;
 }
 
 .boardDetailBody {
@@ -319,7 +321,8 @@
   margin:12px 0 8px;
   font-size:22px;
   font-weight:500;
-  word-break:break-all;
+  word-break:keep-all;
+  text-wrap:balance;
 }
 
 .inquirySuccess>p {
@@ -793,12 +796,14 @@
 }
 
 .eventDetail h1 {
-  max-width:900px;
+  max-width:none;
   margin:22px 0 36px;
   font-size:clamp(40px,5vw,68px);
   font-weight:300;
   line-height:1.12;
   letter-spacing:-.06em;
+  word-break:keep-all;
+  text-wrap:balance;
 }
 
 .eventDetailImage {

@@ -26,7 +26,18 @@ body {
   margin:0;
   background:var(--paper);
   color:var(--ink);
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
+}
+
+/* Korean copy should wrap between words, never between Hangul syllables. */
+h1,h2,h3,h4,h5,h6,p,li,dt,dd {
+  word-break:keep-all;
+}
+
+h1,h2,h3 {
+  text-wrap:balance;
 }
 
 a {
