@@ -208,6 +208,8 @@ Mobile/tablet touch:
 - fine-pointer desktop: card surface에 pointer spotlight depth 허용, 콘텐츠 위치 자체는 변경하지 않음
 - visible card media: object-position 기반의 미세한 내부 parallax 허용, mobile/coarse pointer에서는 비활성화
 - section/subnav divider: 1회 line-draw reveal 사용 가능
+- explicit `<br>`/newline이 있는 대형 제목은 line-by-line mask typography 사용 가능; 자동 줄바꿈을 재분할하지 않음
+- desktop에서는 section tone을 viewport 중심 기준으로 부드럽게 보간하고, paired text/media는 반대 방향의 10~12px 이내 scroll choreography 허용
 - hover-only 정보 전달 금지
 
 ## 검수 체크리스트

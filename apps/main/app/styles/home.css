@@ -871,3 +871,9 @@ from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:translateX(0
   background:#fff;
   border-color:rgba(51,48,44,.22);
 }
+
+/* Scroll choreography */
+.locations .sectionTitle,
+.locations .centerViewport {
+  will-change:transform;
+}

@@ -1929,3 +1929,13 @@
 .programCategoryNav a:hover b {
   color:var(--ink);
 }
+
+/* Scroll choreography */
+.programHubHeroCopy,
+.programHubHeroVisual,
+.programDetailHeroCopy,
+.programDetailHeroVisual,
+.programProcessHero>div:first-child,
+.programProcessHeroImage {
+  will-change:transform;
+}

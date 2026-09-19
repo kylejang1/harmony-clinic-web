@@ -357,3 +357,43 @@ img,video {
     transform:scaleX(1);
   }
 }
+
+/* Premium motion phase 3: line typography */
+.premiumTextLine {
+  display:block;
+  overflow:clip;
+}
+
+.premiumTextLine>span {
+  display:block;
+  opacity:.18;
+  transform:translate3d(0,112%,0);
+  transition:
+    transform .82s var(--ease),
+    opacity .62s ease;
+  will-change:transform;
+}
+
+.is-motion-type-in .premiumTextLine>span {
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+
+@media(max-width:900px) {
+  .premiumTextLine>span {
+    transform:translate3d(0,72%,0);
+    transition-duration:.68s,.5s;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .premiumTextLine {
+    overflow:visible;
+  }
+
+  .premiumTextLine>span {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}

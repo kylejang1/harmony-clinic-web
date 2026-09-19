@@ -3,6 +3,45 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
+const TYPE_SELECTORS = [
+  ".sectionTitle h2",
+  ".programHubHeroCopy h1",
+  ".programDetailHeroCopy h1",
+  ".programProcessHero h1",
+  ".programCollectionHeading h2",
+  ".programProcessSteps > header h2",
+  ".programProcessGalleryLead h2",
+  ".programAssessmentNote h2",
+  ".branchPageIntro h1"
+].join(",");
+
+const CHOREO_PAIRS = [
+  [".programHubHero", ".programHubHeroCopy", ".programHubHeroVisual"],
+  [".programDetailHero", ".programDetailHeroCopy", ".programDetailHeroVisual"],
+  [".programProcessHero", ":scope > div:first-child", ".programProcessHeroImage"],
+  [".locations", ".sectionTitle", ".centerViewport"]
+] as const;
+
+const TONE_RULES = [
+  [".hero", "#faf8f4"],
+  [".philosophy", "#faf8f4"],
+  [".programScroll", "#f0ece6"],
+  [".homeCommunity", "#f6f1ea"],
+  [".locations", "#faf8f4"],
+  [".branchHero", "#faf8f4"],
+  [".branchNews", "#faf8f4"],
+  [".branchSpace", "#f3eee7"],
+  [".branchOverviewVisit", "#faf8f4"],
+  [".programHubHero", "#faf8f4"],
+  [".programHubCategories", "#f5f0e9"],
+  [".programDetailHero", "#faf8f4"],
+  [".programCollection", "#faf8f4"],
+  [".programSpecialBand", "#f1ece5"],
+  [".programProcessHero", "#faf8f4"],
+  [".programProcessSteps", "#f6f1ea"],
+  [".programProcessGallery", "#faf8f4"]
+] as const;
+
 const REVEAL_SELECTORS = [
   ".sectionTitle",
   ".philosophyGrid article",
@@ -72,12 +111,58 @@ export function PremiumMotion() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) return;
 
+    const typeItems = Array.from(document.querySelectorAll<HTMLElement>(TYPE_SELECTORS));
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
     const maskItems = Array.from(document.querySelectorAll<HTMLElement>(MASK_SELECTORS));
     const lineItems = Array.from(document.querySelectorAll<HTMLElement>(LINE_SELECTORS));
     const depthItems = Array.from(document.querySelectorAll<HTMLElement>(DEPTH_SELECTORS));
     const parallaxImages = Array.from(document.querySelectorAll<HTMLImageElement>(PARALLAX_IMAGE_SELECTORS));
     const finePointer = window.matchMedia("(min-width: 901px) and (pointer: fine)");
+    const mainSurface = document.querySelector<HTMLElement>("main");
+    const originalSurface = mainSurface?.style.backgroundColor ?? "";
+    const typographyOriginals = new Map<HTMLElement, string>();
+    const choreography = CHOREO_PAIRS.flatMap(([containerSelector, textSelector, mediaSelector]) => {
+      return Array.from(document.querySelectorAll<HTMLElement>(containerSelector)).flatMap((container) => {
+        const text = container.querySelector<HTMLElement>(textSelector);
+        const media = container.querySelector<HTMLElement>(mediaSelector);
+        return text && media ? [{ container, text, media }] : [];
+      });
+    });
+    const toneSections = TONE_RULES.flatMap(([selector, color]) =>
+      Array.from(document.querySelectorAll<HTMLElement>(selector)).map((element) => ({ element, color }))
+    ).sort((left, right) => left.element.offsetTop - right.element.offsetTop);
+
+    const typeObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target as HTMLElement;
+        element.classList.add("is-motion-type-in");
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+
+    typeItems.forEach((element) => {
+      if (element.dataset.motionTypePrepared === "true") return;
+      const text = element.innerText;
+      const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+      if (!lines.length) return;
+
+      typographyOriginals.set(element, element.innerHTML);
+      element.dataset.motionTypePrepared = "true";
+      element.textContent = "";
+
+      lines.forEach((line, index) => {
+        const clip = document.createElement("span");
+        clip.className = "premiumTextLine";
+        const inner = document.createElement("span");
+        inner.style.transitionDelay = `${index * 85}ms`;
+        inner.textContent = line;
+        clip.appendChild(inner);
+        element.appendChild(clip);
+      });
+
+      typeObserver.observe(element);
+    });
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
       for (const entry of entries) {
@@ -181,6 +266,46 @@ export function PremiumMotion() {
       const scrollY = window.scrollY;
       header?.classList.toggle("is-scrolled", scrollY > 24);
 
+      if (mainSurface && desktop.matches && toneSections.length) {
+        const focus = scrollY + window.innerHeight * 0.5;
+        let currentIndex = 0;
+        for (let index = 0; index < toneSections.length; index += 1) {
+          if (toneSections[index].element.offsetTop <= focus) currentIndex = index;
+          else break;
+        }
+
+        const current = toneSections[currentIndex];
+        const next = toneSections[Math.min(currentIndex + 1, toneSections.length - 1)];
+        const start = current.element.offsetTop;
+        const end = next.element.offsetTop > start ? next.element.offsetTop : start + Math.max(current.element.offsetHeight, 1);
+        const raw = Math.min(1, Math.max(0, (focus - start) / Math.max(end - start, 1)));
+        const eased = raw * raw * (3 - 2 * raw);
+
+        const parseHex = (hex: string) => {
+          const value = hex.replace("#", "");
+          return [
+            Number.parseInt(value.slice(0, 2), 16),
+            Number.parseInt(value.slice(2, 4), 16),
+            Number.parseInt(value.slice(4, 6), 16)
+          ];
+        };
+        const from = parseHex(current.color);
+        const to = parseHex(next.color);
+        const mixed = from.map((value, index) => Math.round(value + (to[index] - value) * eased));
+        mainSurface.style.backgroundColor = `rgb(${mixed[0]}, ${mixed[1]}, ${mixed[2]})`;
+      }
+
+      if (desktop.matches && finePointer.matches) {
+        choreography.forEach(({ container, text, media }) => {
+          const rect = container.getBoundingClientRect();
+          if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
+          const center = rect.top + rect.height * 0.5;
+          const normalized = Math.max(-1, Math.min(1, (center - window.innerHeight * 0.5) / Math.max(window.innerHeight, 1)));
+          text.style.transform = `translate3d(0, ${(normalized * 10).toFixed(2)}px, 0)`;
+          media.style.transform = `translate3d(0, ${(normalized * -12).toFixed(2)}px, 0)`;
+        });
+      }
+
       if (desktop.matches && finePointer.matches) {
         parallaxImages.forEach((image) => {
           const imageRect = image.getBoundingClientRect();
@@ -213,10 +338,21 @@ export function PremiumMotion() {
     window.addEventListener("resize", requestUpdate);
 
     return () => {
+      typeObserver.disconnect();
       revealObserver.disconnect();
       maskObserver.disconnect();
       lineObserver.disconnect();
       lineItems.forEach((element) => element.classList.remove("premiumLineHost", "is-motion-line-in"));
+      typographyOriginals.forEach((html, element) => {
+        element.innerHTML = html;
+        element.classList.remove("is-motion-type-in");
+        delete element.dataset.motionTypePrepared;
+      });
+      choreography.forEach(({ text, media }) => {
+        text.style.removeProperty("transform");
+        media.style.removeProperty("transform");
+      });
+      if (mainSurface) mainSurface.style.backgroundColor = originalSurface;
       depthCleanups.forEach((cleanup) => cleanup());
       parallaxImages.forEach((image) => image.style.removeProperty("object-position"));
       window.removeEventListener("scroll", requestUpdate);
