@@ -48,7 +48,7 @@ export function PremiumMotion() {
         if (!entry.isIntersecting) continue;
         const element = entry.target as HTMLElement;
         const index = Number(element.dataset.motionIndex || 0);
-        element.animate(
+        const animation = element.animate(
           [
             { opacity: 0, transform: "translate3d(0, 26px, 0)" },
             { opacity: 1, transform: "translate3d(0, 0, 0)" }
@@ -60,6 +60,7 @@ export function PremiumMotion() {
             fill: "both"
           }
         );
+        animation.onfinish = () => animation.cancel();
         observer.unobserve(element);
       }
     }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
@@ -73,7 +74,7 @@ export function PremiumMotion() {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const element = entry.target as HTMLElement;
-        element.animate(
+        const animation = element.animate(
           [
             { clipPath: "inset(0 0 100% 0 round 18px)", opacity: 0.72 },
             { clipPath: "inset(0 0 0% 0 round 18px)", opacity: 1 }
@@ -84,6 +85,7 @@ export function PremiumMotion() {
             fill: "both"
           }
         );
+        animation.onfinish = () => animation.cancel();
         observer.unobserve(element);
       }
     }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
