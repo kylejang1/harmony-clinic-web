@@ -48,15 +48,11 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
             inquiryHref={inquiryHref}
             communityHref={communityHref}
             location={config.code}
+            compact
           />
         </section>
 
         <section className="branchSection branchSpace contentShell">
-          <div className="sectionHeading compact">
-            <p className="eyebrow">OUR SPACE</p>
-            <h2>편안하게 머물고 치료에 집중할 수 있는 공간</h2>
-          </div>
-
           {spaces.length ? (
             <div className="branchSpaceCards overview">
               {spaces.slice(0, 4).map((space, index) => (

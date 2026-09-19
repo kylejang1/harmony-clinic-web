@@ -14,7 +14,8 @@ export function CommunityPreview({
   eventHref,
   inquiryHref,
   communityHref,
-  location
+  location,
+  compact = false
 }: {
   title: string;
   notices: BranchNotice[];
@@ -24,20 +25,23 @@ export function CommunityPreview({
   inquiryHref: string;
   communityHref?: string;
   location?: string;
+  compact?: boolean;
 }) {
   return (
     <>
-      <div className="sectionHeading compact branchCommunityHeading">
-        <div>
-          <p className="eyebrow">COMMUNITY</p>
-          <h2>{title}</h2>
+      {!compact ? (
+        <div className="sectionHeading compact branchCommunityHeading">
+          <div>
+            <p className="eyebrow">COMMUNITY</p>
+            <h2>{title}</h2>
+          </div>
+          <div className="branchCommunityLinks">
+            <Link href={noticeHref}>공지사항</Link>
+            <Link href={eventHref}>이벤트</Link>
+            <Link href={inquiryHref}>1:1 문의</Link>
+          </div>
         </div>
-        <div className="branchCommunityLinks">
-          <Link href={noticeHref}>공지사항</Link>
-          <Link href={eventHref}>이벤트</Link>
-          <Link href={inquiryHref}>1:1 문의</Link>
-        </div>
-      </div>
+      ) : null}
 
       <div className="branchNewsGrid">
         <div className="branchNewsPanel">
@@ -83,7 +87,14 @@ export function CommunityPreview({
         </div>
       </div>
 
-      {communityHref ? <Link className="branchSectionMore" href={communityHref}>커뮤니티 전체 보기 →</Link> : null}
+      {compact ? (
+        <div className="branchCommunityFooterActions">
+          <Link href={inquiryHref}>1:1 문의 →</Link>
+          {communityHref ? <Link href={communityHref}>커뮤니티 전체 보기 →</Link> : null}
+        </div>
+      ) : communityHref ? (
+        <Link className="branchSectionMore" href={communityHref}>커뮤니티 전체 보기 →</Link>
+      ) : null}
     </>
   );
 }
