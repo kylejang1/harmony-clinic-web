@@ -11,7 +11,7 @@ function getHash(href: string) {
   return index >= 0 ? href.slice(index) : "";
 }
 
-export function SiteHeader({ logo = "/logo-color.png", items, compact = false, homeHref = "/" }: { logo?: string; items: HeaderItem[]; compact?: boolean; homeHref?: string }) {
+export function SiteHeader({ logo = "/logo-color-v2.png", items, compact = false, homeHref = "/" }: { logo?: string; items: HeaderItem[]; compact?: boolean; homeHref?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const [onDark, setOnDark] = useState(false);
