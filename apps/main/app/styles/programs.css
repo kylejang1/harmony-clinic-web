@@ -1939,3 +1939,32 @@
 .programProcessHeroImage {
   will-change:transform;
 }
+
+/* Focus transition and detail reveal */
+.programImage {
+  filter:blur(7px) saturate(.92);
+  transition:opacity .65s ease,transform 1.05s var(--ease),filter .72s ease;
+}
+
+.programImage.isActive {
+  filter:blur(0) saturate(1);
+}
+
+.programVisual:hover .programImage.isActive {
+  filter:blur(0) saturate(1.025);
+}
+
+.programInfoCard[open] .programInfoBody {
+  animation:programDetailReveal .44s var(--ease) both;
+}
+
+@keyframes programDetailReveal {
+  0% {
+    opacity:0;
+    transform:translate3d(0,-10px,0);
+  }
+  100% {
+    opacity:1;
+    transform:translate3d(0,0,0);
+  }
+}

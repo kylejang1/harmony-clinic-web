@@ -1862,3 +1862,105 @@ img {
     transition:none;
   }
 }
+
+/* Premium motion phase 4: progress, grain, light sweep */
+.premiumScrollProgress {
+  --premium-scroll-progress:0;
+  position:fixed;
+  z-index:40;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  pointer-events:none;
+  transform:scaleX(var(--premium-scroll-progress));
+  transform-origin:left center;
+  background:linear-gradient(90deg,#b8a693,#5f564e);
+  box-shadow:0 1px 8px rgba(51,48,44,.16);
+}
+
+.premiumAmbientGrain {
+  position:fixed;
+  z-index:8;
+  inset:-8%;
+  pointer-events:none;
+  opacity:.022;
+  mix-blend-mode:multiply;
+  background-image:
+    radial-gradient(circle at 25% 25%,rgba(51,48,44,.8) .55px,transparent .8px),
+    radial-gradient(circle at 75% 70%,rgba(51,48,44,.55) .45px,transparent .75px);
+  background-size:5px 5px,7px 7px;
+  animation:premiumGrainShift 7s steps(6,end) infinite;
+}
+
+@keyframes premiumGrainShift {
+  0% { transform:translate3d(0,0,0); }
+  25% { transform:translate3d(1.1%,-.8%,0); }
+  50% { transform:translate3d(-.7%,1%,0); }
+  75% { transform:translate3d(.8%,.6%,0); }
+  100% { transform:translate3d(0,0,0); }
+}
+
+.programHubCard::after,
+.programInfoCard::after,
+.branchSpaceCard::after,
+.centerSlide::after {
+  content:"";
+  position:absolute;
+  z-index:6;
+  inset:-55% -85%;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(
+    112deg,
+    transparent 42%,
+    rgba(255,255,255,.08) 46%,
+    rgba(255,255,255,.34) 50%,
+    rgba(255,255,255,.08) 54%,
+    transparent 58%
+  );
+  transform:translate3d(-34%,0,0) rotate(5deg);
+}
+
+.programHubCard:hover::after,
+.programInfoCard:hover::after,
+.branchSpaceCard:hover::after,
+.centerSlide:hover::after {
+  animation:premiumLightSweep .86s cubic-bezier(.2,.6,.2,1) both;
+}
+
+@keyframes premiumLightSweep {
+  0% {
+    opacity:0;
+    transform:translate3d(-34%,0,0) rotate(5deg);
+  }
+  18% { opacity:.7; }
+  100% {
+    opacity:0;
+    transform:translate3d(34%,0,0) rotate(5deg);
+  }
+}
+
+@media(max-width:900px), (pointer:coarse) {
+  .premiumAmbientGrain {
+    opacity:.012;
+    animation:none;
+  }
+
+  .programHubCard::after,
+  .programInfoCard::after,
+  .branchSpaceCard::after,
+  .centerSlide::after {
+    display:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .premiumScrollProgress {
+    transition:none;
+  }
+
+  .premiumAmbientGrain {
+    animation:none;
+  }
+}

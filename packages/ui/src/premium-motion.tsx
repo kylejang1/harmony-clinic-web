@@ -98,6 +98,7 @@ const MASK_SELECTORS = [
 
 export function PremiumMotion() {
   const pathname = usePathname();
+  const progressRef = useRef<HTMLDivElement>(null);
   const previousPath = useRef(pathname);
   const [routeRevealKey, setRouteRevealKey] = useState(0);
 
@@ -260,10 +261,17 @@ export function PremiumMotion() {
     const header = document.querySelector<HTMLElement>(".siteHeader");
     const desktop = window.matchMedia("(min-width: 901px)");
 
+    let pointerX = 0;
+    let pointerY = 0;
+    const heroPointerCleanups: Array<() => void> = [];
+
     let frame = 0;
     const updateScrollEffects = () => {
       frame = 0;
       const scrollY = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pageProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      progressRef.current?.style.setProperty("--premium-scroll-progress", pageProgress.toFixed(4));
       header?.classList.toggle("is-scrolled", scrollY > 24);
 
       if (mainSurface && desktop.matches && toneSections.length) {
@@ -322,9 +330,13 @@ export function PremiumMotion() {
       const height = Math.max(hero.offsetHeight, 1);
       const progress = Math.min(1, Math.max(0, -rect.top / height));
 
-      heroMedia.style.transform = `translate3d(0, ${progress * 18}px, 0) scale(${1.035 - progress * 0.025})`;
+      const mediaX = pointerX * 6;
+      const mediaY = progress * 18 + pointerY * 4;
+      heroMedia.style.transform = `translate3d(${mediaX.toFixed(2)}px, ${mediaY.toFixed(2)}px, 0) scale(${1.035 - progress * 0.025})`;
       if (heroCopy) {
-        heroCopy.style.transform = `translateY(calc(-50% - ${progress * 18}px))`;
+        const copyX = pointerX * -2.5;
+        const copyY = progress * 18 + pointerY * 2;
+        heroCopy.style.transform = `translate3d(${copyX.toFixed(2)}px, calc(-50% - ${copyY.toFixed(2)}px), 0)`;
         heroCopy.style.opacity = String(1 - progress * 0.22);
       }
     };
@@ -332,6 +344,27 @@ export function PremiumMotion() {
     const requestUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateScrollEffects);
     };
+
+    if (hero && finePointer.matches) {
+      const onHeroPointerMove = (event: PointerEvent) => {
+        const rect = hero.getBoundingClientRect();
+        pointerX = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width * 0.5)) / Math.max(rect.width * 0.5, 1)));
+        pointerY = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height * 0.5)) / Math.max(rect.height * 0.5, 1)));
+        requestUpdate();
+      };
+      const onHeroPointerLeave = () => {
+        pointerX = 0;
+        pointerY = 0;
+        requestUpdate();
+      };
+
+      hero.addEventListener("pointermove", onHeroPointerMove);
+      hero.addEventListener("pointerleave", onHeroPointerLeave);
+      heroPointerCleanups.push(() => {
+        hero.removeEventListener("pointermove", onHeroPointerMove);
+        hero.removeEventListener("pointerleave", onHeroPointerLeave);
+      });
+    }
 
     updateScrollEffects();
     window.addEventListener("scroll", requestUpdate, { passive: true });
@@ -354,7 +387,9 @@ export function PremiumMotion() {
       });
       if (mainSurface) mainSurface.style.backgroundColor = originalSurface;
       depthCleanups.forEach((cleanup) => cleanup());
+      heroPointerCleanups.forEach((cleanup) => cleanup());
       parallaxImages.forEach((image) => image.style.removeProperty("object-position"));
+      progressRef.current?.style.removeProperty("--premium-scroll-progress");
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       if (frame) window.cancelAnimationFrame(frame);
@@ -365,9 +400,15 @@ export function PremiumMotion() {
     };
   }, [pathname]);
 
-  return routeRevealKey > 0 ? (
-    <div className="premiumRouteReveal" key={routeRevealKey} aria-hidden="true">
-      <span />
-    </div>
-  ) : null;
+  return (
+    <>
+      <div className="premiumScrollProgress" ref={progressRef} aria-hidden="true" />
+      <div className="premiumAmbientGrain" aria-hidden="true" />
+      {routeRevealKey > 0 ? (
+        <div className="premiumRouteReveal" key={routeRevealKey} aria-hidden="true">
+          <span />
+        </div>
+      ) : null}
+    </>
+  );
 }

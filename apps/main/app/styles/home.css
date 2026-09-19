@@ -877,3 +877,38 @@ from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:translateX(0
 .locations .centerViewport {
   will-change:transform;
 }
+
+/* Cinematic center slider transition */
+.centerViewport.isNext {
+  animation:centerNextPremium .56s var(--ease);
+}
+
+.centerViewport.isPrev {
+  animation:centerPrevPremium .56s var(--ease);
+}
+
+@keyframes centerNextPremium {
+  0% {
+    opacity:.42;
+    transform:translate3d(24px,0,0) scale(.992);
+    clip-path:inset(0 0 0 9% round 24px);
+  }
+  100% {
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0 round 24px);
+  }
+}
+
+@keyframes centerPrevPremium {
+  0% {
+    opacity:.42;
+    transform:translate3d(-24px,0,0) scale(.992);
+    clip-path:inset(0 9% 0 0 round 24px);
+  }
+  100% {
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0 round 24px);
+  }
+}
