@@ -182,6 +182,17 @@ Mobile/tablet touch:
 - <=900px: stacked main layout
 - <=560px: logo와 SNS도 별도 행으로 분리하여 overflow 방지
 
+### Event popup
+
+- 동시에 노출하는 popup은 최대 2개
+- priority가 높은 popup부터 선택
+- desktop: 2개면 좌우 2-column, 1개면 중앙 단일 card
+- <=760px: 1-column stack
+- 각 popup의 닫기와 일정 기간 보지 않기는 독립적으로 동작
+- popup이 열려 있는 동안 background page scroll을 잠금
+- backdrop click 또는 Escape는 현재 보이는 popup 전체를 닫음
+- 3개 이상이 활성화되어도 한 번에 2개까지만 노출
+
 ## Motion
 
 - motion은 navigation/state 이해를 돕는 용도로만 사용

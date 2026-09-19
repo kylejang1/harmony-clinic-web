@@ -50,25 +50,48 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
     setMounted(true);
   }, []);
 
-  const popup = useMemo(() => {
-    if (!mounted) return null;
+  const visiblePopups = useMemo(() => {
+    if (!mounted) return [];
 
     return [...popups]
       .sort((left, right) => right.priority - left.priority)
-      .find((item) => {
+      .filter((item) => {
         if (hiddenIds.includes(item.id) || isDismissed(item.id)) return false;
         if (item.ctaHref && pathname === item.ctaHref) return false;
         return item.targetPaths.some((target) => matchesPath(pathname, target));
-      }) ?? null;
+      })
+      .slice(0, 2);
   }, [hiddenIds, mounted, pathname, popups]);
 
-  if (!popup) return null;
+  useEffect(() => {
+    if (!visiblePopups.length) return;
 
-  const close = () => {
-    setHiddenIds((current) => current.includes(popup.id) ? current : [...current, popup.id]);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setHiddenIds((current) => [...new Set([...current, ...visiblePopups.map((popup) => popup.id)])]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [visiblePopups]);
+
+  if (!visiblePopups.length) return null;
+
+  const closePopup = (id: string) => {
+    setHiddenIds((current) => current.includes(id) ? current : [...current, id]);
   };
 
-  const dismiss = () => {
+  const closeAll = () => {
+    setHiddenIds((current) => [...new Set([...current, ...visiblePopups.map((popup) => popup.id)])]);
+  };
+
+  const dismissPopup = (popup: WebsitePopupItem) => {
     if (popup.dismissDays > 0) {
       try {
         const until = Date.now() + popup.dismissDays * 24 * 60 * 60 * 1000;
@@ -77,35 +100,45 @@ export function WebsitePopupHost({ popups }: { popups: WebsitePopupItem[] }) {
         // Closing still works when storage is unavailable.
       }
     }
-    close();
+    closePopup(popup.id);
   };
 
   return (
-    <div className="websitePopupBackdrop" role="presentation" onClick={close}>
-      <section className="websitePopup" role="dialog" aria-modal="true" aria-labelledby={`popup-title-${popup.id}`} onClick={(event) => event.stopPropagation()}>
-        {popup.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="websitePopupImage" src={popup.imageUrl} alt="" />
-        ) : null}
-        <button className="websitePopupClose" type="button" aria-label="팝업 닫기" onClick={close}>×</button>
-        <div className="websitePopupBody">
-          <p className="eyebrow">EVENT</p>
-          <h2 id={`popup-title-${popup.id}`}>{popup.title}</h2>
-          <p>{popup.content}</p>
-          <div className="websitePopupActions">
-            {popup.ctaHref ? (
-              <Link className="primaryButton" href={popup.ctaHref} onClick={close}>
-                {popup.ctaLabel || "자세히 보기"} <span>→</span>
-              </Link>
+    <div className="websitePopupBackdrop" role="presentation" onClick={closeAll}>
+      <div
+        className={`websitePopupCluster ${visiblePopups.length > 1 ? "isPair" : "isSingle"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="이벤트 팝업"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {visiblePopups.map((popup) => (
+          <section className="websitePopup" aria-labelledby={`popup-title-${popup.id}`} key={popup.id}>
+            {popup.imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="websitePopupImage" src={popup.imageUrl} alt="" />
             ) : null}
-            {popup.dismissDays > 0 ? (
-              <button className="websitePopupDismiss" type="button" onClick={dismiss}>
-                {popup.dismissDays === 1 ? "오늘 하루 보지 않기" : `${popup.dismissDays}일 동안 보지 않기`}
-              </button>
-            ) : null}
-          </div>
-        </div>
-      </section>
+            <button className="websitePopupClose" type="button" aria-label={`${popup.title} 팝업 닫기`} onClick={() => closePopup(popup.id)}>×</button>
+            <div className="websitePopupBody">
+              <p className="eyebrow">EVENT</p>
+              <h2 id={`popup-title-${popup.id}`}>{popup.title}</h2>
+              <p>{popup.content}</p>
+              <div className="websitePopupActions">
+                {popup.ctaHref ? (
+                  <Link className="primaryButton" href={popup.ctaHref} onClick={() => closePopup(popup.id)}>
+                    {popup.ctaLabel || "자세히 보기"} <span>→</span>
+                  </Link>
+                ) : null}
+                {popup.dismissDays > 0 ? (
+                  <button className="websitePopupDismiss" type="button" onClick={() => dismissPopup(popup)}>
+                    {popup.dismissDays === 1 ? "오늘 하루 보지 않기" : `${popup.dismissDays}일 동안 보지 않기`}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
