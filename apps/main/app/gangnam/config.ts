@@ -4,5 +4,5 @@ export const gangnamPageConfig = {
   ...gangnamSite,
   heroImage: "/centers/gangnam.webp",
   gallery: ["/centers/gangnam.webp"],
-  mapPreviewImage: "/centers/gangnam-map-preview.svg"
+  mapPreviewImage: "/centers/gangnam-map-preview.webp"
 };

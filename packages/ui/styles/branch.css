@@ -910,59 +910,24 @@ img {
 }
 
 .branchContactMap {
-  min-height:360px;
   border-radius:22px;
   overflow:hidden;
   background:#e7e1d9;
 }
 
 .branchStaticMap {
-  position:relative;
   display:block;
   width:100%;
-  min-height:420px;
+  aspect-ratio:1892 / 1300;
   overflow:hidden;
   background:#e7e1d9;
-  color:#fff;
 }
 
 .branchStaticMap img {
   display:block;
   width:100%;
-  min-height:420px;
+  height:100%;
   object-fit:cover;
-  transition:transform .35s ease;
-}
-
-.branchStaticMap::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,transparent 55%,rgba(12,28,40,.38));
-  pointer-events:none;
-}
-
-.branchStaticMapCta {
-  position:absolute;
-  z-index:2;
-  right:22px;
-  bottom:20px;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  min-height:42px;
-  padding:0 16px;
-  border:1px solid rgba(255,255,255,.44);
-  border-radius:999px;
-  background:rgba(12,28,40,.68);
-  backdrop-filter:blur(10px);
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:-.01em;
-}
-
-.branchStaticMap:hover img {
-  transform:scale(1.012);
 }
 
 .branchStaticMap:focus-visible {
@@ -972,9 +937,8 @@ img {
 
 .branchStaticMapFallback {
   display:grid;
-  min-height:420px;
+  min-height:360px;
   place-items:center;
-  gap:14px;
   padding:32px;
   text-align:center;
 }
@@ -983,17 +947,6 @@ img {
   margin:0;
   color:#625d57;
   font-size:13px;
-}
-
-.branchStaticMapFallback a {
-  display:inline-flex;
-  align-items:center;
-  min-height:42px;
-  padding:0 16px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:#fff;
-  font-size:12px;
 }
 
 .branchContactMap.empty {
@@ -1069,27 +1022,8 @@ img {
   font-size:12px;
 }
 
-.branchMapLink {
-  display:inline-flex;
-  align-items:center;
-  min-height:42px;
-  padding:0 14px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:#fff;
-  font-size:11px;
-}
 
 @media(max-width:900px) {
-  .branchContactMap,.branchStaticMap,.branchStaticMap img {
-    min-height:300px;
-  }
-
-  .branchStaticMapCta {
-    right:14px;
-    bottom:14px;
-  }
-
   .branchContactInfo h2 {
     font-size:28px;
   }
@@ -1185,7 +1119,7 @@ img {
     height:76px!important;
   }
 
-  .branchStaticMap,.branchStaticMap img,.branchStaticMapFallback {
-    min-height:300px;
+  .branchStaticMapFallback {
+    min-height:260px;
   }
 }

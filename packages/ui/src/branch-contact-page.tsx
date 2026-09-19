@@ -21,19 +21,13 @@ export function BranchContactPage({ config }: { config: BranchSiteConfig }) {
                 <a
                   className="branchStaticMap"
                   href={kakaoMapUrl}
-                  target="_blank"
-                  rel="noreferrer"
                   aria-label={`${config.name} 위치를 카카오맵에서 보기`}
                 >
-                  <img src={config.mapPreviewImage} alt={`${config.name} 위치 안내`} loading="lazy" />
-                  <span className="branchStaticMapCta" aria-hidden="true">
-                    카카오맵에서 보기 <span>↗</span>
-                  </span>
+                  <img src={config.mapPreviewImage} alt={`${config.name} 카카오맵 위치`} loading="lazy" />
                 </a>
               ) : (
                 <div className="branchStaticMapFallback">
-                  <p>{config.address}</p>
-                  {kakaoMapUrl ? <a href={kakaoMapUrl} target="_blank" rel="noreferrer">카카오맵에서 위치 보기 ↗</a> : null}
+                  <p>지도 이미지를 준비 중입니다.</p>
                 </div>
               )}
             </div>
@@ -50,7 +44,6 @@ export function BranchContactPage({ config }: { config: BranchSiteConfig }) {
             </dl>
             <div className="branchContactActions">
               <a className="primaryButton" href={`mailto:${brandContact.email}`}>이메일 상담 <span>→</span></a>
-              {kakaoMapUrl ? <a className="branchMapLink" href={kakaoMapUrl} target="_blank" rel="noreferrer">카카오맵에서 보기 ↗</a> : null}
             </div>
           </div>
         </section>

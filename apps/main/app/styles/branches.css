@@ -559,76 +559,43 @@
   }
 }
 
-.kakaoRoughMap {
-  min-height:440px;
-  border-radius:26px;
-  overflow:hidden;
-  background:#ddd7ce;
-  box-shadow:0 24px 60px rgba(7,19,28,.14);
-}
-
-.kakaoRoughMap .root_daum_roughmap {
-  width:100%!important;
-  max-width:none!important;
-}
-
-.kakaoRoughMap .wrap_map {
-  width:100%!important;
-}
-
-@media(max-width:900px) {
-  .kakaoRoughMap {
-    min-height:230px;
-    height:230px;
-    border-radius:18px;
-  }
-}
-
 .branchContactMap {
-  min-height:360px;
-  border-radius:22px;
+  border-radius:24px;
   overflow:hidden;
   background:#e7e1d9;
 }
 
-.kakaoRoughMap {
-  position:relative;
+.branchStaticMap {
+  display:block;
+  width:100%;
+  aspect-ratio:1892 / 1300;
+  overflow:hidden;
+  background:#e7e1d9;
+}
+
+.branchStaticMap img {
+  display:block;
   width:100%;
   height:100%;
+  object-fit:cover;
+}
+
+.branchStaticMap:focus-visible {
+  outline:3px solid rgba(19,40,58,.32);
+  outline-offset:-3px;
+}
+
+.branchStaticMapFallback {
+  display:grid;
   min-height:360px;
-  overflow:hidden;
-  background:#e5dfd7;
+  place-items:center;
+  padding:32px;
+  color:#817a73;
+  text-align:center;
 }
 
-.kakaoMapLayer {
-  position:relative;
-  z-index:2;
-  width:100%!important;
-  min-height:360px;
-  opacity:0;
-  transition:opacity .25s ease;
-}
-
-.kakaoRoughMap.isKakaoReady .kakaoMapLayer {
-  opacity:1;
-}
-
-.kakaoRoughMap.isKakaoReady .mapEmbedFallback {
-  opacity:0;
-  pointer-events:none;
-}
-
-.kakaoRoughMap.isFallback .kakaoMapLayer {
-  pointer-events:none;
-}
-
-.kakaoRoughMap .root_daum_roughmap {
-  width:100%!important;
-  max-width:none!important;
-}
-
-.kakaoRoughMap .wrap_map,.kakaoRoughMap .wrap_controllers {
-  width:100%!important;
+.branchStaticMapFallback p {
+  margin:0;
 }
 
 .branchContactInfo {
@@ -698,22 +665,8 @@
   font-size:12px;
 }
 
-.branchMapLink {
-  display:inline-flex;
-  align-items:center;
-  min-height:42px;
-  padding:0 14px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:#fff;
-  font-size:11px;
-}
 
 @media(max-width:900px) {
-  .branchContactMap,.kakaoRoughMap,.kakaoMapLayer {
-    min-height:260px;
-  }
-
   .branchContactInfo h2 {
     font-size:28px;
   }
@@ -932,19 +885,6 @@
   padding:18px 0 88px;
 }
 
-.branchContactMap {
-  position:relative;
-  min-height:520px;
-  border-radius:24px;
-  overflow:hidden;
-  background:#e7e1d9;
-}
-
-.branchContactMap.empty {
-  display:grid;
-  place-items:center;
-  color:#817a73;
-}
 
 .branchContactInfo {
   padding:34px 0 0;
@@ -1005,69 +945,7 @@
   margin-top:0;
 }
 
-.branchMapLink {
-  font-size:12px;
-  border-bottom:1px solid currentColor;
-  padding-bottom:5px;
-}
 
-.kakaoMapPlaceholder {
-  position:absolute;
-  z-index:3;
-  inset:0;
-  display:grid;
-  place-items:center;
-  padding:28px;
-  background:#e7e1d9;
-  color:#13283a;
-  text-align:center;
-}
-
-.kakaoMapPlaceholder>div {
-  max-width:460px;
-}
-
-.kakaoMapBadge {
-  margin:0 0 12px;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:.24em;
-  color:#8b857d;
-}
-
-.kakaoMapPlaceholder h3 {
-  margin:0 0 10px;
-  font-size:22px;
-  font-weight:500;
-  letter-spacing:-.035em;
-}
-
-.kakaoMapPlaceholder p:not(.kakaoMapBadge) {
-  margin:0;
-  color:#6f6962;
-  font-size:13px;
-  line-height:1.7;
-}
-
-.kakaoMapPlaceholder a {
-  display:inline-flex;
-  align-items:center;
-  min-height:42px;
-  margin-top:18px;
-  padding:0 16px;
-  border:1px solid rgba(19,40,58,.14);
-  border-radius:999px;
-  background:#fff;
-  font-size:12px;
-}
-
-.kakaoRoughMap.is-ready .kakaoMapPlaceholder {
-  display:none;
-}
-
-.kakaoRoughMap.is-ready .kakaoMapLayer {
-  opacity:1;
-}
 
 @media(max-width:900px) {
   .branchSubHeader {
@@ -1126,10 +1004,6 @@
     padding-bottom:68px;
   }
 
-  .branchContactMap {
-    min-height:300px;
-  }
-
   .branchContactInfo {
     padding-top:0;
   }
@@ -1179,41 +1053,6 @@
   background:#fff!important;
 }
 
-.kakaoRoughMap {
-  position:relative;
-  min-height:420px;
-  background:#e7e1d9;
-}
-
-.kakaoMapLayer {
-  position:relative!important;
-  z-index:2!important;
-  width:100%!important;
-  min-height:420px!important;
-  opacity:1!important;
-}
-
-.kakaoRoughMap.is-loading .kakaoMapLayer {
-  visibility:hidden;
-}
-
-.kakaoRoughMap.is-error .kakaoMapLayer {
-  display:none;
-}
-
-.kakaoRoughMap .root_daum_roughmap {
-  width:100%!important;
-  max-width:none!important;
-}
-
-.kakaoRoughMap .wrap_map,.kakaoRoughMap .wrap_controllers {
-  width:100%!important;
-}
-
-.kakaoMapPlaceholder {
-  z-index:4!important;
-}
-
 @media(max-width:900px) {
   .branchOverlayHeader .siteHeader {
     height:76px!important;
@@ -1221,10 +1060,6 @@
 
   .branchOverlayHeader .siteBrand img {
     filter:brightness(0) invert(1)!important;
-  }
-
-  .kakaoRoughMap,.kakaoMapLayer {
-    min-height:300px!important;
   }
 }
 

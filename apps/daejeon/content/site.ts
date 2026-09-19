@@ -16,7 +16,6 @@ export const daejeonSite: BranchSiteConfig = {
   therapists: [],
   events: [],
   gallery: ["/branch/space-1.webp", "/branch/space-2.webp", "/branch/space-3.webp", "/branch/space-4.webp"],
-  mapPreviewImage: "/branch/map-preview.svg",
   mapLinks: {
     kakao: "https://map.kakao.com/link/map/36.3565961903524,127.310066866308"
   },
