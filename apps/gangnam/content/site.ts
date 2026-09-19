@@ -31,8 +31,10 @@ export const gangnamSite: BranchSiteConfig = {
     { label: "지하철", lines: ["수인분당선 / 2호선 선릉역 3번 출구 670m", "한티역 8번 출구 700m"] },
     { label: "버스", lines: ["간선 147, 242, 333, 340, 420, 461, 472", "지선 3422, 3426, 4312, 6411", "마을 강남07"] }
   ],
-  mapLinks: {},
-  mapEmbed: { timestamp: "1646186688066", key: "29bje" },
+  mapPreviewImage: "/branch/map-preview.svg",
+  mapLinks: {
+    kakao: "https://map.kakao.com/link/map/37.499478229238,127.04828790618"
+  },
   businessInfo: {
     businessName: "하모니아동발달클리닉",
     representative: "배지예",
