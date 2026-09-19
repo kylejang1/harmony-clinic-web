@@ -1,10 +1,10 @@
 import { gangnamSite } from "../../../gangnam/content/site";
 
 const spaceImages = [
-  "/centers/gangnam.webp",
   "/centers/gangnam-space-1.webp",
   "/centers/gangnam-space-2.webp",
-  "/centers/gangnam-space-3.webp"
+  "/centers/gangnam-space-3.webp",
+  "/centers/gangnam.webp"
 ];
 
 export const gangnamPageConfig = {

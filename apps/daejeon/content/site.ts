@@ -113,6 +113,11 @@ export const daejeonSite: BranchSiteConfig = {
       image: "/branch/space-3.webp",
       title: "치료실",
       description: "각 치료의 목적과 특성에 맞게 구성해 안정적으로 치료에 참여할 수 있도록 준비했습니다."
+    },
+    {
+      image: "/branch/hero.webp",
+      title: "센터 전경",
+      description: "대전 유성점의 실제 공간을 함께 확인할 수 있습니다."
     }
   ],
   mapPreviewImage: "/branch/map-preview.webp",

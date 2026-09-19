@@ -7,18 +7,19 @@ export function ProgramDetailCard({
   featured = false
 }: {
   program: BrandProgram;
-  image: string;
+  image?: string;
   index: number;
   featured?: boolean;
 }) {
   const className = ["programInfoCard", featured ? "isFeatured" : ""].filter(Boolean).join(" ");
+  const imageSrc = image || "/centers/gangnam-space-3.webp";
 
   return (
     <details className={className} id={program.slug}>
       <summary>
         <div className="programInfoMedia">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" />
+          <img src={imageSrc} alt="" />
           <span>{String(index + 1).padStart(2, "0")}</span>
         </div>
         <div className="programInfoSummary">

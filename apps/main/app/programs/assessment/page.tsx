@@ -73,7 +73,6 @@ export default function AssessmentProgramsPage() {
                 program={program}
                 image={assessmentImages[program.slug]}
                 index={index}
-                featured={index === 0 || index === programs.length - 1}
               />
             ))}
           </div>

@@ -180,6 +180,11 @@ export const gangnamSite: BranchSiteConfig = {
       image: "/branch/space-3.webp",
       title: "음악치료실",
       description: "악기와 음악 활동을 활용한 음악치료 세션이 진행되는 공간입니다."
+    },
+    {
+      image: "/branch/hero.webp",
+      title: "센터 전경",
+      description: "강남 본점의 실제 공간을 함께 확인할 수 있습니다."
     }
   ],
   visitDetails: [

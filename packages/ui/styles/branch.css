@@ -1400,3 +1400,126 @@ img {
     flex:0 0 auto;
   }
 }
+
+/* Preserve intended two-line hero titles on desktop and keep overview imagery uniform. */
+@media(min-width:901px) {
+  .branchHeroCopy {
+    width:min(860px,80vw);
+  }
+
+  .branchHeroCopy h1 {
+    font-size:clamp(44px,4.2vw,64px);
+    line-height:1.08;
+    white-space:pre;
+  }
+
+  .branchHeroCopy>p:not(.eyebrow) {
+    max-width:680px;
+  }
+}
+
+@media(max-width:900px) {
+  .branchHeroCopy h1 {
+    max-width:none;
+    font-size:clamp(38px,10.5vw,52px);
+    white-space:pre-line;
+  }
+}
+
+.branchOverview .branchSpaceCards.overview {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.branchOverview .branchSpaceCard>img {
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  height:auto;
+  object-fit:cover;
+}
+
+@media(max-width:1100px) and (min-width:701px) {
+  .branchOverview .branchSpaceCards.overview {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:700px) {
+  .branchOverview .branchSpaceCards.overview {
+    grid-template-columns:1fr;
+  }
+}
+
+/* Compact branch overview layout shared by standalone branch apps. */
+.branchOverview .branchSection {
+  padding:36px 0;
+}
+
+.branchOverview .branchNewsGrid {
+  gap:12px;
+}
+
+.branchOverview .branchNewsPanel {
+  padding:20px 22px 8px;
+  border-radius:18px;
+}
+
+.branchOverview .branchNewsPanelHeader {
+  padding-bottom:12px;
+}
+
+.branchOverview .branchNewsRow {
+  padding:14px 0;
+}
+
+.branchOverview .branchSpaceCards.overview {
+  gap:10px;
+}
+
+.branchOverview .branchSpaceCards.overview .branchSpaceCardCopy {
+  padding:14px 16px 16px;
+}
+
+.branchOverview .branchSpaceCardCopy>span {
+  margin-bottom:10px;
+}
+
+.branchOverview .branchSectionMore {
+  margin-top:16px;
+}
+
+.branchCommunityFooterActions {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  margin-top:14px;
+}
+
+.branchCommunityFooterActions a {
+  padding-bottom:4px;
+  border-bottom:1px solid rgba(51,48,44,.24);
+  color:#716b64;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+@media(max-width:900px) {
+  .branchOverview .branchSection {
+    padding:28px 0;
+  }
+
+  .branchOverview .branchNewsPanel {
+    padding:17px 18px 5px;
+  }
+
+  .branchOverview .branchNewsRow {
+    padding:12px 0;
+  }
+
+  .branchCommunityFooterActions {
+    justify-content:flex-start;
+    overflow-x:auto;
+    gap:14px;
+  }
+}
