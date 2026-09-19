@@ -850,3 +850,117 @@
     flex-direction:column;
   }
 }
+
+/* Shared community navigation */
+.communitySubnav {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:34px;
+  min-height:54px;
+  padding:0 5vw;
+  border-bottom:1px solid var(--line);
+  background:#f7f4ef;
+}
+
+.communitySubnav a {
+  position:relative;
+  padding:18px 2px 16px;
+  color:#89837c;
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.18em;
+}
+
+.communitySubnav a::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2px;
+  background:var(--ink);
+  transform:scaleX(0);
+  transition:transform .2s ease;
+}
+
+.communitySubnav a.isActive {
+  color:var(--ink);
+}
+
+.communitySubnav a.isActive::after {
+  transform:scaleX(1);
+}
+
+.boardHero>p:last-child,
+.communityHero>p:last-child,
+.communityCard>div>p:last-child,
+.inquiryGuide>p:last-child {
+  word-break:keep-all;
+  text-wrap:balance;
+}
+
+.inquiryReplyGuide {
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr);
+  gap:9px 12px;
+  margin-top:28px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+
+.inquiryReplyGuide span {
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:#eee9e2;
+  color:#817a73;
+  font-size:8px;
+  font-weight:700;
+}
+
+.inquiryReplyGuide p {
+  align-self:center;
+  margin:0;
+  color:#6f6962;
+  font-size:12px;
+  line-height:1.55;
+  word-break:keep-all;
+}
+
+.inquirySuccessSimple {
+  align-self:start;
+}
+
+.inquirySuccessSimple h2 {
+  max-width:560px;
+  word-break:keep-all;
+}
+
+.inquirySuccessSimple>p {
+  max-width:560px;
+  line-height:1.8;
+  word-break:keep-all;
+}
+
+@media(max-width:900px) {
+  .communitySubnav {
+    justify-content:flex-start;
+    gap:24px;
+    min-height:50px;
+    overflow-x:auto;
+    padding:0 20px;
+    scrollbar-width:none;
+  }
+
+  .communitySubnav::-webkit-scrollbar {
+    display:none;
+  }
+
+  .communitySubnav a {
+    flex:0 0 auto;
+    padding:17px 0 15px;
+  }
+}

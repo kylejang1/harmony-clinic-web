@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SiteFooter } from "@harmony/ui";
-import { BoardHeader } from "../../components/board-header";
+import { BoardHeader, type CommunityLocation } from "../../components/board-header";
 import {
   fetchPublicBoards,
   getEventMetadata,
@@ -9,25 +9,25 @@ import {
 } from "../../lib/boards";
 import { formatEventPeriod } from "../../lib/events";
 
+function parseLocation(value?: string): CommunityLocation | undefined {
+  return value === "gangnam" || value === "daejeon" ? value : undefined;
+}
+
 export default async function EventsPage({
   searchParams,
 }: {
   searchParams: Promise<{ location?: string }>;
 }) {
   const params = await searchParams;
-  const locationKey = params.location;
-  const locationId =
-    locationKey === "gangnam"
-      ? HARMONY_LOCATIONS.gangnam.id
-      : locationKey === "daejeon"
-        ? HARMONY_LOCATIONS.daejeon.id
-        : null;
+  const locationKey = parseLocation(params.location);
+  const locationId = locationKey ? HARMONY_LOCATIONS[locationKey].id : null;
+  const query = locationKey ? `?location=${locationKey}` : "";
 
   const events = await fetchPublicBoards("EVENT", locationId, Boolean(locationId));
 
   return (
     <main className="boardPage">
-      <BoardHeader />
+      <BoardHeader active="event" location={locationKey} />
       <section className="boardHero sectionShell">
         <p className="eyebrow">EVENT</p>
         <h1>이벤트</h1>
@@ -44,7 +44,7 @@ export default async function EventsPage({
         {events.length ? events.map((event) => {
           const metadata = getEventMetadata(event);
           return (
-            <Link className="eventBoardCard" href={`/events/${event.id}`} key={event.id}>
+            <Link className="eventBoardCard" href={`/events/${event.id}${query}`} key={event.id}>
               <div className="eventBoardImage">
                 {metadata.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element

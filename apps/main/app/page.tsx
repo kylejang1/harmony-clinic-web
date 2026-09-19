@@ -72,7 +72,7 @@ export default async function HomePage() {
               <h2>하모니의 새로운 소식과 상담 창구입니다.</h2>
             </div>
             <div className="homeCommunityHeadingAside">
-              <p>새 공지사항과 진행 중인 이벤트를 확인하고, 필요한 상담은 1:1 문의로 남겨주세요.</p>
+              <p>공지사항과 진행 중인 이벤트를 확인하고, 필요한 상담은 1:1 문의로 남겨주세요.</p>
               <Link href="/inquiry">1:1 문의 <span>→</span></Link>
             </div>
           </div>

@@ -1,20 +1,32 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@harmony/ui";
-import { BoardHeader } from "../../../components/board-header";
+import { BoardHeader, type CommunityLocation } from "../../../components/board-header";
 import { fetchPublicBoard, getEventMetadata, getLocationLabel } from "../../../lib/boards";
 import { formatEventPeriod } from "../../../lib/events";
 
-export default async function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+function parseLocation(value?: string): CommunityLocation | undefined {
+  return value === "gangnam" || value === "daejeon" ? value : undefined;
+}
+
+export default async function EventDetailPage({
+  params,
+  searchParams
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ location?: string }>;
+}) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const location = parseLocation(query.location);
   const event = await fetchPublicBoard(id, "EVENT");
   if (!event) notFound();
 
   const metadata = getEventMetadata(event);
+  const backHref = location ? `/events?location=${location}` : "/events";
 
   return (
     <main className="boardPage">
-      <BoardHeader />
+      <BoardHeader active="event" location={location} />
       <article className="eventDetail sectionShell">
         <div className="eventDetailMeta">
           <span>{getLocationLabel(event.location_id)}</span>
@@ -32,7 +44,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
         </div>
 
         <div className="eventDetailActions">
-          <Link className="boardBackLink" href="/events">← 이벤트 목록</Link>
+          <Link className="boardBackLink" href={backHref}>← 이벤트 목록</Link>
           {metadata.ctaHref ? (
             <Link className="primaryButton" href={metadata.ctaHref}>
               {metadata.ctaLabel || "자세히 보기"} <span>→</span>

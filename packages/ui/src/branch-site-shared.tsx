@@ -31,6 +31,12 @@ export type BranchProgram = {
   summary: string;
 };
 
+export type BranchSpaceItem = {
+  image: string;
+  title: string;
+  description: string;
+};
+
 export type BranchVisitDetail = {
   label: string;
   lines: string[];
@@ -53,6 +59,7 @@ export type BranchSiteConfig = {
   therapists?: BranchTherapist[];
   notices?: BranchNotice[];
   events?: BranchEvent[];
+  spaces?: BranchSpaceItem[];
   gallery?: string[];
   spaceHighlights?: string[];
   visitDetails?: BranchVisitDetail[];
@@ -71,7 +78,7 @@ export function getBranchNav(config: BranchSiteConfig) {
     { label: "ABOUT", href: `${base}/about` },
     { label: "PROGRAM", href: `${base}/programs` },
     { label: "THERAPISTS", href: `${base}/therapists` },
-    { label: "EVENTS", href: `${base}/events` },
+    { label: "COMMUNITY", href: `/community?location=${config.code}` },
     { label: "SPACE", href: `${base}/space` },
     { label: "CONTACT", href: `${base}/contact` },
   ];

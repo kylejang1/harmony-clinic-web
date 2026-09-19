@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { SiteFooter } from "@harmony/ui";
-import { BoardHeader } from "../../components/board-header";
+import { BoardHeader, type CommunityLocation } from "../../components/board-header";
 import { fetchPublicBoards, getLocationLabel, HARMONY_LOCATIONS } from "../../lib/boards";
 
 function formatDate(value: string | null, fallback: string) {
   return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value ?? fallback));
 }
 
+function parseLocation(value?: string): CommunityLocation | undefined {
+  return value === "gangnam" || value === "daejeon" ? value : undefined;
+}
+
 export default async function NoticesPage({ searchParams }: { searchParams: Promise<{ location?: string }> }) {
   const params = await searchParams;
-  const locationKey = params.location;
-  const locationId = locationKey === "gangnam"
-    ? HARMONY_LOCATIONS.gangnam.id
-    : locationKey === "daejeon"
-      ? HARMONY_LOCATIONS.daejeon.id
-      : null;
+  const locationKey = parseLocation(params.location);
+  const locationId = locationKey ? HARMONY_LOCATIONS[locationKey].id : null;
+  const query = locationKey ? `?location=${locationKey}` : "";
 
-  const notices = await fetchPublicBoards("NOTICE", locationId);
+  const notices = await fetchPublicBoards("NOTICE", locationId, Boolean(locationId));
 
   return (
     <main className="boardPage">
-      <BoardHeader />
+      <BoardHeader active="notice" location={locationKey} />
       <section className="boardHero sectionShell">
         <p className="eyebrow">NOTICE</p>
         <h1>공지사항</h1>
@@ -35,7 +36,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
 
       <section className="boardList sectionShell">
         {notices.length ? notices.map((notice) => (
-          <Link className="boardListRow" href={`/notices/${notice.id}`} key={notice.id}>
+          <Link className="boardListRow" href={`/notices/${notice.id}${query}`} key={notice.id}>
             <div className="boardListMeta">
               {notice.is_pinned ? <span className="boardPinned">중요</span> : null}
               <span>{getLocationLabel(notice.location_id)}</span>

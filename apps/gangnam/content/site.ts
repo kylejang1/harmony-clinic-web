@@ -47,14 +47,27 @@ export const gangnamSite: BranchSiteConfig = {
   ],
   notices: [],
   events: [],
-  gallery: ["/branch/space-1.webp", "/branch/space-2.webp", "/branch/space-3.webp"],
-  spaceHighlights: [
-    "초기 상담과 보호자 상담을 위한 독립 상담 공간",
-    "음악 매체와 악기를 활용할 수 있는 음악치료실",
-    "놀이·미술 활동이 가능한 개별 치료실",
-    "감각 및 신체 활동을 고려한 활동 공간",
-    "아동과 보호자가 편안하게 머무는 대기 공간",
-    "세션 전후 보호자 피드백을 위한 상담 동선"
+  spaces: [
+    {
+      image: "/branch/hero.webp",
+      title: "상담·안내 공간",
+      description: "초기 상담과 보호자 상담을 편안하게 진행하고 치료 계획을 안내하는 공간입니다."
+    },
+    {
+      image: "/branch/space-1.webp",
+      title: "음악치료실",
+      description: "악기와 음악 매체를 활용한 개별·그룹 세션을 진행할 수 있도록 구성했습니다."
+    },
+    {
+      image: "/branch/space-2.webp",
+      title: "놀이·미술치료실",
+      description: "놀이와 미술 활동에 집중할 수 있도록 안정감 있는 개별 치료 환경을 제공합니다."
+    },
+    {
+      image: "/branch/space-3.webp",
+      title: "대기 공간",
+      description: "아동과 보호자가 세션 전후 편안하게 머물 수 있도록 준비한 공용 공간입니다."
+    }
   ],
   visitDetails: [
     { label: "자가용", lines: ["주차 가능 (2시간 무료주차 제공)", "역삼점 이마트 지하주차장 이용"] },

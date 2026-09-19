@@ -38,14 +38,27 @@ export const daejeonSite: BranchSiteConfig = {
   ],
   notices: [],
   events: [],
-  gallery: ["/branch/space-1.webp", "/branch/space-2.webp", "/branch/space-3.webp", "/branch/space-4.webp"],
-  spaceHighlights: [
-    "초기 상담과 치료 계획을 안내하는 상담 공간",
-    "개별 세션에 집중할 수 있는 독립 치료실",
-    "음악·미술·놀이 활동을 위한 치료 공간",
-    "아동의 움직임을 고려한 활동 공간",
-    "보호자와 아동이 함께 이용하는 대기 공간",
-    "세션 전후 상담과 피드백을 위한 안내 동선"
+  spaces: [
+    {
+      image: "/branch/hero.webp",
+      title: "상담·안내 공간",
+      description: "초기 상담과 치료 계획을 안내하고 보호자와 충분히 대화할 수 있는 공간입니다."
+    },
+    {
+      image: "/branch/space-1.webp",
+      title: "개별 치료실",
+      description: "주변 자극을 줄이고 개별 세션에 집중할 수 있도록 독립적으로 구성했습니다."
+    },
+    {
+      image: "/branch/space-2.webp",
+      title: "활동 치료실",
+      description: "음악·미술·놀이 등 다양한 치료 활동을 유연하게 진행할 수 있는 공간입니다."
+    },
+    {
+      image: "/branch/space-3.webp",
+      title: "대기 공간",
+      description: "아동과 보호자가 세션 전후 편안하게 머물 수 있도록 준비한 공용 공간입니다."
+    }
   ],
   mapPreviewImage: "/branch/map-preview.webp",
   mapLinks: {

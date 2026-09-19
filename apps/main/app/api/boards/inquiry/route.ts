@@ -33,7 +33,15 @@ export async function POST(request: Request) {
       p_content: body.content.trim()
     });
 
-    return NextResponse.json(result[0]);
+    const created = result[0];
+    if (!created) {
+      return NextResponse.json({ error: "문의 등록에 실패했습니다." }, { status: 500 });
+    }
+
+    return NextResponse.json({
+      inquiry_id: created.inquiry_id,
+      created_at: created.created_at
+    });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "문의 등록에 실패했습니다." }, { status: 500 });
   }
