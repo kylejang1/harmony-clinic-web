@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { brandPrograms, brandStory, centers } from "@harmony/content";
 import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
+import { fetchPublicBoards, getLocationLabel } from "../lib/boards";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -7,7 +9,17 @@ const showcasePrograms = showcaseSlugs.flatMap((slug) => {
   return program ? [{ ...program, image: `/programs/${slug}.webp` }] : [];
 });
 
-export default function HomePage() {
+function formatNoticeDate(value: string | null, fallback: string) {
+  return new Intl.DateTimeFormat("ko-KR", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(value ?? fallback));
+}
+
+export default async function HomePage() {
+  const notices = (await fetchPublicBoards("NOTICE")).slice(0, 4);
+
   return (
     <LegalModalProvider>
       <main>
@@ -17,7 +29,7 @@ export default function HomePage() {
             { label: "HOME", href: "#top" },
             { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
-            { label: "COMMUNITY", href: "/community" },
+            { label: "COMMUNITY", href: "#community" },
             { label: "CONTACT", href: "#contact" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">
@@ -46,6 +58,38 @@ export default function HomePage() {
         </section>
 
         <ProgramShowcase programs={showcasePrograms} />
+
+        <section className="homeCommunity sectionShell" id="community" data-header-theme="light" data-nav-key="#community">
+          <div className="sectionTitle split">
+            <div>
+              <p className="eyebrow">COMMUNITY</p>
+              <h2>하모니의 새로운 소식을<br />확인하세요.</h2>
+            </div>
+            <div className="homeCommunityActions">
+              <Link href="/notices">공지사항 전체 보기 →</Link>
+              <Link href="/inquiry">1:1 문의 →</Link>
+            </div>
+          </div>
+
+          <div className="homeNoticeList">
+            {notices.length ? notices.map((notice) => (
+              <Link className="homeNoticeRow" href={`/notices/${notice.id}`} key={notice.id}>
+                <div className="homeNoticeMeta">
+                  {notice.is_pinned ? <span>중요</span> : null}
+                  <b>{getLocationLabel(notice.location_id)}</b>
+                  <time>{formatNoticeDate(notice.published_at, notice.created_at)}</time>
+                </div>
+                <h3>{notice.title}</h3>
+                <p>{notice.content.replace(/\s+/g, " ").slice(0, 110)}{notice.content.length > 110 ? "…" : ""}</p>
+                <i aria-hidden="true">→</i>
+              </Link>
+            )) : (
+              <div className="homeNoticeEmpty">
+                <p>등록된 공지사항이 없습니다.</p>
+              </div>
+            )}
+          </div>
+        </section>
 
         <section className="locations sectionShell" id="contact" data-header-theme="light" data-nav-key="#contact">
           <div className="sectionTitle split">

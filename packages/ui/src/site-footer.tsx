@@ -86,7 +86,6 @@ export function SiteFooter({
           <nav className="footerCommunityLinks" aria-label="커뮤니티">
             <Link href="/notices">공지사항</Link>
             <Link href="/inquiry">1:1 문의</Link>
-            <Link href="/recruitment">치료사 구인구직</Link>
           </nav>
           <LegalButtons />
         </div>

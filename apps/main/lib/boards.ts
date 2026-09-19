@@ -14,7 +14,7 @@ export const HARMONY_LOCATIONS = {
   }
 } as const;
 
-export type PublicBoardType = "NOTICE" | "RECRUITMENT";
+export type PublicBoardType = "NOTICE";
 
 export type PublicBoardRecord = {
   id: string;

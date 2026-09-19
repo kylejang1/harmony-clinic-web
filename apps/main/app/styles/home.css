@@ -404,3 +404,115 @@ from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:translateX(0
     justify-content:center;
   }
 }
+
+
+/* Home community preview */
+.homeCommunity {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:96px 0;
+}
+.homeCommunityActions {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+}
+.homeCommunityActions a {
+  width:fit-content;
+  padding-bottom:5px;
+  border-bottom:1px solid currentColor;
+  font-size:12px;
+}
+.homeNoticeList {
+  border-top:1px solid var(--line);
+}
+.homeNoticeRow {
+  position:relative;
+  display:grid;
+  grid-template-columns:190px minmax(0,.8fr) minmax(0,1.2fr) 34px;
+  gap:24px;
+  align-items:center;
+  min-height:104px;
+  padding:18px 4px;
+  border-bottom:1px solid var(--line);
+}
+.homeNoticeMeta {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  color:#969089;
+  font-size:10px;
+}
+.homeNoticeMeta>span {
+  display:inline-flex;
+  align-items:center;
+  min-height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  background:#eee7de;
+  color:var(--ink);
+  font-weight:600;
+}
+.homeNoticeMeta b {
+  color:#726c66;
+  font-weight:500;
+}
+.homeNoticeRow h3 {
+  margin:0;
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:-.03em;
+}
+.homeNoticeRow p {
+  margin:0;
+  color:#77716a;
+  font-size:13px;
+  line-height:1.65;
+}
+.homeNoticeRow>i {
+  justify-self:end;
+  font-style:normal;
+  font-size:17px;
+}
+.homeNoticeEmpty {
+  padding:54px 0;
+  border-bottom:1px solid var(--line);
+  color:#8d8780;
+  text-align:center;
+}
+.homeNoticeEmpty p {
+  margin:0;
+  font-size:13px;
+}
+@media(max-width:900px) {
+  .homeCommunity {
+    min-height:100svh;
+    padding:76px 0 52px;
+  }
+  .homeCommunityActions {
+    align-items:flex-start;
+  }
+  .homeNoticeRow {
+    grid-template-columns:1fr 24px;
+    gap:8px 12px;
+    min-height:0;
+    padding:17px 0;
+  }
+  .homeNoticeMeta,
+  .homeNoticeRow h3,
+  .homeNoticeRow p {
+    grid-column:1;
+  }
+  .homeNoticeRow>i {
+    grid-column:2;
+    grid-row:1/4;
+    align-self:center;
+  }
+  .homeNoticeRow p {
+    font-size:12px;
+  }
+}
