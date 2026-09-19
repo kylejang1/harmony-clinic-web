@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PremiumMotion, WebsitePopupHost, type WebsitePopupItem } from "@harmony/ui";
 import { fetchPublicBoards, getBoardPlacement, getEventMetadata, getEventPopupMetadata, isEventPopupActive } from "../lib/boards";
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         {children}
         <PremiumMotion />
-        <WebsitePopupHost popups={popups} />
+        <Suspense fallback={null}><WebsitePopupHost popups={popups} /></Suspense>
       </body>
     </html>
   );
