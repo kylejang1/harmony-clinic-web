@@ -31,7 +31,7 @@ export const brandContact = {
 
 export const brandStory = {
   title: "하모니 클리닉",
-  body: "하모니 아동·청소년 발달클리닉은 아이들의 발달과 성장을 위한 전문치료 교육기관입니다. 지능검사·발달검사·심리검사 등의 진단 프로그램과 음악치료·언어치료·미술치료·인지학습치료·감각통합·심리상담 프로그램을 제공하며, 초기 상담과 진단평가 후 개개인의 필요에 맞춘 1:1 또는 그룹 세션을 진행합니다. 우리 아이들이 세상과 조화롭게 어울리며 살아갈 수 있도록 함께합니다."
+  body: "하모니 클리닉은 지능·발달·심리검사 등 평가와 언어·놀이·음악·미술·인지학습·감각통합·상담 프로그램을 함께 살펴 개개인에게 맞는 치료 계획을 세웁니다. 초기 상담과 진단평가 후 1:1 또는 그룹 세션을 진행하며, 어려움의 개선뿐 아니라 각자의 강점과 가능성을 발견해 일상에서 조화롭게 성장하도록 돕습니다."
 };
 
 export const legacyProgramGroups = [
@@ -54,7 +54,7 @@ export const centers: CenterSummary[] = [
     slug: "gangnam",
     name: "강남 본점",
     englishName: "GANGNAM",
-    description: "하모니의 기존 프로그램과 방문 정보를 이어가는 본점",
+    description: "미국과 한국에서 쌓은 15년의 임상 경험을 바탕으로 통합 평가와 맞춤 치료를 제공하는 강남 본점",
     href: "/gangnam",
     image: "/centers/gangnam.webp"
   },
@@ -62,7 +62,7 @@ export const centers: CenterSummary[] = [
     slug: "daejeon",
     name: "대전 유성점",
     englishName: "DAEJEON YUSEONG",
-    description: "지점별 프로그램·치료사·이벤트를 독립적으로 운영하는 센터",
+    description: "강남 본점의 치료 경험과 프로그램을 바탕으로 2026년 6월 문을 연 대전 유성점",
     href: "/daejeon",
     image: "/centers/daejeon.webp"
   }
