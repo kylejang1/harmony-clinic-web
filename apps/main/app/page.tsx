@@ -30,7 +30,7 @@ export default async function HomePage() {
             { label: "ABOUT", href: "#about" },
             { label: "PROGRAM", href: "#program" },
             { label: "COMMUNITY", href: "#community" },
-            { label: "CONTACT", href: "#contact" }
+            { label: "CENTERS", href: "#contact" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">
             <source src="/hero/hero.mp4" type="video/mp4" />
