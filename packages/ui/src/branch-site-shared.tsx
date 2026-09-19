@@ -75,7 +75,6 @@ export function getBranchNav(config: BranchSiteConfig) {
   const base = `/${config.code}`;
 
   return [
-    { label: "ABOUT", href: `${base}/about` },
     { label: "PROGRAM", href: `${base}/programs` },
     { label: "THERAPISTS", href: `${base}/therapists` },
     { label: "COMMUNITY", href: `/community?location=${config.code}` },

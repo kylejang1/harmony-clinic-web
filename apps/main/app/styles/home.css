@@ -826,3 +826,14 @@ from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:translateX(0
     display:none;
   }
 }
+
+/* Main and branch community use the same preview structure. */
+.homeCommunity.branchNews {
+  justify-content:center;
+}
+
+@media(max-width:900px) {
+  .homeCommunity.branchNews {
+    justify-content:flex-start;
+  }
+}

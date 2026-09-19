@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { brandPrograms, brandStory, centers } from "@harmony/content";
-import { CenterSlider, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
-import { fetchPublicBoards, getEventMetadata, getLocationLabel } from "../lib/boards";
-import { formatEventPeriod } from "../lib/events";
+import { CenterSlider, CommunityPreview, LegalModalProvider, MainSectionPaging, ProgramShowcase, SiteFooter, SiteHeader } from "@harmony/ui";
+import { fetchPublicBoards } from "../lib/boards";
+import { toBranchEvent, toBranchNotice } from "../lib/events";
 
 const showcaseSlugs = ["language", "music", "art", "cognitive", "intelligence"];
 const showcasePrograms = showcaseSlugs.flatMap((slug) => {
@@ -10,21 +9,13 @@ const showcasePrograms = showcaseSlugs.flatMap((slug) => {
   return program ? [{ ...program, image: `/programs/${slug}.webp` }] : [];
 });
 
-function formatNoticeDate(value: string | null, fallback: string) {
-  return new Intl.DateTimeFormat("ko-KR", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date(value ?? fallback));
-}
-
 export default async function HomePage() {
   const [noticeRows, eventRows] = await Promise.all([
     fetchPublicBoards("NOTICE"),
     fetchPublicBoards("EVENT")
   ]);
-  const notices = noticeRows.slice(0, 10);
-  const events = eventRows.slice(0, 5);
+  const notices = noticeRows.slice(0, 3).map(toBranchNotice);
+  const events = eventRows.slice(0, 3).map(toBranchEvent);
 
   return (
     <LegalModalProvider>
@@ -65,79 +56,16 @@ export default async function HomePage() {
 
         <ProgramShowcase programs={showcasePrograms} />
 
-        <section className="homeCommunity sectionShell" id="community" data-header-theme="light" data-nav-key="#community">
-          <div className="homeCommunityHeading">
-            <div>
-              <p className="eyebrow">COMMUNITY</p>
-            </div>
-            <div className="homeCommunityHeadingAside">
-              <Link href="/inquiry">1:1 문의 <span>→</span></Link>
-            </div>
-          </div>
-
-          <div className="homeCommunityGrid">
-            <div className="homeCommunityNotices">
-              <div className="homeCommunityPanelHeader">
-                <div>
-                  <span>NOTICE</span>
-                  <h3>공지사항</h3>
-                </div>
-                <Link href="/notices">전체 보기 <span>→</span></Link>
-              </div>
-
-              <div className="homeNoticeList">
-                {notices.length ? notices.map((notice) => (
-                  <Link className="homeNoticeRow" href={`/notices/${notice.id}`} key={notice.id}>
-                    <div className="homeNoticeMeta">
-                      {notice.is_pinned ? <span>중요</span> : null}
-                      <b>{getLocationLabel(notice.location_id)}</b>
-                      <time>{formatNoticeDate(notice.published_at, notice.created_at)}</time>
-                    </div>
-                    <h3>{notice.title}</h3>
-                    <i aria-hidden="true">→</i>
-                  </Link>
-                )) : (
-                  <div className="homeNoticeEmpty"><p>등록된 공지사항이 없습니다.</p></div>
-                )}
-              </div>
-            </div>
-
-            <div className="homeCommunityEvents">
-              <div className="homeCommunityPanelHeader">
-                <div>
-                  <span>EVENT</span>
-                  <h3>이벤트</h3>
-                </div>
-                <Link href="/events">전체 보기 <span>→</span></Link>
-              </div>
-
-              <div className="homeEventList">
-                {events.length ? events.map((event) => {
-                  const metadata = getEventMetadata(event);
-                  return (
-                    <Link className="homeEventRow" href={`/events/${event.id}`} key={event.id}>
-                      <div className="homeEventThumb">
-                        {metadata.imageUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={metadata.imageUrl} alt="" />
-                        ) : <span>EVENT</span>}
-                      </div>
-                      <div className="homeEventRowCopy">
-                        <div className="homeEventMeta">
-                          <b>{getLocationLabel(event.location_id)}</b>
-                          <time>{formatEventPeriod(event)}</time>
-                        </div>
-                        <h3>{event.title}</h3>
-                      </div>
-                      <i aria-hidden="true">→</i>
-                    </Link>
-                  );
-                }) : (
-                  <div className="homeNoticeEmpty"><p>현재 등록된 이벤트가 없습니다.</p></div>
-                )}
-              </div>
-            </div>
-          </div>
+        <section className="homeCommunity branchNews sectionShell" id="community" data-header-theme="light" data-nav-key="#community">
+          <CommunityPreview
+            title="하모니의 새로운 소식"
+            notices={notices}
+            events={events}
+            noticeHref="/notices"
+            eventHref="/events"
+            inquiryHref="/inquiry"
+            communityHref="/community"
+          />
         </section>
 
         <section className="locations sectionShell" id="centers" data-header-theme="light" data-nav-key="#centers">
