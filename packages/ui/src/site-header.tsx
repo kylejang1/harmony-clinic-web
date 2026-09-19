@@ -4,32 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export type HeaderSubItem = { label: string; href: string; children?: HeaderSubItem[] };
-export type HeaderItem = { label: string; href: string; children?: HeaderSubItem[] };
+export type HeaderItem = { label: string; href: string };
 
 function getHash(href: string) {
   const index = href.indexOf("#");
   return index >= 0 ? href.slice(index) : "";
 }
 
-function getPath(href: string) {
-  const hashIndex = href.indexOf("#");
-  const queryIndex = href.indexOf("?");
-  const end = [hashIndex, queryIndex].filter((index) => index >= 0).sort((a, b) => a - b)[0];
-  return end === undefined ? href : href.slice(0, end);
-}
-
-export function SiteHeader({
-  logo = "/logo-approved.png",
-  items,
-  compact = false,
-  homeHref = "/"
-}: {
-  logo?: string;
-  items: HeaderItem[];
-  compact?: boolean;
-  homeHref?: string;
-}) {
+export function SiteHeader({ logo = "/logo-approved.png", items, compact = false, homeHref = "/" }: { logo?: string; items: HeaderItem[]; compact?: boolean; homeHref?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const [onDark, setOnDark] = useState(false);
@@ -86,19 +68,6 @@ export function SiteHeader({
     };
   }, [compact, items]);
 
-  const isSubItemActive = (item: HeaderSubItem): boolean => {
-    const childPath = getPath(item.href);
-    if (childPath.startsWith("/") && childPath !== "/" && pathname === childPath) return true;
-    return item.children?.some(isSubItemActive) ?? false;
-  };
-
-  const isItemActive = (item: HeaderItem) => {
-    const hash = getHash(item.href);
-    if (hash && activeHref === item.href) return true;
-    if (!hash && pathname === getPath(item.href)) return true;
-    return item.children?.some(isSubItemActive) ?? false;
-  };
-
   return (
     <>
       <header className={`siteHeader ${compact ? "siteHeaderCompact" : ""} ${onDark && !open ? "is-on-dark" : ""} ${open ? "is-menu-open" : ""}`}>
@@ -108,24 +77,9 @@ export function SiteHeader({
         </Link>
         <nav className="siteNav" aria-label="주요 메뉴">
           {items.map((item) => {
-            const active = isItemActive(item);
-            return (
-              <div className={`siteNavItem ${item.children?.length ? "hasChildren" : ""}`} key={item.href}>
-                <Link className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href}>{item.label}</Link>
-                {item.children?.length ? (
-                  <div className="siteNavDropdown">
-                    {item.children.map((child) => child.children?.length ? (
-                      <div className="siteNavDropdownGroup" key={child.href}>
-                        <Link className="siteNavDropdownParent" href={child.href}>{child.label}</Link>
-                        <div className="siteNavNested">
-                          {child.children.map((nested) => <Link key={nested.href} href={nested.href}>{nested.label}</Link>)}
-                        </div>
-                      </div>
-                    ) : <Link key={child.href} href={child.href}>{child.label}</Link>)}
-                  </div>
-                ) : null}
-              </div>
-            );
+            const hash = getHash(item.href);
+            const active = hash ? activeHref === item.href : pathname === item.href;
+            return <Link key={item.href} className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href}>{item.label}</Link>;
           })}
         </nav>
         <button
@@ -141,25 +95,12 @@ export function SiteHeader({
       <div className={`mobileMenu ${open ? "isOpen" : ""}`} aria-hidden={!open}>
         <nav aria-label="모바일 메뉴">
           {items.map((item, index) => {
-            const active = isItemActive(item);
+            const hash = getHash(item.href);
+            const active = hash ? activeHref === item.href : pathname === item.href;
             return (
-              <div className="mobileMenuGroup" key={item.href}>
-                <Link className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href} onClick={() => setOpen(false)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
-                </Link>
-                {item.children?.length ? (
-                  <div className="mobileSubnav">
-                    {item.children.map((child) => child.children?.length ? (
-                      <div className="mobileSubnavGroup" key={child.href}>
-                        <Link className="mobileSubnavParent" href={child.href} onClick={() => setOpen(false)}>{child.label}</Link>
-                        <div className="mobileNestedSubnav">
-                          {child.children.map((nested) => <Link key={nested.href} href={nested.href} onClick={() => setOpen(false)}>{nested.label}</Link>)}
-                        </div>
-                      </div>
-                    ) : <Link key={child.href} href={child.href} onClick={() => setOpen(false)}>{child.label}</Link>)}
-                  </div>
-                ) : null}
-              </div>
+              <Link key={item.href} className={active ? "isActive" : ""} aria-current={active ? "location" : undefined} href={item.href} onClick={() => setOpen(false)}>
+                <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
+              </Link>
             );
           })}
         </nav>

@@ -24,7 +24,7 @@ export default async function HomePage() {
     fetchPublicBoards("EVENT")
   ]);
   const notices = noticeRows.slice(0, 10);
-  const events = eventRows.slice(0, 4);
+  const events = eventRows.slice(0, 5);
 
   return (
     <LegalModalProvider>
@@ -34,51 +34,9 @@ export default async function HomePage() {
           <SiteHeader items={[
             { label: "HOME", href: "#top" },
             { label: "ABOUT", href: "#about" },
-            {
-              label: "PROGRAM",
-              href: "#program",
-              children: [
-                {
-                  label: "치료·상담 프로그램",
-                  href: "/programs#therapy",
-                  children: [
-                    { label: "개별 프로그램", href: "/programs#individual" },
-                    { label: "그룹 프로그램", href: "/programs#group-program" },
-                    { label: "영어 프로그램", href: "/programs#english-program" },
-                    { label: "온라인 프로그램", href: "/programs#online-program" }
-                  ]
-                },
-                {
-                  label: "검사 프로그램",
-                  href: "/programs#assessment",
-                  children: [
-                    { label: "지능검사", href: "/programs#intelligence-assessment" },
-                    { label: "발달검사", href: "/programs#development-assessment" },
-                    { label: "심리검사", href: "/programs#psychology-assessment" },
-                    { label: "풀배터리검사", href: "/programs#full-battery-assessment" },
-                    { label: "언어발달 진단 검사", href: "/programs#language-assessment-menu" }
-                  ]
-                },
-                { label: "치료 과정 안내", href: "/programs#process" }
-              ]
-            },
-            {
-              label: "COMMUNITY",
-              href: "#community",
-              children: [
-                { label: "공지사항", href: "/notices" },
-                { label: "이벤트", href: "/events" },
-                { label: "1:1 문의", href: "/inquiry" }
-              ]
-            },
-            {
-              label: "CENTERS",
-              href: "#centers",
-              children: [
-                { label: "강남 본점", href: "/gangnam" },
-                { label: "대전 유성점", href: "/daejeon" }
-              ]
-            }
+            { label: "PROGRAM", href: "#program" },
+            { label: "COMMUNITY", href: "#community" },
+            { label: "CENTERS", href: "#centers" }
           ]} />
           <video className="heroVideo" autoPlay muted loop playsInline preload="metadata" poster="/hero/hero-fallback.webp">
             <source src="/hero/hero.mp4" type="video/mp4" />
@@ -109,7 +67,12 @@ export default async function HomePage() {
 
         <section className="homeCommunity sectionShell" id="community" data-header-theme="light" data-nav-key="#community">
           <div className="homeCommunityHeading">
-            <p className="eyebrow">COMMUNITY</p>
+            <div>
+              <p className="eyebrow">COMMUNITY</p>
+            </div>
+            <div className="homeCommunityHeadingAside">
+              <Link href="/inquiry">1:1 문의 <span>→</span></Link>
+            </div>
           </div>
 
           <div className="homeCommunityGrid">
@@ -139,51 +102,40 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="homeCommunitySide">
-              <div className="homeCommunityEvents">
-                <div className="homeCommunityPanelHeader">
-                  <div>
-                    <span>EVENT</span>
-                    <h3>이벤트</h3>
-                  </div>
-                  <Link href="/events">전체 보기 <span>→</span></Link>
+            <div className="homeCommunityEvents">
+              <div className="homeCommunityPanelHeader">
+                <div>
+                  <span>EVENT</span>
+                  <h3>이벤트</h3>
                 </div>
-
-                <div className="homeEventList">
-                  {events.length ? events.map((event) => {
-                    const metadata = getEventMetadata(event);
-                    return (
-                      <Link className="homeEventRow" href={`/events/${event.id}`} key={event.id}>
-                        <div className="homeEventThumb">
-                          {metadata.imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={metadata.imageUrl} alt="" />
-                          ) : <span>EVENT</span>}
-                        </div>
-                        <div className="homeEventRowCopy">
-                          <div className="homeEventMeta">
-                            <b>{getLocationLabel(event.location_id)}</b>
-                            <time>{formatEventPeriod(event)}</time>
-                          </div>
-                          <h3>{event.title}</h3>
-                        </div>
-                        <i aria-hidden="true">→</i>
-                      </Link>
-                    );
-                  }) : (
-                    <div className="homeNoticeEmpty"><p>현재 등록된 이벤트가 없습니다.</p></div>
-                  )}
-                </div>
+                <Link href="/events">전체 보기 <span>→</span></Link>
               </div>
 
-              <Link className="homeInquiryCard" href="/inquiry">
-                <div>
-                  <span>1:1 INQUIRY</span>
-                  <h3>상담 문의</h3>
-                  <p>문의 내용을 남기면 확인 후 입력하신 이메일로 회신합니다.</p>
-                </div>
-                <b>문의 작성 <span>→</span></b>
-              </Link>
+              <div className="homeEventList">
+                {events.length ? events.map((event) => {
+                  const metadata = getEventMetadata(event);
+                  return (
+                    <Link className="homeEventRow" href={`/events/${event.id}`} key={event.id}>
+                      <div className="homeEventThumb">
+                        {metadata.imageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={metadata.imageUrl} alt="" />
+                        ) : <span>EVENT</span>}
+                      </div>
+                      <div className="homeEventRowCopy">
+                        <div className="homeEventMeta">
+                          <b>{getLocationLabel(event.location_id)}</b>
+                          <time>{formatEventPeriod(event)}</time>
+                        </div>
+                        <h3>{event.title}</h3>
+                      </div>
+                      <i aria-hidden="true">→</i>
+                    </Link>
+                  );
+                }) : (
+                  <div className="homeNoticeEmpty"><p>현재 등록된 이벤트가 없습니다.</p></div>
+                )}
+              </div>
             </div>
           </div>
         </section>
