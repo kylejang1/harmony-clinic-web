@@ -49,10 +49,7 @@ export type BranchSiteConfig = {
     naver?: string;
     kakao?: string;
   };
-  mapEmbed?: {
-    timestamp: string;
-    key: string;
-  };
+  mapPreviewImage?: string;
   businessInfo?: FooterBusinessInfo | null;
 };
 

@@ -7,7 +7,6 @@ export * from "./branch-site-shared";
 export * from "./branch-space-page";
 export * from "./branch-therapists-page";
 export * from "./center-slider";
-export * from "./kakao-rough-map";
 export * from "./legal-modal";
 export * from "./main-section-paging";
 export * from "./program-showcase";
