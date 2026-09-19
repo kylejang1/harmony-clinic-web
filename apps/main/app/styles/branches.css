@@ -568,7 +568,6 @@
 .branchStaticMap {
   display:block;
   width:100%;
-  aspect-ratio:1892 / 1300;
   overflow:hidden;
   background:#e7e1d9;
 }
@@ -576,8 +575,7 @@
 .branchStaticMap img {
   display:block;
   width:100%;
-  height:100%;
-  object-fit:cover;
+  height:auto;
 }
 
 .branchStaticMap:focus-visible {

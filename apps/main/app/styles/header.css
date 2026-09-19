@@ -13,12 +13,17 @@
 }
 
 .siteBrand {
-  width:min(300px,25vw);
+  display:flex;
+  align-items:center;
+  width:min(265px,24vw);
 }
 
 .siteBrand img {
+  display:block;
   width:100%;
   height:auto;
+  object-fit:contain;
+  object-position:left center;
 }
 
 .siteNav {
@@ -58,7 +63,7 @@
   }
 
   .siteBrand {
-    width:min(230px,58vw);
+    width:min(205px,58vw);
   }
 
   .siteNav {
