@@ -1075,16 +1075,6 @@
   filter:none!important;
 }
 
-.therapistSampleNotice {
-  margin:0 0 24px;
-  padding:14px 16px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#f4f0ea;
-  color:#7b756e;
-  font-size:12px;
-  line-height:1.65;
-}
 
 .therapistRoleLine {
   display:flex;
@@ -1097,18 +1087,6 @@
   margin-bottom:0;
 }
 
-.therapistSampleBadge {
-  display:inline-flex;
-  align-items:center;
-  min-height:22px;
-  padding:0 8px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  color:#8b857e;
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:.14em;
-}
 
 .therapistCredentials {
   display:grid;

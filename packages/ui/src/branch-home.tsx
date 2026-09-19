@@ -89,12 +89,11 @@ export function BranchHome({ config }: { config: BranchSiteConfig }) {
 
         <section className="branchSection branchTeam contentShell">
           <div className="sectionHeading compact"><p className="eyebrow">OUR TEAM</p><h2>함께하는 치료사</h2></div>
-          {therapists.some((therapist) => therapist.isPlaceholder) ? <p className="therapistSampleNotice">현재 프로필은 화면 구성 확인용 샘플입니다. 실제 치료사 정보로 교체될 예정입니다.</p> : null}
           {therapists.length ? (
             <div className="therapistGrid">{therapists.slice(0, 4).map((therapist) => (
               <article key={therapist.name}>
                 <div className="therapistImage">{therapist.image ? <img src={therapist.image} alt={therapist.name} /> : <span>{therapist.isPlaceholder ? therapist.name.slice(-1) : therapist.name.slice(0,1)}</span>}</div>
-                <div className="therapistRoleLine"><p className="eyebrow">{therapist.role}</p>{therapist.isPlaceholder ? <span className="therapistSampleBadge">SAMPLE</span> : null}</div>
+                <div className="therapistRoleLine"><p className="eyebrow">{therapist.role}</p></div>
                 <h3>{therapist.name}</h3><p>{therapist.specialties.join(" · ")}</p>
               </article>
             ))}</div>
