@@ -19,7 +19,7 @@
 .heroOverlay {
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(250,248,244,.74) 0%,rgba(250,248,244,.58) 21%,rgba(250,248,244,.22) 41%,rgba(250,248,244,.02) 68%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(8,20,30,.05));
+  background:linear-gradient(90deg,rgba(250,248,244,.74) 0%,rgba(250,248,244,.58) 21%,rgba(250,248,244,.22) 41%,rgba(250,248,244,.02) 68%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(38,34,30,.05));
 }
 
 .heroCopy {
@@ -52,7 +52,7 @@
 .heroCopy>p:not(.eyebrow) {
   font-size:clamp(16px,1.35vw,21px);
   line-height:1.75;
-  color:rgba(19,40,58,.75);
+  color:rgba(51,48,44,.75);
 }
 
 .philosophy {

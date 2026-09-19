@@ -45,7 +45,7 @@
 }
 
 .legalDialog::backdrop {
-  background:rgba(10,20,28,.48);
+  background:rgba(38,34,30,.48);
   backdrop-filter:blur(8px);
 }
 
@@ -90,7 +90,7 @@
 .siteFooter {
   padding:44px 5vw 26px;
   background:#fbfaf7;
-  border-top:1px solid rgba(19,40,58,.09);
+  border-top:1px solid rgba(51,48,44,.09);
 }
 
 .footerSocials {
@@ -105,7 +105,7 @@
   place-items:center;
   width:36px;
   height:36px;
-  border:1px solid rgba(19,40,58,.12);
+  border:1px solid rgba(51,48,44,.12);
   border-radius:50%;
   background:rgba(255,255,255,.72);
   color:var(--ink);
@@ -120,7 +120,7 @@
 .footerSocialLink:hover {
   transform:translateY(-1px);
   background:#fff;
-  border-color:rgba(19,40,58,.24);
+  border-color:rgba(51,48,44,.24);
 }
 
 .footerBusiness {
@@ -247,7 +247,7 @@
 .compactFooterMeta {
   margin-top:14px!important;
   padding-top:13px!important;
-  border-top:1px solid rgba(19,40,58,.09)!important;
+  border-top:1px solid rgba(51,48,44,.09)!important;
 }
 
 @media(max-width:900px) {
@@ -299,7 +299,7 @@
 
 .footerMetaLinks .legalLinks {
   padding-left:18px;
-  border-left:1px solid rgba(19,40,58,.12);
+  border-left:1px solid rgba(51,48,44,.12);
 }
 
 @media(max-width:900px) {

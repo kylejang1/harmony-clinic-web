@@ -22,7 +22,7 @@
 .branchHeroShade {
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(249,247,243,.79),rgba(249,247,243,.5) 30%,rgba(249,247,243,.08) 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(12,25,34,.08));
+  background:linear-gradient(90deg,rgba(249,247,243,.79),rgba(249,247,243,.5) 30%,rgba(249,247,243,.08) 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(38,34,30,.08));
 }
 
 .branchHeroCopy {
@@ -46,7 +46,7 @@
 .branchHeroCopy>p:not(.eyebrow) {
   font-size:18px;
   line-height:1.8;
-  color:rgba(19,40,58,.72);
+  color:rgba(51,48,44,.72);
 }
 
 .branchHeroLabel {
@@ -57,7 +57,7 @@
   margin:0;
   font-size:11px;
   letter-spacing:.32em;
-  color:rgba(19,40,58,.52);
+  color:rgba(51,48,44,.52);
 }
 
 .branchIntro h2,.sectionHeading h2,.branchVisit h2,.branchCta h2 {
@@ -579,7 +579,7 @@
 }
 
 .branchStaticMap:focus-visible {
-  outline:3px solid rgba(19,40,58,.32);
+  outline:3px solid rgba(51,48,44,.32);
   outline-offset:-3px;
 }
 
@@ -1024,8 +1024,8 @@
   inset:0 0 auto 0!important;
   height:92px!important;
   color:#fff!important;
-  text-shadow:0 1px 14px rgba(5,18,28,.6)!important;
-  background:linear-gradient(180deg,rgba(7,23,35,.46) 0%,rgba(7,23,35,.17) 68%,rgba(7,23,35,0) 100%)!important;
+  text-shadow:0 1px 14px rgba(38,34,30,.6)!important;
+  background:linear-gradient(180deg,rgba(38,34,30,.46) 0%,rgba(38,34,30,.17) 68%,rgba(38,34,30,0) 100%)!important;
 }
 
 .branchOverlayHeader .siteBrand img {
@@ -1292,7 +1292,7 @@
 
 .branchCommunityLinks a {
   padding-bottom:4px;
-  border-bottom:1px solid rgba(19,40,58,.24);
+  border-bottom:1px solid rgba(51,48,44,.24);
   color:#77716a;
   font-size:10px;
   white-space:nowrap;

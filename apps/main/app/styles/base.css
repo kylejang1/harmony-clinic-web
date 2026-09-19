@@ -1,11 +1,11 @@
 /* Base tokens and shared primitives */
 
 :root {
-  --ink:#13283a;
-  --ink2:#243747;
+  --ink:#33302c;
+  --ink2:#4a4641;
   --paper:#faf8f4;
   --warm:#f2ede6;
-  --line:rgba(19,40,58,.12);
+  --line:rgba(51,48,44,.12);
   --muted:#77746f;
   --white:#fff;
   --ease:cubic-bezier(.22,.65,.25,1);
@@ -68,7 +68,7 @@ img,video {
   background:var(--ink);
   color:#fff;
   font-size:14px;
-  box-shadow:0 14px 30px rgba(19,40,58,.13);
+  box-shadow:0 14px 30px rgba(51,48,44,.13);
 }
 
 .primaryButton.light {

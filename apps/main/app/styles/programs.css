@@ -104,7 +104,7 @@
   overflow:hidden;
   border-radius:24px;
   background:#ddd7ce;
-  box-shadow:0 24px 60px rgba(20,40,58,.08);
+  box-shadow:0 24px 60px rgba(51,48,44,.08);
 }
 
 .programImage {
@@ -438,7 +438,7 @@
   grid-template-columns:150px minmax(0,1fr);
   gap:22px;
   padding:19px 0;
-  border-top:1px solid rgba(19,40,58,.07);
+  border-top:1px solid rgba(51,48,44,.07);
 }
 
 .programDirectoryBody h4 {
@@ -1023,7 +1023,7 @@
 
 .programHubCard:hover {
   transform:translateY(-4px);
-  box-shadow:0 22px 52px rgba(19,40,58,.08);
+  box-shadow:0 22px 52px rgba(51,48,44,.08);
 }
 
 .programHubCard:nth-child(3) {
@@ -1350,7 +1350,7 @@
   grid-template-columns:145px minmax(0,1fr);
   gap:24px;
   padding:22px 0;
-  border-bottom:1px solid rgba(19,40,58,.07);
+  border-bottom:1px solid rgba(51,48,44,.07);
 }
 
 .programInfoBody section:last-of-type {
