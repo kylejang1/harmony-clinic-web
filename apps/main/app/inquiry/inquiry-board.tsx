@@ -85,9 +85,9 @@ export function InquiryBoard({
             </label>
             <div className="inquiryFormRow">
               <label><span>이름</span><input name="name" required maxLength={80} /></label>
-              <label><span>이메일</span><input name="email" type="email" required maxLength={160} /></label>
+              <label><span>이메일 <em>필수</em></span><input name="email" type="email" required maxLength={160} autoComplete="email" /></label>
             </div>
-            <label><span>연락처 <em>선택</em></span><input name="phone" inputMode="tel" maxLength={40} /></label>
+            <label><span>전화번호 <em>선택</em></span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} /></label>
             <label><span>제목</span><input name="title" required maxLength={200} /></label>
             <label><span>문의 내용</span><textarea name="content" required rows={8} /></label>
             <button className="primaryButton" type="submit" disabled={submitting}>{submitting ? "등록 중…" : "문의 등록"} <span>→</span></button>

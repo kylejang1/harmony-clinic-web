@@ -789,3 +789,130 @@ from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:translateX(0
     white-space:nowrap;
   }
 }
+
+/* Community: viewport-aware notices + dedicated inquiry CTA */
+.homeCommunityHeading {
+  align-items:center;
+  min-height:22px;
+  margin-bottom:16px;
+}
+
+.homeCommunityHeading>.eyebrow {
+  margin:0;
+}
+
+.homeCommunityGrid {
+  grid-template-columns:minmax(0,1.16fr) minmax(360px,.84fr);
+}
+
+.homeCommunitySide {
+  min-width:0;
+  min-height:0;
+  display:grid;
+  grid-template-rows:minmax(260px,.62fr) minmax(190px,.38fr);
+  gap:18px;
+}
+
+.homeInquiryCard {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:28px;
+  min-height:190px;
+  padding:24px 26px;
+  border-radius:24px;
+  background:var(--ink);
+  color:#fff;
+}
+
+.homeInquiryCard>div>span {
+  display:block;
+  margin-bottom:8px;
+  color:rgba(255,255,255,.58);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.2em;
+}
+
+.homeInquiryCard h3 {
+  margin:0 0 7px;
+  font-size:25px;
+  font-weight:400;
+  letter-spacing:-.04em;
+}
+
+.homeInquiryCard p {
+  max-width:420px;
+  margin:0;
+  color:rgba(255,255,255,.7);
+  font-size:12px;
+  line-height:1.65;
+  word-break:keep-all;
+}
+
+.homeInquiryCard>b {
+  flex:0 0 auto;
+  padding-bottom:4px;
+  border-bottom:1px solid rgba(255,255,255,.55);
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+@media(min-width:901px) {
+  .homeNoticeList {
+    display:flex;
+    flex-direction:column;
+  }
+
+  .homeNoticeRow {
+    flex:1 1 0;
+    min-height:68px;
+  }
+
+  .homeNoticeRow:nth-child(n+7) {
+    display:none;
+  }
+}
+
+@media(min-width:901px) and (min-height:820px) {
+  .homeNoticeRow:nth-child(-n+7) { display:grid; }
+}
+
+@media(min-width:901px) and (min-height:900px) {
+  .homeNoticeRow:nth-child(-n+8) { display:grid; }
+}
+
+@media(min-width:901px) and (min-height:1000px) {
+  .homeNoticeRow:nth-child(-n+9) { display:grid; }
+}
+
+@media(min-width:901px) and (min-height:1120px) {
+  .homeNoticeRow:nth-child(-n+10) { display:grid; }
+}
+
+@media(max-width:900px) {
+  .homeCommunityHeading {
+    min-height:0;
+    margin-bottom:14px;
+  }
+
+  .homeCommunityGrid {
+    grid-template-columns:1fr;
+  }
+
+  .homeCommunitySide {
+    grid-template-rows:auto auto;
+  }
+
+  .homeNoticeRow:nth-child(n+6) {
+    display:none;
+  }
+
+  .homeInquiryCard {
+    align-items:flex-start;
+    flex-direction:column;
+    min-height:0;
+    padding:24px;
+  }
+}

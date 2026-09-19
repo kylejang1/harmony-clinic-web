@@ -727,3 +727,153 @@
     text-align:center!important;
   }
 }
+
+/* Legacy hierarchy restored inside the program directory */
+.programDirectoryAsideGroup {
+  display:grid;
+  border-bottom:1px solid var(--line);
+  padding:8px 0 10px;
+}
+
+.programDirectoryAsideLinks .programDirectoryAsideGroup>a {
+  border-bottom:0;
+  padding:6px 0 6px 12px;
+  color:#847d76;
+  font-size:11px;
+}
+
+.programDirectoryAsideLinks .programDirectoryAsideGroup>.programDirectoryAsideParent {
+  padding:7px 0;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:600;
+}
+
+.programMenuGroup {
+  scroll-margin-top:76px;
+}
+
+.programSubmenuList {
+  display:grid;
+  gap:34px;
+}
+
+.programSubmenuSection {
+  scroll-margin-top:76px;
+}
+
+.programSubmenuHeader {
+  display:grid;
+  grid-template-columns:minmax(170px,.58fr) minmax(0,1.42fr);
+  gap:34px;
+  align-items:end;
+  padding:18px 2px 16px;
+  border-top:1px solid var(--line);
+}
+
+.programSubmenuHeader span {
+  display:block;
+  margin-bottom:6px;
+  color:#9a948d;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.programSubmenuHeader h3 {
+  margin:0;
+  font-size:25px;
+  font-weight:500;
+  letter-spacing:-.04em;
+}
+
+.programSubmenuHeader>p {
+  margin:0;
+  color:#77716a;
+  font-size:13px;
+  line-height:1.75;
+}
+
+.programDirectorySectionCopy {
+  grid-column:2;
+  min-width:0;
+}
+
+.programDirectorySectionCopy>p:last-child {
+  margin-bottom:0;
+}
+
+.programDirectorySectionCopy>ul {
+  margin-top:0;
+}
+
+.programProcessBand li {
+  min-height:168px;
+}
+
+.programProcessBand li b {
+  display:block;
+  margin-bottom:9px;
+}
+
+.programProcessBand li p {
+  margin:0;
+  color:#77716a;
+  font-size:11px;
+  line-height:1.7;
+  word-break:keep-all;
+}
+
+.programContactBand>div:first-child {
+  display:grid;
+  gap:5px;
+}
+
+.programContactBand>div:first-child p {
+  color:rgba(255,255,255,.56);
+}
+
+.programContactBand strong {
+  font-size:18px;
+  font-weight:400;
+  letter-spacing:-.025em;
+}
+
+.programContactActions {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.programContactActions a {
+  padding-bottom:4px;
+  border-bottom:1px solid rgba(255,255,255,.55);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+@media(max-width:900px) {
+  .programSubmenuList {
+    gap:28px;
+  }
+
+  .programSubmenuHeader {
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .programDirectorySectionCopy {
+    grid-column:1;
+  }
+
+  .programProcessBand li {
+    min-height:190px;
+  }
+
+  .programContactActions {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:14px;
+  }
+}
